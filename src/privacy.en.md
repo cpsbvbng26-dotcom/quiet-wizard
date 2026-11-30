@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-30.
 
 ## Who handles information
 
@@ -63,6 +63,17 @@ The phrases from these two pages are copied from texts that another of the opera
 How long Anthropic keeps the title and text it receives, and how it uses them, depends on the settings of the operator's account and on Anthropic's terms. Those settings are not checked on this page.
 An issue without the box is read by the operator in person. Comments are not given to it even with the box.
 The consent can be withdrawn in that issue at any time. After withdrawal, the issue is not given to a language model.
+
+## Following the Act on the Protection of Personal Information
+
+On 2026-11-30, the operator decided the following.
+Whether the operator is a business operator handling personal information is not decided. The operator handles personal information as if it were one, following what the articles below of the Act on the Protection of Personal Information require.
+The article numbers were checked against the texts that another of the operator's repositories retrieved from e-Gov and recorded. Those texts are not in this repository's copy of statutes, and are not quoted here.
+
+- Purpose of use (Article 21): the purposes of use are published on this page in advance. Personal information is not used for any purpose other than those written above.
+- Provision to third parties (Articles 27 and 28): the operator does not give the personal information it handles to a third party without the person's consent. It is given to Claude only with the consent described in "Giving issues to a language model" above. Issues are held by GitHub under its own rules; the operator does not give them to GitHub.
+- Matters to be made knowable to the person (Article 32): the operator's name and address are sent without delay to a contact that the person asking has made public on their own GitHub profile. They are not written in an issue. Any other such matter not written on this page is also answered without delay on request.
+- Disclosure, correction, suspension of use, and the like (Articles 33, 34 and 35): these are received by the steps in [requests and contact](requests.en.html). There is no fee.
 
 ## Requests
 

@@ -10,7 +10,7 @@
 - It is not elitism. Wizards are not treated as better than other people, or as chosen. Having or lacking sexual experience does not make anyone worth more or less.
 - The operator does not speak for wizards. Nothing here was written on anyone's behalf.
 - It is not a paper. The canon itself says that it "is not a paper".
-- It is not part of the operator's research. Apart from "The scholarly text" below, it is not linked to any research page.
+- It is not part of the operator's research. Apart from "The scholarly text" below and the two locations of the same text at the very top of the home page, it is not linked to any research page.
 
 ## The scholarly text
 
@@ -52,8 +52,12 @@ Vercel hosts the site, and handles the requests it receives under its own rules 
 - Code: MIT
 - Latin-script typeface: Inter Tight (Copyright 2022 The Inter Project Authors, SIL Open Font License 1.1). A copy cut down to Latin characters is distributed together with the licence text ([assets/OFL-InterTight.txt](assets/OFL-InterTight.txt)). Japanese text uses the reader's own device fonts.
 
+## Social media
+
+Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too.
+
 ## Error reports
 
 Errors are received as issues in the [repository](https://github.com/cpsbvbng26-dotcom/quiet-wizard). How they are received is set out in [requests and contact](requests.en.html).
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
