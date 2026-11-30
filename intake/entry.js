@@ -59,13 +59,17 @@ const BOXES = [
   ['licence', '許諾と名を出さないこと', 'この文を CC BY 4.0 で許諾します。頁では名を出さないことを選び、名の表示を求めません。運営者は、載せないことも、載せた後で外すこともあります。 / I license this text under CC BY 4.0, and choose to have no name shown on the site: I do not ask for credit. The operator may decline the text, or remove it later.'],
   ['edits', '手を入れることへの同意', '載せるときに、運営者が次の三つに限って手を入れることに同意します。長さを詰めること。表記（字、句読点、かなと漢字）をそろえること。このサイトの決めに合わない語を替えること。意味の変わる直しは、この issue で尋ねてからにします。 / I agree that, when adding the text, the operator may change it in these three ways only: shortening it, making the notation consistent (characters, punctuation, kana and kanji), and replacing words that do not fit the rules of this site. A change of meaning is asked about in this issue first.'],
 ];
-/* 決めごと 12 の同意の文。運営者の別のリポジトリの誤りの知らせの様式と、同じ文にしてある。 */
+/* 2026-11-29 まで様式に置いた、言語モデルに渡すことへの同意の文。2026-11-30 に利用者が求め、Claude が決めた：同意の欄を外し、
+ * 寄せた場面をどの言語モデルにも渡さない。前の期間の文として、個人情報の取り扱いが引くために残す。 */
 const CONSENT_JA = 'この issue の題と本文を、運営者が Claude（Anthropic、米国）に渡すことに同意します。';
 const CONSENT_EN = 'I consent to the operator giving the title and text of this issue to Claude (Anthropic, United States).';
 const CONSENT_BOX = CONSENT_JA + ' / ' + CONSENT_EN;
 /* issue が開いたその時から公開されるという断り。様式の初めの欄と、場面の欄の説明に置く。 */
 const PUBLIC_JA = 'issue は、開いたその時から GitHub で公開されます。運営者が読む前から、誰でも読めます。開いた人の GitHub の名も、一緒に出ます。';
 const PUBLIC_EN = 'An issue is public on GitHub from the moment it is opened, before the operator reads it. Anyone can read it, and the GitHub username of the person who opened it is shown with it.';
+/* 言語モデルに渡さないという断り。様式の初めの欄に置く（2026-11-30 から）。 */
+const NOGIVE_JA = 'この issue の題・本文・コメントは、どの言語モデルにも渡しません。運営者が自分で読みます。2026-11-30 に、言語モデルに渡すことへの同意の欄を外しました。';
+const NOGIVE_EN = 'The title, text and comments of this issue are given to no language model. The operator reads them in person. The box of consent to giving an issue to a language model was removed on 2026-11-30.';
 
 const SITE = 'https://quiet-wizard.vercel.app/';
 const REPO = 'cpsbvbng26-dotcom/quiet-wizard';
@@ -88,15 +92,12 @@ const FIELDS = [
   ['dropdown', 'lang', '言葉 / Language', '場面を書いた言葉。訳さずに、書いた言葉のまま載せます / The language the scene is written in. It is shown as written, without translation', { options: [LANG_OPTIONS.ja, LANG_OPTIONS.en], required: true }],
   ['checkboxes', 'checks', '確かめ / Checks', 'どれも印が要ります。印の無い欄があれば、受付の機械がそのことをコメントで知らせます / Every box is needed. If one is left empty, the intake says so in a comment',
     { boxes: BOXES.map(([, , t]) => [t, true]) }],
-  ['checkboxes', 'consent', '言語モデルに渡ること / Use of a language model',
-    '運営者は、このリポジトリの手入れを、言語モデル Claude（Anthropic、米国）の手を借りて行います。この欄に印があれば、その作業のあいだ、この issue の題と本文が Claude に渡ることがあります。運営者は、これを個人情報保護法第 28 条の外国にある第三者への提供として扱います。米国の制度と Anthropic の措置は、[個人情報の取り扱い](' + SITE + 'privacy.html)の「言語モデルに渡すこと」にあります。印は任意です。印が無ければ、運営者が自分で読み、題と本文を言語モデルに渡しません。コメントは、印があっても渡しません。同意は、この issue で、いつでも撤回できます。'
-    + '\nThe operator maintains this repository with the help of Claude, the language model of Anthropic (United States). If this box is ticked, the title and text of this issue may be given to Claude during that work. The operator treats this as a provision of personal data to a third party in a foreign country under Article 28 of Japan\'s Act on the Protection of Personal Information. The system of the United States and Anthropic\'s measures are set out in the section "Giving issues to a language model" of the [privacy policy](' + SITE + 'privacy.en.html). The box is optional. Without it, the operator reads the issue in person and gives its title and text to no language model. Comments are not given to it even with the box. The consent can be withdrawn at any time in this issue.',
-    { boxes: [[CONSENT_BOX, false]] }],
 ];
 const INTRO = [
   'これは遊びです。科学ではありません。',
   '寄せるのは、原典の十の法則のどれかが、暮らしの中で地味に現れる場面です。作り話か、誰にでもありそうな場面です。[図鑑](' + SITE + 'guide.html)の「十の法則の、地味な現れ」と同じ種類の文です。',
   PUBLIC_JA,
+  NOGIVE_JA,
   'サイトに載るのは、運営者が読んで選んだ場面だけです。頁には、寄せた人の名を出しません。受付の機械は、欄と印と寄せの数を確かめてラベルとコメントを付けるだけで、何も載せず、issue を閉じません。',
   '寄せは、一つの GitHub のアカウントにつき ' + ACCOUNT_CAP + ' 件までです。選ばれなかった寄せも、取り下げた寄せも数えます。図鑑に場面が ' + LAW_CAP + ' 件載った法則の寄せは、受けません。どちらも ' + EFFECTIVE + ' から開いた issue に当てます。',
   '載せた場面を外すこと、この issue を直すか消すことは、いつでも求められます（[求めと連絡](' + SITE + 'requests.html)）。寄せた場面の決まりは[利用規約](' + SITE + 'terms.html)の「寄せた場面」に、扱う情報は[個人情報の取り扱い](' + SITE + 'privacy.html)にあります。',
@@ -104,6 +105,7 @@ const INTRO = [
   'This is a play, not science.',
   'What is sent here is a scene in which one of the ten laws of the canon quietly shows up in daily life: a made-up scene, or one that could happen to anyone. It is the same kind of text as "How the ten laws quietly show" in the [field guide](' + SITE + 'guide.en.html).',
   PUBLIC_EN,
+  NOGIVE_EN,
   'Only scenes that the operator has read and chosen appear on the site. No name of the sender is shown there. The intake only checks the fields, the boxes and the number of scenes sent, and adds a label and a comment; it publishes nothing and closes no issue.',
   'Each GitHub account can send ' + ACCOUNT_CAP + ' scenes at most, counting scenes not chosen and scenes withdrawn. A law with ' + LAW_CAP + ' scenes in the guide takes no more. Both apply to issues opened from ' + EFFECTIVE + '.',
   'Removing an added scene, and editing or deleting this issue, can be asked for at any time ([requests and contact](' + SITE + 'requests.en.html)). The rules for scenes are in "Scenes sent in" of the [terms of use](' + SITE + 'terms.en.html), and the information handled is in the [privacy policy](' + SITE + 'privacy.en.html).',
@@ -185,7 +187,7 @@ function verdict(body) {
   if (lang === 'en' && JA_CHARS.test(title + text)) miss.push('lang-mismatch');
   for (const [id, , label] of BOXES) if (!ticked(v.checks, label)) miss.push('box:' + id);
   if (forbidden(title + '\n' + text).length) miss.push('words');
-  return { complete: miss.length === 0, miss, entry: { law, lang, title, text, consent: ticked(v.consent, CONSENT_BOX) } };
+  return { complete: miss.length === 0, miss, entry: { law, lang, title, text } };
 }
 /* コメントの文。決まった語だけでできていて、issue の題や本文を写さない。 */
 const MARK = '<!-- entry-intake -->';
@@ -344,11 +346,12 @@ function selfTest() {
   const t = (name, cond) => { if (cond) pass++; else fails.push(name); };
   const all = BOXES.map(() => true);
   /* 試験の作り物。投稿ではない。 */
-  const good = { law: lawOption(3), title: '試験の作り物の題', text: 'これは受付の試験のための作り物の文で、寄せられた場面ではありません。', lang: LANG_OPTIONS.ja, checks: all, consent: [false] };
-  const goodEn = { law: lawOption(8), title: 'A made-up test title', text: 'This is made-up text for testing the intake. It is not a scene that anyone sent in.', lang: LANG_OPTIONS.en, checks: all, consent: [true] };
+  const good = { law: lawOption(3), title: '試験の作り物の題', text: 'これは受付の試験のための作り物の文で、寄せられた場面ではありません。', lang: LANG_OPTIONS.ja, checks: all };
+  const goodEn = { law: lawOption(8), title: 'A made-up test title', text: 'This is made-up text for testing the intake. It is not a scene that anyone sent in.', lang: LANG_OPTIONS.en, checks: all };
   const g = verdict(bodyFrom(good)), ge = verdict(bodyFrom(goodEn));
-  t('そろった日本語の本文が通る', g.complete && g.entry.law === 3 && g.entry.lang === 'ja' && !g.entry.consent);
-  t('そろった英語の本文が通り、同意の印を読む', ge.complete && ge.entry.law === 8 && ge.entry.lang === 'en' && ge.entry.consent);
+  t('そろった日本語の本文が通る', g.complete && g.entry.law === 3 && g.entry.lang === 'ja');
+  t('そろった英語の本文が通る', ge.complete && ge.entry.law === 8 && ge.entry.lang === 'en');
+  t('様式に、言語モデルに渡すことへの同意の欄が無く、読んだ寄せに同意の値も無い（2026-11-30 から）', !FIELDS.some(([, id]) => id === 'consent') && !('consent' in g.entry) && !form({ entries: [] }).includes(CONSENT_EN) && form({ entries: [] }).includes(NOGIVE_JA) && form({ entries: [] }).includes(NOGIVE_EN));
   t('読んだ寄せに、名の表示の欄が無い', !('credit_allowed' in g.entry) && !('credit' in g.entry) && !FIELDS.some(([, id]) => id === 'credit'));
   t('[x] の小文字の印も読む', verdict(bodyFrom(good).replace(/- \[X\]/g, '- [x]')).complete);
   t('CRLF の本文も読む', verdict(bodyFrom(good).replace(/\n/g, '\r\n')).complete);
@@ -369,7 +372,7 @@ function selfTest() {
   for (const [name, o, code] of cases) { const v = verdict(bodyFrom(o)); t('落ちる：' + name, !v.complete && v.miss.includes(code)); }
   t('落ちる：様式を通らない本文', !verdict('何かを寄せたい').complete);
   t('落ちる：印の文を書き換えた本文', !verdict(bodyFrom(good).replace('十八歳以上です。', '十八歳以上かもしれません。')).complete);
-  t('同意の印が無ければ、同意と読まない', !verdict(bodyFrom(Object.assign({}, goodEn, { consent: [false] }))).entry.consent);
+  t('前の様式の同意の印があっても、寄せの値に同意を読まない', !('consent' in verdict(bodyFrom(good) + '\n\n### 言語モデルに渡ること / Use of a language model\n\n- [X] ' + CONSENT_BOX).entry));
   /* コメントは決まった語だけで、題も本文も写さない。 */
   const bad = verdict(bodyFrom(Object.assign({}, good, { checks: all.map((x, j) => j !== 0), text: good.text + '田中さんは魔法使いだ。' })));
   t('コメントに題も本文も写さない', !comment(bad).includes('田中') && !comment(bad).includes(good.title) && comment(bad).startsWith(MARK) && comment(g).startsWith(MARK));
@@ -409,7 +412,7 @@ async function selfTestRun() {
   const all = BOXES.map(() => true);
   const secret = '試験の作り物の秘密の語';
   const who = 'fixture-sender';
-  const mk = (o) => bodyFrom(Object.assign({ law: lawOption(6), title: secret, text: 'これは受付の試験のための作り物の文で、' + secret + 'を含みます。', lang: LANG_OPTIONS.ja, checks: all, consent: [false] }, o));
+  const mk = (o) => bodyFrom(Object.assign({ law: lawOption(6), title: secret, text: 'これは受付の試験のための作り物の文で、' + secret + 'を含みます。', lang: LANG_OPTIONS.ja, checks: all }, o));
   const e0 = { issue: 1, law: 6, title: '試験の作り物の題', text: 'これは検査のための作り物の文で、寄せられた場面ではありません。', lang: 'ja', edited: false, accepted: '2026-11-23' };
   const data0 = { _: 'x', entries: [] };
   const full6 = { _: 'x', entries: Array.from({ length: LAW_CAP }, (x, j) => Object.assign({}, e0, { issue: 900 + j })) };
@@ -508,5 +511,5 @@ async function main() {
   await run(gh, n, (s) => console.log(s), data);
 }
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { LAWS, lawOption, LIMITS, len, ACCOUNT_CAP, LAW_CAP, EFFECTIVE, ANNOUNCED, jstDay, limitsApply, lawCounts, fullLaws, fullLawText, limitText, priorEntries, limits, BOXES, CONSENT_JA, CONSENT_EN, CONSENT_BOX, PUBLIC_JA, PUBLIC_EN, LABEL, FIELDS, INTRO, form, config, FORBIDDEN, forbidden,
+module.exports = { LAWS, lawOption, LIMITS, len, ACCOUNT_CAP, LAW_CAP, EFFECTIVE, ANNOUNCED, jstDay, limitsApply, lawCounts, fullLaws, fullLawText, limitText, priorEntries, limits, BOXES, CONSENT_JA, CONSENT_EN, CONSENT_BOX, NOGIVE_JA, NOGIVE_EN, PUBLIC_JA, PUBLIC_EN, LABEL, FIELDS, INTRO, form, config, FORBIDDEN, forbidden,
   parse, verdict, comment, MARK, MISS_TEXT, validateData, ENTRY_KEYS, USERNAME, ALLOWED, guard, client, run, bodyFrom, selfTest, selfTestRun };
