@@ -1147,6 +1147,22 @@ function designVerdict(x) {
   }
   if (!/(^|\})\s*:focus-visible\s*\{\s*outline:\s*2px solid/.test(css) || /:focus-visible\s*\{[^}]*outline:\s*(none|0)/.test(css.replace('.p-index main > ul > li > a:focus-visible { outline: none; }', ''))) bad.push('フォーカスの輪');
   if (!css.includes('.p-index main > ul > li:has(a:focus-visible) { outline: 2px solid')) bad.push('はじめにの目次で、フォーカスの輪を項に描いていない');
+  /* 仕上げ（2026-12-01）。はじめにのいちばん上の断りは、組みを整えても目立ち方を下げない：文字の大きさを決めるどの規則も、clamp の最小（または値）が
+   * 整える前の 1.05rem を下回らず、太さは 700 のまま。いちばん上の断りに掛かる規則は、どれも隠さず、透かさない。印刷では白地の黒字にする。
+   * 日本語の本文の段と箇条は両端をそろえ、英語の頁は両端をそろえない。頁の文が、この決めと権利の出どころを書いている。 */
+  const remOf = (v) => { const m = /^\s*(?:clamp\(\s*)?([\d.]+)rem/.exec(v || ''); return m ? Number(m[1]) : (/^\s*([\d.]+)px/.test(v || '') ? Number(/^\s*([\d.]+)px/.exec(v)[1]) / 16 : NaN); };
+  const allR = rules(css);
+  const truthSay = allR.filter((r) => r.sel.includes('.truth .truth-say'));
+  const sayFs = truthSay.map((r) => (/(?:^|;)\s*font-size:\s*([^;]+)/.exec(r.body) || [, null])[1]).filter((v) => v !== null);
+  if (!sayFs.length) bad.push('いちばん上の断りの文字の大きさが見つからない（読み方の誤り）');
+  for (const v of sayFs) if (!(remOf(v) >= 1.05)) bad.push('いちばん上の断りの文字が、整える前（1.05rem）より小さい：' + v.trim());
+  for (const r of truthSay) { const w = (/(?:^|;)\s*font-weight:\s*(\d+)/.exec(r.body) || [, null])[1]; if (w !== null && Number(w) < 700) bad.push('いちばん上の断りの太さが 700 を下回る：' + w); }
+  for (const r of allR.filter((q) => q.sel.some((z) => /\.truth\b/.test(z)) && !q.sel.some((z) => z.startsWith('@')))) if (/(?:^|;)\s*(display:\s*none|visibility:\s*hidden|opacity:|filter:\s*opacity|clip-path:|font-size:\s*0)/.test(r.body)) bad.push('いちばん上の断りを隠すか透かす規則：' + r.sel.join(', '));
+  if (!printRules.some((r) => r.sel.includes('.truth') && r.sel.includes('.truth *') && /color:\s*#000 !important/.test(r.body))) bad.push('印刷で、いちばん上の断りを黒字にしていない');
+  if (!allR.some((r) => r.sel.includes(':lang(ja) main > p') && /text-align:\s*justify/.test(r.body))) bad.push('日本語の本文の段を両端そろえにしていない');
+  if (allR.some((r) => r.sel.some((z) => /:lang\(en\)/.test(z)) && /text-align:\s*justify/.test(r.body))) bad.push('英語の頁を両端そろえにしている');
+  for (const want of ['はじめにのいちばん上の断りは、頁の初めに置いたまま、字を大きくしました。小さくも薄くもせず、隠しもしません。', '日本語の本文の段と箇条は、両端をそろえて組みます。英語の頁は、左にそろえます。', '足したのは style.css の指定だけで、画像も書体も足していません。'])
+    if (!md.includes(want)) bad.push('頁：仕上げ（2026-12-01）の文：' + want.slice(0, 20));
   /* 条文：引いた条はすべて写しにあり、抜粋は写しの文の一部で、頁に原文のまま出る。出どころのコミットを書く。 */
   let S = {};
   try { S = JSON.parse(x['verification/statutes-texts.json']); } catch (e) { bad.push('条文の写しが読めない'); }
@@ -1402,6 +1418,15 @@ const dbreaks = [
   ['図の代わりの文を外す', dmut('site/play.html', /<svg role="img" aria-label="[^"]+" /, '<svg ')],
   ['拡大を止める', dmut('site/design.html', 'initial-scale=1, viewport-fit=cover', 'initial-scale=1, maximum-scale=1, viewport-fit=cover')],
   ['フォーカスの輪を消す', dmut('assets/style.css', ':focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }', ':focus-visible { outline: none; }')],
+  ['いちばん上の断りの文字を小さくする', dmut('assets/style.css', 'font-size: clamp(1.14rem, 3.9vw, 1.52rem)', 'font-size: clamp(.9rem, 3.9vw, 1.52rem)')],
+  ['いちばん上の断りを狭い画面だけで小さくする', dmut('assets/style.css', '/* 印刷では、いちばん上の断りを白地の黒字にする。 */', '@media (max-width: 34rem) { .truth .truth-say { font-size: 14px; } }\n/* 印刷では、いちばん上の断りを白地の黒字にする。 */')],
+  ['いちばん上の断りを細くする', dmut('assets/style.css', 'font-family: var(--head); font-weight: 700; font-size: clamp(1.05rem', 'font-family: var(--head); font-weight: 400; font-size: clamp(1.05rem')],
+  ['いちばん上の断りを透かす', dmut('assets/style.css', '.truth .truth-also { margin-top: .5rem;', '.truth .truth-also { opacity: .3; margin-top: .5rem;')],
+  ['いちばん上の断りを見た目で隠す', dmut('assets/style.css', '.truth .truth-paper { margin-top: 1.05rem; }', '.truth { clip-path: inset(50%); }\n.truth .truth-paper { margin-top: 1.05rem; }')],
+  ['印刷でいちばん上の断りを黒字にしない', dmut('assets/style.css', '.truth, .truth * { color: #000 !important; }', '.truth { color: #000 !important; }')],
+  ['日本語の本文の両端そろえを外す', dmut('assets/style.css', ':lang(ja) main > blockquote li { text-align: justify;', ':lang(ja) main > blockquote li { text-align: left;')],
+  ['英語の頁を両端そろえにする', dmut('assets/style.css', ':lang(en) main p { text-wrap: pretty; }', ':lang(en) main p { text-wrap: pretty; text-align: justify; }')],
+  ['仕上げの決めを頁から外す', dmut('src/design.md', '日本語の本文の段と箇条は、両端をそろえて組みます。英語の頁は、左にそろえます。', '')],
   ['抜粋を写しに無い文にする', dmut('src/design.md', '第二十条 著作者は、その著作物及びその題号の同一性', '第二十条 著作者は、その著作物の同一性')],
   ['頁の条文を手で変える', dmut('site/design.html', '業として登録意匠及びこれに類似する意匠', '登録意匠及びこれに類似する意匠')],
   ['頁の文が拠る条を引かない', dmut('src/design.md', '<!-- 条文 障害者差別解消法 第8条 -->', '')],

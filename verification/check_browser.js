@@ -17,6 +17,7 @@
  *   9. 頁の中のつなぎと飛び先が、どれも在る
  *  10. みんなの図鑑（2026-11-23）は、載せた場面をどれも見える形で描き、零件なら零件の文を見せる。本物の頁（いまは零件）のほかに、
  *      検査の作り物の場面（verification/fixtures/entries.json）で組んだ写しでも、二つの言葉の頁を、遊び場のほかの確かめにかける
+ *  11. 仕上げ（2026-12-01）：はじめにのいちばん上の断りが頁の初めにあり、透けず、整える前の文字の大きさと太さを下回らない。幅 390 で、はじめにの題が一行に収まる
  *
  * 新しい依存は足さない。Playwright は手元にあるもの（require('playwright')）を使い、CI では
  * npm install -g playwright@1.56.1 と NODE_PATH="$(npm root -g)" で入れる。 */
@@ -434,7 +435,43 @@ function withFixture(dir, data) {
     fs.writeFileSync(path.join(dir, s + '.html'), B.page('entries', /^# (.+)$/m.exec(md)[1], B.render(md, s, lang, { entries: fx }), lang));
   }
 }
-const KINDS = { entries: checkEntries, console: checkConsole, overflow: checkOverflow, keyboard: checkKeyboard, zoom: checkZoom, motion: checkMotion, play: checkPlay, lang: checkLang, links: checkLinks };
+/* 仕上げ（2026-12-01）。はじめにのいちばん上の断りは、どの大きさと配色でも、本文へのつなぎの次の、頁の初めの部品で、頁の上端にあり、
+ * 見えていて（透かさず、隠さず）、主の一文の文字は、整える前の大きさ（1.05rem、16.8px）を下回らない。
+ * 狭い画面（幅 390）では、はじめにの題（日本語）が一行に収まる。 */
+async function checkDesign(env, base, pg) {
+  if (pg.out !== 'index') return [];
+  const out = [];
+  for (const [name, ctx] of Object.entries(env.ctx.sizes)) {
+    const { page } = await open(ctx, base + pathOf(pg));
+    const r = await page.evaluate(() => {
+      const bad = [];
+      const kids = [...document.body.children].filter((e) => !e.classList.contains('skip') && getComputedStyle(e).display !== 'none');
+      const t = document.querySelector('aside.truth'), say = t && t.querySelector('.truth-say');
+      if (!t || kids[0] !== t) bad.push('頁の初めの部品が、いちばん上の断りでない：' + (kids[0] ? kids[0].tagName.toLowerCase() + '.' + kids[0].className : '（無い）'));
+      if (t) {
+        const box = t.getBoundingClientRect();
+        if (box.top > 0.5 || box.height < 40) bad.push('いちばん上の断りが頁の上端に無いか、高さが無い：上 ' + Math.round(box.top) + '、高さ ' + Math.round(box.height));
+        for (let e = t; e && e !== document.documentElement; e = e.parentElement) { const cs = getComputedStyle(e); if (Number(cs.opacity) < 1 || cs.visibility !== 'visible' || (cs.clipPath && cs.clipPath !== 'none') || (cs.filter && cs.filter !== 'none')) bad.push('いちばん上の断りが透けるか隠れる：' + e.tagName.toLowerCase()); }
+      }
+      if (!say) bad.push('いちばん上の断りの主の一文が無い');
+      else { const cs = getComputedStyle(say); if (parseFloat(cs.fontSize) < 16.8 - 0.01) bad.push('主の一文の文字が小さい：' + cs.fontSize); if (Number(cs.fontWeight) < 700) bad.push('主の一文の太さ：' + cs.fontWeight); }
+      return bad;
+    });
+    out.push(['いちばん上の断り（' + name + '）', r]);
+    if (pg.lang === 'ja' && name.startsWith('390')) {
+      out.push(['はじめにの題が一行（' + name + '）', await page.evaluate(() => {
+        const h = document.querySelector('main > h1'); if (!h) return ['題が無い'];
+        const rg = document.createRange(); rg.selectNodeContents(h);
+        const tops = new Set([...rg.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top)));
+        return tops.size === 1 ? [] : ['題が ' + tops.size + ' 行に割れる'];
+      })]);
+    }
+    await page.close();
+  }
+  return out;
+}
+
+const KINDS = { design: checkDesign, entries: checkEntries, console: checkConsole, overflow: checkOverflow, keyboard: checkKeyboard, zoom: checkZoom, motion: checkMotion, play: checkPlay, lang: checkLang, links: checkLinks };
 
 async function environment(browser) {
   const mk = (o) => browser.newContext({ ...o }).then(async (c) => { await c.addInitScript(CSP_HOOK); return c; });
@@ -477,6 +514,14 @@ const sub = (f, a, b) => (dir) => {
 const css = (rule) => (dir) => fs.appendFileSync(path.join(dir, 'assets', 'style.css'), '\n' + rule + '\n');
 const pageOf = (file) => PAGES.find((p) => p.file === file);
 const BREAKS = [
+  /* 仕上げ（2026-12-01）。いちばん上の断りと、はじめにの題。 */
+  ['いちばん上の断りの文字を小さくする', 'index.html', 'design', 'いちばん上の断り', css('.truth .truth-say { font-size: 13px !important; }')],
+  ['狭い画面だけ、いちばん上の断りを小さくする', 'index.en.html', 'design', 'いちばん上の断り', css('@media (max-width: 400px) { .truth .truth-say { font-size: 12px !important; } }')],
+  ['いちばん上の断りを透かす', 'index.en.html', 'design', 'いちばん上の断り', css('.truth { opacity: .35; }')],
+  ['いちばん上の断りを細くする', 'index.html', 'design', 'いちばん上の断り', css('.truth .truth-say { font-weight: 400 !important; }')],
+  ['上の帯を、いちばん上の断りより前に置く', 'index.html', 'design', 'いちばん上の断り', sub('index.html', /(<aside class="truth"[\s\S]*?<\/aside>\n)(<aside class="frame"[^\n]*\n)/, '$2$1')],
+  ['いちばん上の断りを頁の上端から下げる', 'index.en.html', 'design', 'いちばん上の断り', css('.truth { margin-top: 30px; }')],
+  ['はじめにの題を狭い画面で二行に割る', 'index.html', 'design', 'はじめにの題が一行', css('@media (max-width: 34rem) { .p-index main > h1 { letter-spacing: .5em !important; } }')],
   ['横にはみ出す要素（どの大きさでも）', 'about.html', 'overflow', 'はみ出し', css('.p-about main::after { content: ""; display: block; width: 2400px; height: 1px; }')],
   ['幅 390 のときだけ横にはみ出す要素', 'legality.en.html', 'overflow', 'はみ出し', css('@media (max-width: 400px) { .p-legality main::after { content: ""; display: block; width: 900px; height: 1px; } }')],
   ['暗い配色のときだけ横にはみ出す要素', 'faq.html', 'overflow', 'はみ出し', css('@media (prefers-color-scheme: dark) { .p-faq main::after { content: ""; display: block; width: 2400px; height: 1px; } }')],
