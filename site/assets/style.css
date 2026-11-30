@@ -464,3 +464,33 @@ html:lang(en) { --measure: 36rem; }
 
 /* 印刷では、影とグラデーションと浮きを外して平らに戻す。 */
 @media print { *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; filter: none !important; transform: none !important; } body, header, .frame, .toc, .p-index main > blockquote:first-of-type, blockquote.entry, .play button, .eye.inner, .eye.outer { background-image: none !important; } body::before, body::after { display: none; } }
+
+/* 仕上げ（2026-12-01）。文と決まりは変えず、組みだけを整える。足したのは、このファイルの指定だけで、画像も書体も足していない。
+ * はじめにのいちばん上の断り：頁の初めに置いたまま、字を大きくし、行を語のまとまりで割る。小さくも薄くもせず、隠さない。
+ * 文字の大きさの下限は検査が見る（clamp の最小が 1.05rem を下回れば落ちる）。前提の文の所在の前には、金の短い線を一本引く。 */
+.truth .truth-say { padding-top: clamp(1.15rem, 3.2vw, 1.7rem); font-size: clamp(1.14rem, 3.9vw, 1.52rem); line-height: 1.62; letter-spacing: .01em; font-feature-settings: "palt"; }
+@media (min-width: 40rem) { .truth .truth-say { text-wrap: balance; } }
+.truth .truth-also { margin-top: .5rem; font-size: clamp(.92rem, 2.5vw, 1rem); line-height: 1.85; }
+.truth .truth-paper { margin-top: 1.05rem; }
+.truth .truth-paper::before { content: ""; display: block; width: 2.6rem; height: 1px; margin-bottom: .8rem; background: var(--gold); }
+.truth .truth-links { padding-bottom: clamp(1rem, 2.6vw, 1.45rem); font-variant-numeric: tabular-nums; }
+/* 日本語の本文は、両端をそろえて組む。語のまとまりで割ると行末が大きく空くので、本文は禁則だけを厳しくして文字の間で割る。
+ * 掛けるのは本文の段と箇条だけで、目次や表やクラス表のような狭い欄は、語のまとまりで割るこれまでの組みのまま。
+ * 真ん中に置く一文と、英語の頁も、これまでのとおり。英語の頁は左にそろえ、段の終わりに一語だけが残らないようにする。 */
+:lang(ja) main > p, :lang(ja) main > ul > li, :lang(ja) main > ol > li, :lang(ja) main > blockquote p, :lang(ja) main > blockquote li { text-align: justify; word-break: normal; }
+.p-index main > .en-title + p { word-break: auto-phrase; }
+main p.cap { text-align: center; word-break: auto-phrase; }
+:lang(en) main p { text-wrap: pretty; }
+/* 字間を空けて真ん中に置く題は、最後の字の後ろの空きのぶん左に寄って見えるので、同じ幅を左に足す。 */
+.p-index main > h1 { padding-left: .16em; }
+/* 表は、本文より広く置く（列が三つ四つある表で、一行が細くなりすぎていた）。 */
+main > .table { max-width: calc(var(--measure) + 8rem); }
+/* 狭い画面：はじめにの題を一行に収め、題の上の一行から両脇の線を外し、上の欄の案内を中央に寄せる。 */
+@media (max-width: 34rem) {
+  header nav { justify-content: center; gap: .25rem 1.2rem; }
+  .p-index main > .eyebrow { letter-spacing: .18em; }
+  .p-index main > .eyebrow::before, .p-index main > .eyebrow::after { display: none; }
+  .p-index main > h1 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); letter-spacing: .07em; padding-left: .07em; }
+}
+/* 印刷では、いちばん上の断りを白地の黒字にする。 */
+@media print { .truth { background: none !important; border-bottom-color: #000 !important; } .truth, .truth * { color: #000 !important; } }
