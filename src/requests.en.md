@@ -1,6 +1,6 @@
 # Requests and Contact
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-30.
 
 ## What is received
 
@@ -37,5 +37,5 @@ If they have not, the operator replies in the issue without going into the detai
 ## Language models
 
 The operator maintains this repository with the help of a language model (Claude).
-The title and text of an issue opened by anyone other than the operator are passed to the language model only when the writer consents within that issue. Without consent, the operator reads it in person. On the form of the Field Guide by Visitors, the box under "Use of a language model" is that consent.
-Comments are not passed to the language model.
+From 2026-11-30, the title, text and comments of an issue opened by anyone other than the operator are passed to no language model, even with consent. The operator reads them in person.
+Up to 2026-11-29, the title and text were passed to the language model only when the writer consented within that issue. The box under "Use of a language model" on the form of the Field Guide by Visitors was removed on 2026-11-30.

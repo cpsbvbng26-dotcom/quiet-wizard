@@ -39,7 +39,7 @@ A list of names would line up real GitHub users as wizards.
 That would go against two rules of this site: no particular person is called a wizard, and no one's sexual experience is judged.
 On 2026-11-23 the operator asked for participation through GitHub accounts, and Claude decided on this form.
 
-- Scenes are sent in through a GitHub issue form (`.github/ISSUE_TEMPLATE/entry.yml`). It has fields for the law, a title, the scene and the language, the required boxes under "Checks", and an optional consent to a language model. There is no credit box. The form is generated from `intake/entry.js` by `node build.js`.
+- Scenes are sent in through a GitHub issue form (`.github/ISSUE_TEMPLATE/entry.yml`). It has fields for the law, a title, the scene and the language, and the required boxes under "Checks". The consent box for a language model was removed on 2026-11-30; a scene sent in is given to no language model. There is no credit box. The form is generated from `intake/entry.js` by `node build.js`.
 - An issue is public on GitHub from the moment it is opened, before the operator reads it.
 - The workflow "みんなの図鑑の受付" (`.github/workflows/entry.yml`) checks the fields, the boxes and the number of scenes sent for issues labelled entry with `intake/entry.js`, and adds a label and one comment of fixed wording. It does not close, lock or delete issues, and publishes nothing. It passes the title and body of an issue to no expression, environment variable or shell.
 - Scenes on the page are shown without the sender's name, and `data/entries.json` has no field for a name. The issue itself is public under GitHub's rules, with the name of the person who opened it.

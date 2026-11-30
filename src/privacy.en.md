@@ -51,18 +51,20 @@ On request, an added scene is removed promptly from the current version of the p
 
 ## Giving issues to a language model
 
-The operator maintains this repository with the help of a language model, Claude. Claude is a language model of Anthropic, a company in the United States.
-The title and text of an issue opened by anyone other than the operator are given to Claude only when the writer consents within that issue.
-On the form of the Field Guide by Visitors, the box under "Use of a language model" is that consent. The box is optional.
-The operator treats this as a provision of personal data to a third party in a foreign country under Article 28 of the Act on the Protection of Personal Information. The text of that Act is not in this repository's copy of statutes, and is not quoted here.
-On the system of the United States, the operator relies on the Personal Information Protection Commission's [information on the system of the United States](https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/).
+From 2026-11-30, nothing written by anyone other than the operator (the title, text and comments of an issue, a scene sent to the Field Guide by Visitors, or the content of an email) is given to any language model.
+Nothing is given even with consent. The operator reads them in person and handles them only with scripts that follow fixed rules (the intake and the checks).
+The box under "Use of a language model" was removed from the form of the Field Guide by Visitors. The change narrows the handling, so it took effect that day without notice.
+Under this handling, no provision to a third party in a foreign country under Article 28 of the Act on the Protection of Personal Information arises from giving anything to a language model.
+Up to 2026-11-29, the title and text of an issue were given to Claude (a language model of Anthropic, a company in the United States) only when the writer consented within that issue.
+On the form of the Field Guide by Visitors, the box under "Use of a language model" was that consent. The operator treated this as a provision of personal data to a third party in a foreign country under Article 28 of the Act on the Protection of Personal Information.
+On the system of the United States shown at that time, the operator relied on the Personal Information Protection Commission's [information on the system of the United States](https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/).
 For the federal level, the Commission says 〘「包括的な法令は存在しない。」〙 (Summary, not a translation: there is no comprehensive law.)
 The United States takes part in the APEC CBPR system, and the Commission gives the date as 〘「2012年7月25日参加」〙 (Summary, not a translation: joined on 25 July 2012).
 In its [privacy policy](https://www.anthropic.com/legal/privacy), Anthropic states that it takes "appropriate technical and organizational security measures designed to protect personal data from loss, misuse, and unauthorized access, disclosure, alteration, or destruction".
 The phrases from these two pages are copied from texts that another of the operator's repositories retrieved and recorded on 2026-11-12. The two pages have not been read again from the environment of this work.
-How long Anthropic keeps the title and text it receives, and how it uses them, depends on the settings of the operator's account and on Anthropic's terms. Those settings are not checked on this page.
-An issue without the box is read by the operator in person. Comments are not given to it even with the box.
-The consent can be withdrawn in that issue at any time. After withdrawal, the issue is not given to a language model.
+The facts of that period stay in the record. What was given then is not used from now on.
+The operator maintains this repository with the help of a language model, Claude. It is a tool of the operator's own work, and nothing written by anyone other than the operator is given to it in that work either.
+The owner asked for this on 2026-11-30, and Claude decided it.
 
 ## Following the Act on the Protection of Personal Information
 
@@ -71,7 +73,7 @@ Whether the operator is a business operator handling personal information is not
 The article numbers were checked against the texts that another of the operator's repositories retrieved from e-Gov and recorded. Those texts are not in this repository's copy of statutes, and are not quoted here.
 
 - Purpose of use (Article 21): the purposes of use are published on this page in advance. Personal information is not used for any purpose other than those written above.
-- Provision to third parties (Articles 27 and 28): the operator does not give the personal information it handles to a third party without the person's consent. It is given to Claude only with the consent described in "Giving issues to a language model" above. Issues are held by GitHub under its own rules; the operator does not give them to GitHub.
+- Provision to third parties (Articles 27 and 28): the operator does not give the personal information it handles to a third party without the person's consent. From 2026-11-30, it is given neither to Claude nor to any other language model ("Giving issues to a language model" above). Issues are held by GitHub under its own rules; the operator does not give them to GitHub.
 - Matters to be made knowable to the person (Article 32): the operator's name and address are sent without delay to a contact that the person asking has made public on their own GitHub profile. They are not written in an issue. Any other such matter not written on this page is also answered without delay on request.
 - Disclosure, correction, suspension of use, and the like (Articles 33, 34 and 35): these are received by the steps in [requests and contact](requests.en.html). There is no fee.
 
