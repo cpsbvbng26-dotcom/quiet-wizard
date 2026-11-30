@@ -51,7 +51,7 @@ const STATUTES_SHA = '08669436f247be3f831dab1a491dc7f0bbefe0735d74b1e08833e728fd
 const LEGAL = {
   'src/terms.md': ['この決まりは日本法に準拠します。', '話し合いで解決しない紛争は、法令の定める裁判所が管轄します。', 'この決まりは、法令が認める以上に運営者の責任を軽くしません。', 'このサイトは、誰からも料金を取りません。', '読む人に不利になる変更は、変える中身と効力の生じる日を、その日より前にこの頁で示します。', '同じ名や似た名の商標が登録されているかは、特許庁のデータベースで調べていません。', 'このサイトの文や図を、人の性経験を詮索したり、からかったり、責めたりする材料にすること。'],
   'src/privacy.md': ['サイトは、何も集めません。', '性経験・年齢・名前など、読む人についての何も尋ねません。', 'GitHub のアカウントを持たない人や、連絡先を公開しない人が、非公開で知らせる道は、いまはありません。'],
-  'src/requests.md': ['運営者のほかの人が開いた issue の題と本文は、書いた人がその issue の中で同意したときだけ、言語モデルに渡します。', 'コメントは、言語モデルに渡しません。', '判断の前に、その記載をいまの版から外します。'],
+  'src/requests.md': ['運営者のほかの人が開いた issue の題・本文・コメントは、2026-11-30 から、どの言語モデルにも渡しません。', '同意があっても渡しません。', '判断の前に、その記載をいまの版から外します。'],
   'src/legality.md': ['運営者の側の理解を書いたもので、読む人への法的な助言ではありません。', '弁護士の確認は受けていません。', '法令の文を記憶から書いてはいません。'],
   'src/design.md': ['運営者の側の理解を書いたもので、読む人への法的な助言ではありません。', '弁護士の確認は受けていません。', '法令の文を記憶から書いてはいません。', 'この頁は、当たるとも当たらないとも決めません。', '許諾は、どれも変えていません。', '同じ名や似た名、似た形の商標や意匠が登録されているかは、特許庁のデータベースで調べていません。', '部品を変えるときは、この頁と検査を、同じ変更（同じ PR）で直します。'],
   'src/about.md': ['このサイトは、運営者を含め、誰の性経験についても何も述べません。'],
@@ -800,7 +800,7 @@ const EN_LEGAL_SAYS = {
     'The operator does not speak for wizards.', 'Every page linked from the top menu and the footer shows a last-updated date, which is the date its main text last changed.', 'It is not elitism'],
   'src/privacy.en.md': ['The site collects nothing.', 'It asks readers nothing about themselves: not sexual experience, not age, not name.', 'For people without a GitHub account, or who do not make their contact details public, there is currently no private way to get in touch.',
     'The head of every page carries a Google Search Console ownership token', 'The pages send nothing to Google with this token.', 'What the operator can see in Search Console is statistics collected on the Google Search side'],
-  'src/requests.en.md': ['The title and text of an issue opened by anyone other than the operator are passed to the language model only when the writer consents within that issue.', 'Comments are not passed to the language model.', 'that entry is removed from the current version before any decision is made.'],
+  'src/requests.en.md': ['From 2026-11-30, the title, text and comments of an issue opened by anyone other than the operator are passed to no language model, even with consent.', 'The operator reads them in person.', 'that entry is removed from the current version before any decision is made.'],
   'src/legality.en.md': ["It records the operator's own understanding and is not legal advice to readers.", 'It has not been checked by a lawyer.', 'No statute text is written from memory.', 'Statutes are shown in the Japanese original only. The English under each one is a summary, not a translation.'],
   'src/design.en.md': ["It records the operator's own understanding and is not legal advice to readers.", 'It has not been checked by a lawyer.', 'No statute text is written from memory.', 'The English beside them is a summary, not a translation.',
     'This page decides neither that they do nor that they do not.', 'None of the licences has been changed.', 'Whether the same or similar names, or similar shapes, are registered as trademarks or designs has not been searched in the Japan Patent Office database.',
@@ -1548,7 +1548,7 @@ const ebreaks = [
   ['英語の利用規約から準拠法を外す', emut('src/terms.en.md', 'These terms are governed by Japanese law.', '')],
   ['英語の利用規約で責任を軽くする', emut('src/terms.en.md', "These terms do not reduce the operator's responsibility beyond what the law allows.", 'The operator bears no responsibility at all.')],
   ['英語の個人情報で集めると書く', emut('src/privacy.en.md', 'The site collects nothing.', 'The site collects analytics.')],
-  ['英語の求めと連絡で同意なく issue を言語モデルに渡す', emut('src/requests.en.md', ' only when the writer consents within that issue', '')],
+  ['英語の求めと連絡で、同意があれば issue を言語モデルに渡すと書く', emut('src/requests.en.md', 'are passed to no language model, even with consent.', 'are passed to the language model with consent.')],
   ['英語の求めと連絡の答える日数を違える', emut('src/requests.en.md', 'within 7 days.', 'within 3 days.')],
   ['英語の適法性の説明から弁護士の確認の断りを外す', emut('src/legality.en.md', 'It has not been checked by a lawyer.', '')],
   ['英語の決まりの頁から日本語の頁に従う断りを外す', emut('site/terms.en.html', /<p class="langnote">[^<]*<\/p>\n?/, '')],
@@ -1609,7 +1609,9 @@ const ENTRY_CONSENT = 'この issue の題と本文を、運営者が Claude（A
 const ENTRY_NONAME = ['頁には、寄せた人の名を出しません。', 'No name of the sender is shown there.'];
 const ENTRY_PUBLIC = ['issue は、開いたその時から GitHub で公開されます。運営者が読む前から、誰でも読めます。開いた人の GitHub の名も、一緒に出ます。',
   'An issue is public on GitHub from the moment it is opened, before the operator reads it. Anyone can read it, and the GitHub username of the person who opened it is shown with it.'];
-const ENTRY_IDS = 'law,title,text,lang,checks,consent';
+const ENTRY_IDS = 'law,title,text,lang,checks';
+/* 2026-11-30 に利用者が求め、Claude が決めた：言語モデルに渡すことへの同意の欄を外し、様式の初めの欄に渡さないと書く。 */
+const ENTRY_NOGIVE = ['この issue の題・本文・コメントは、どの言語モデルにも渡しません。運営者が自分で読みます。2026-11-30 に、言語モデルに渡すことへの同意の欄を外しました。', 'The title, text and comments of this issue are given to no language model. The operator reads them in person.'];
 /* 様式を、build.js と intake/entry.js に頼らずに読む。生成した形（JSON の文字列で書いた一行の値と、「|」の塊）だけを読めばよい。 */
 function formItems(t) {
   return String(t).split(/\n  - type: /).slice(1).map((chunk) => {
@@ -1623,7 +1625,7 @@ function formVerdict(t, cfg, data) {
   if (!/^labels: \["entry"\]$/m.test(t) || !/^title: "みんなの図鑑: "$/m.test(t)) bad.push('様式：ラベル entry と題');
   if (items.filter((i) => i.id).map((i) => i.id).join() !== ENTRY_IDS) bad.push('様式の欄が ' + ENTRY_IDS + ' の順でない：' + items.map((i) => i.id).join());
   const intro = (by.markdown || {}).raw || '';
-  for (const w of ['これは遊びです。科学ではありません。', 'This is a play, not science.', ...ENTRY_PUBLIC, ...ENTRY_NONAME]) if (!intro.includes(w)) bad.push('様式の初めの欄：' + w.slice(0, 24));
+  for (const w of ['これは遊びです。科学ではありません。', 'This is a play, not science.', ...ENTRY_PUBLIC, ...ENTRY_NONAME, ...ENTRY_NOGIVE]) if (!intro.includes(w)) bad.push('様式の初めの欄：' + w.slice(0, 24));
   const law = by.law || { opts: [] };
   if (law.type !== 'dropdown' || !law.required || law.opts.map((o) => o.t).join('|') !== LAWS.map(([n, w], i) => n + ' ' + w + ' / Law ' + (i + 1) + ' ' + LAW_EN[i]).join('|')) bad.push('様式：法則の欄が十の法則の名でない');
   if ((by.title || {}).type !== 'input' || !(by.title || {}).required) bad.push('様式：題の欄');
@@ -1643,15 +1645,13 @@ function formVerdict(t, cfg, data) {
     let d = ''; try { d = JSON.parse(ld); } catch (e) { /* 下で落ちる */ }
     if (!d.includes('図鑑に場面が ' + cap + ' 件載った法則の寄せは、受けません') || !d.includes('いま ' + cap + ' 件載っている法則：' + ja + ' / ') || !d.endsWith('Laws with ' + cap + ' now: ' + en)) bad.push('様式：法則の欄の説明が、' + cap + ' 件載った法則（' + ja + '）を挙げない');
   }
-  const consent = by.consent || { opts: [], raw: '' };
-  if (consent.type !== 'checkboxes' || consent.opts.length !== 1 || consent.opts[0].t !== ENTRY_CONSENT || consent.opts[0].req || !consent.opts[0].has) bad.push('様式：言語モデルへの同意の文が決めた文でないか、必須になっている');
-  for (const w of ['個人情報保護法第 28 条', 'Article 28 of Japan', 'https://quiet-wizard.vercel.app/privacy.html', 'https://quiet-wizard.vercel.app/privacy.en.html', 'コメントは、印があっても渡しません。', 'Comments are not given to it even with the box.']) if (!consent.raw.includes(w)) bad.push('様式：同意の欄の説明（' + w.slice(0, 20) + '）');
+  if (by.consent || t.includes(ENTRY_CONSENT) || /I consent to the operator giving/.test(t)) bad.push('様式：言語モデルに渡すことへの同意の欄が残っている');
   for (const a of AWAY) if ((t + (cfg || '')).toLowerCase().includes(a)) bad.push('様式：' + a);
   /* 様式に書いた長さは、受付が確かめる長さと同じ。作り物の本文を、境の長さで受付に通す。 */
   const tl = /日本語は (\d+) 字まで、英語は (\d+) 文字まで/.exec((by.title || {}).raw || ''), xl = /日本語は (\d+) 字から (\d+) 字まで、英語は (\d+) 文字から (\d+) 文字まで/.exec(text.raw);
   if (!tl || !xl) bad.push('様式：長さの数が無い');
   else {
-    const all = E.BOXES.map(() => true), base = { law: E.lawOption(1), checks: all, consent: [false] };
+    const all = E.BOXES.map(() => true), base = { law: E.lawOption(1), checks: all };
     const run = (lang, title, body) => E.verdict(E.bodyFrom(Object.assign({}, base, { lang: lang === 'en' ? '英語 / English' : '日本語 / Japanese', title, text: body }))).miss;
     const ch = (lang) => (lang === 'en' ? 'a' : 'あ');
     for (const [lang, lo, hi] of [['ja', +xl[1], +xl[2]], ['en', +xl[3], +xl[4]]]) {
@@ -1785,13 +1785,13 @@ const ENTRY_SAYS = {
   'src/terms.en.md': ['## Scenes sent in', '- Being 18 or older.', "- The text being their own new writing, copying no one else's text or work.", ENTRY_PUBLIC[1], 'Copyright in the text stays with the person who sent it in.', 'The operator does not ask anyone not to exercise moral rights. The only edits are the three agreed to with the box.',
     "A change of meaning is asked about in the issue first, and made only with the sender's agreement.", "Scenes on the page are shown without the sender's name. Every scene is shown anonymously, and the number of the issue is not shown on the page either.", "The issue itself is public under GitHub's rules, with the GitHub username of the person who opened it.", 'it is removed promptly.', 'Senders are given no payment and no prize, and no fee is taken from them.'],
   'src/privacy.md': ['## みんなの図鑑に寄せた場面', ENTRY_PUBLIC[0], '使う目的は、場面を読むこと、載せるかを決めること、載せること、求めに答えることだけです。', 'GitHub の名は、頁にも `data/entries.json` にも書きません。issue の番号も、頁には出しません。', '年齢は、十八歳以上かどうかの印だけです。', 'アカウントの名も数えた結果も、ラベルとコメントのほかには残さず、記録にも書きません。',
-    'issue は、GitHub が自分の決まりで持ちます。', '載せた場面は、求めがあれば、すぐに頁と `data/entries.json` のいまの版から外します。', '## 言語モデルに渡すこと', '運営者は、これを個人情報保護法第 28 条の外国にある第三者への提供として扱います。',
-    '委員会は、連邦について「包括的な法令は存在しない。」としています。', '「2012年7月25日参加」', '「appropriate technical and organizational security measures designed to protect personal data from loss, misuse, and unauthorized access, disclosure, alteration, or destruction」', 'コメントは、印があっても渡しません。', '同意は、その issue で、いつでも撤回できます。'],
+    'issue は、GitHub が自分の決まりで持ちます。', '載せた場面は、求めがあれば、すぐに頁と `data/entries.json` のいまの版から外します。', '## 言語モデルに渡すこと', '同意があっても渡しません。', 'みんなの図鑑の様式から、「言語モデルに渡ること」の欄を外しました。', '運営者は、これを個人情報保護法第 28 条の外国にある第三者への提供として扱っていました。',
+    '委員会は、連邦について「包括的な法令は存在しない。」としています。', '「2012年7月25日参加」', '「appropriate technical and organizational security measures designed to protect personal data from loss, misuse, and unauthorized access, disclosure, alteration, or destruction」', 'この期間の事実は、記録から消しません。', 'これは運営者自身の作業の道具で、運営者のほかの人が書いたものは、その作業にも渡しません。'],
   'src/privacy.en.md': ['## Scenes sent to the Field Guide by Visitors', ENTRY_PUBLIC[1], 'The only purposes are to read the scene, to decide whether to add it, to add it, and to answer requests.', 'The GitHub username is written neither on the page nor in `data/entries.json`. The issue number is not shown on the page either.', 'On age, there is only the box for being 18 or older.', 'Neither the account name nor the count is kept anywhere other than the label and the comment, and neither is written to a log.',
-    'GitHub holds the issue under its own rules.', 'On request, an added scene is removed promptly', '## Giving issues to a language model', 'Article 28 of the Act on the Protection of Personal Information', '〘「包括的な法令は存在しない。」〙', '〘「2012年7月25日参加」〙',
-    '"appropriate technical and organizational security measures designed to protect personal data from loss, misuse, and unauthorized access, disclosure, alteration, or destruction"', 'Comments are not given to it even with the box.', 'The consent can be withdrawn in that issue at any time.'],
-  'src/requests.md': ['## みんなの図鑑の場面', '求めがあれば、判断の前に、その場面を頁と `data/entries.json` のいまの版から、すぐに外します。', 'issue の本文を直す求めと、issue を消す求めにも応じます。', '求めを待たずに、本文を直すか issue を消します。', 'みんなの図鑑の様式では、「言語モデルに渡ること」の欄の印が、その同意です。'],
-  'src/requests.en.md': ['## Scenes in the Field Guide by Visitors', 'On a request, the scene is removed promptly from the current version of the page and of `data/entries.json`, before any decision.', 'Requests to edit the body of an issue, and to delete an issue, are also met.', 'the body is edited or the issue deleted without waiting for a request.', 'On the form of the Field Guide by Visitors, the box under "Use of a language model" is that consent.'],
+    'GitHub holds the issue under its own rules.', 'On request, an added scene is removed promptly', '## Giving issues to a language model', 'Nothing is given even with consent.', 'The box under "Use of a language model" was removed from the form of the Field Guide by Visitors.', 'Article 28 of the Act on the Protection of Personal Information', '〘「包括的な法令は存在しない。」〙', '〘「2012年7月25日参加」〙',
+    '"appropriate technical and organizational security measures designed to protect personal data from loss, misuse, and unauthorized access, disclosure, alteration, or destruction"', 'The facts of that period stay in the record.', 'It is a tool of the operator\'s own work, and nothing written by anyone other than the operator is given to it in that work either.'],
+  'src/requests.md': ['## みんなの図鑑の場面', '求めがあれば、判断の前に、その場面を頁と `data/entries.json` のいまの版から、すぐに外します。', 'issue の本文を直す求めと、issue を消す求めにも応じます。', '求めを待たずに、本文を直すか issue を消します。', 'みんなの図鑑の様式の「言語モデルに渡ること」の欄は、2026-11-30 に外しました。'],
+  'src/requests.en.md': ['## Scenes in the Field Guide by Visitors', 'On a request, the scene is removed promptly from the current version of the page and of `data/entries.json`, before any decision.', 'Requests to edit the body of an issue, and to delete an issue, are also met.', 'the body is edited or the issue deleted without waiting for a request.', 'The box under "Use of a language model" on the form of the Field Guide by Visitors was removed on 2026-11-30.'],
   'src/about.md': ['- **みんなの図鑑の場面**：寄せた人が書いた文です。', 'Claude は、寄せられた場面を書きません。'],
   'src/about.en.md': ['- **The scenes of the Field Guide by Visitors**: texts written by the people who sent them in.', 'Claude does not write the scenes.'],
   'README.md': ['参加は、みんなの図鑑に場面を寄せることだけです。', 'node intake/entry.js --self-test'],
@@ -1883,7 +1883,7 @@ function limitsVerdict(x, F) {
 async function limitsMachine(F, x) {
   F = F || E; x = x || real;
   const bad = [], c = capsOf(x['src/terms.md']), who = 'check-fixture', at = (d, s) => new Date(Date.parse(d + 'T00:00:00+09:00') + s * 1000).toISOString();
-  const body = (law) => F.bodyFrom({ law: F.lawOption(law), title: '検査の作り物', text: 'これは検査のための作り物の文で、寄せられた場面ではありません。', lang: '日本語 / Japanese', checks: F.BOXES.map(() => true), consent: [false] });
+  const body = (law) => F.bodyFrom({ law: F.lawOption(law), title: '検査の作り物', text: 'これは検査のための作り物の文で、寄せられた場面ではありません。', lang: '日本語 / Japanese', checks: F.BOXES.map(() => true) });
   const scene = (law, k) => Array.from({ length: k }, (z, j) => ({ issue: 500 + 10 * law + j, law, title: '検査の作り物', text: 'これは検査のための作り物の文で、寄せられた場面ではありません。', lang: 'ja', edited: false, accepted: '2026-11-23' }));
   /* GitHub の一覧には、いま確かめる issue（300）自身も出る。数えるのは、それより前の寄せだけ。 */
   const prior = (k) => [...Array.from({ length: k }, (z, j) => ({ number: 100 + j, state: j % 2 ? 'closed' : 'open', state_reason: j % 2 ? 'not_planned' : null, user: { login: who, id: 31 }, labels: [{ name: 'entry' }] })),
@@ -1962,10 +1962,10 @@ const nbreaks = [
   ['様式から許諾の印の CC BY 4.0 を外す', () => formVerdict(fm('この文を CC BY 4.0 で許諾します。', 'この文を許諾します。'))],
   ['様式から公開の断りを外す', () => formVerdict(fm(/\n        issue は、開いたその時から GitHub で公開されます。[^\n]*\n/, '\n'))],
   ['様式の場面の欄から英語の公開の断りを外す', () => formVerdict(fm(/( \/ One or two sentences:[^"]*?)An issue is public on GitHub[^"]*?shown with it\./, '$1'))],
-  ['様式の同意の文を一字変える', () => formVerdict(fm('渡すことに同意します。 / I consent', '渡すことを了承します。 / I consent'))],
-  ['様式の同意を必須にする', () => formVerdict(fm(/(I consent to the operator giving[^\n]*\n          required: )false/, '$1true'))],
-  ['様式の同意の欄から第 28 条を外す', () => formVerdict(fm('個人情報保護法第 28 条の', '法律の'))],
-  ['様式に名の表示の欄を戻す', () => formVerdict(fm('  - type: checkboxes\n    id: consent\n', '  - type: checkboxes\n    id: credit\n    attributes:\n      label: "名の表示 / Credit"\n      description: "任意"\n      options:\n        - label: "GitHub の名を、寄せた人として頁に出してよい。 / My GitHub username may be shown on the site as the contributor."\n          required: false\n  - type: checkboxes\n    id: consent\n'), undefined, JSON.parse(real['data/entries.json']))],
+  ['様式に言語モデルの同意の欄を戻す', () => formVerdict(String(real['.github/ISSUE_TEMPLATE/entry.yml']) + '  - type: checkboxes\n    id: consent\n    attributes:\n      label: "言語モデルに渡ること / Use of a language model"\n      options:\n        - label: "' + ENTRY_CONSENT + '"\n          required: false\n')],
+  ['様式の初めの欄から、言語モデルに渡さない断りを外す', () => formVerdict(fm('この issue の題・本文・コメントは、どの言語モデルにも渡しません。', ''))],
+  ['様式の初めの欄から、英語の渡さない断りを外す', () => formVerdict(fm('The title, text and comments of this issue are given to no language model.', ''))],
+  ['様式に名の表示の欄を戻す', () => formVerdict(String(real['.github/ISSUE_TEMPLATE/entry.yml']) + '  - type: checkboxes\n    id: credit\n    attributes:\n      label: "名の表示 / Credit"\n      description: "任意"\n      options:\n        - label: "GitHub の名を、寄せた人として頁に出してよい。 / My GitHub username may be shown on the site as the contributor."\n          required: false\n', undefined, JSON.parse(real['data/entries.json']))],
   ['様式の許諾の印を、名を出す文に戻す', () => formVerdict(fm('頁では名を出さないことを選び、名の表示を求めません。', '名の表示は「名の表示」の欄の印のとおりです。'))],
   ['様式の初めの欄から、名を出さない断りを外す', () => formVerdict(fm('頁には、寄せた人の名を出しません。', ''))],
   ['様式の法則の欄が、5 件載った法則を挙げない', () => formVerdict(real['.github/ISSUE_TEMPLATE/entry.yml'], undefined, { entries: Array.from({ length: 5 }, (z, j) => Object.assign({}, fx0.entries[0], { issue: 700 + j, law: 2 })) })],
@@ -2032,7 +2032,7 @@ const nbreaks = [
   ['英語の利用規約から、上限を前の issue に当てない断りを外す', () => limitsVerdict(xm('src/terms.en.md', 'The two limits do not apply to issues opened before 2026-12-08.', ''))],
   ['受付のアカウントの上限を 4 にする（定数）', () => limitsVerdict(real, Object.assign({}, E, { ACCOUNT_CAP: 4 }))],
   ['受付の効く日を早める（定数）', () => limitsVerdict(real, Object.assign({}, E, { EFFECTIVE: '2026-12-01' }))],
-  ['英語の個人情報の取り扱いから第 28 条の扱いを外す', () => entriesVerdict(xm('src/privacy.en.md', 'Article 28 of the Act on the Protection of Personal Information', 'the law'))],
+  ['英語の個人情報の取り扱いから第 28 条の扱いを外す', () => entriesVerdict(xm('src/privacy.en.md', /Article 28 of the Act on the Protection of Personal Information/g, 'the law'))],
   ['求めと連絡から、すぐに外す決めを外す', () => entriesVerdict(xm('src/requests.md', '求めがあれば、判断の前に、その場面を頁と `data/entries.json` のいまの版から、すぐに外します。', '求めがあれば、考えます。'))],
   ['英語の求めと連絡から issue を消す求めを外す', () => entriesVerdict(xm('src/requests.en.md', 'Requests to edit the body of an issue, and to delete an issue, are also met.', ''))],
   ['参加の法的な扱いから危うさの行を一つ外す', () => legalPartVerdict(xm('src/legality.md', /\n\| 個人情報 \|[^\n]+/, ''))],
