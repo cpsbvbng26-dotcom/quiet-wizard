@@ -1821,7 +1821,7 @@ const ENTRY_SAYS = {
   'src/about.en.md': ['- **The scenes of the Field Guide by Visitors**: texts written by the people who sent them in.', 'Claude does not write the scenes.'],
   'README.md': ['参加は、みんなの図鑑に場面を寄せることだけです。', 'node intake/entry.js --self-test'],
   'README.en.md': ['Taking part means sending a scene to the Field Guide by Visitors, and nothing else.', 'node intake/entry.js --self-test'],
-  'CLAUDE.md': ['参加は、みんなの図鑑（`src/entries.md`）に場面を寄せることだけ', 'node intake/entry.js --self-test'],
+  'CLAUDE.md': ['参加は、みんなの図鑑（`src/entries.md`）に場面を寄せることだけ', 'node intake/entry.js --self-test', 'Claude にもほかの言語モデルにも渡さない。同意があっても渡さない。どの様式にも、言語モデルに渡すことへの同意の欄を置かない。', '言語モデルに渡すことへの同意の欄は、2026-11-30 に外した（決めごと 12）。'],
 };
 /* 参加の法的な扱い（2026-11-23）。危うさの行、写しに無い法令は名と番号だけで文を引かないこと、引いた条文はどれも写しの文の一部であること。 */
 const PART_RISKS = { ja: ['第三者の名誉とプライバシー', '読む前から公開される issue', '寄せた文の著作権', '著作者人格権', '性を題材にした遊びと、未成年', '個人情報', '発信する者と、場を出す者の責任', '差別と、人を傷つける書き方', '対価と賞品'],
