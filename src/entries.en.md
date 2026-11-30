@@ -19,7 +19,7 @@ That would go against two rules of this site: no particular person is called a w
 1. With a GitHub account, open the [form for sending a scene](https://github.com/cpsbvbng26-dotcom/quiet-wizard/issues/new?template=entry.yml). The form is a GitHub issue.
 2. Choose one law, and write a short title and a scene of one or two sentences: 10 to 200 characters in Japanese, or 20 to 600 in English.
 3. Tick the eight boxes under "Checks": being 18 or older, having written the text oneself, describing no real person, saying nothing about sexual experience, calling no one a wizard, the text being play, the CC BY 4.0 licence, and agreement to the three kinds of edit set out there.
-4. The consent to a language model is optional.
+4. A scene sent in is given to no language model. There is no box of consent to a language model.
 
 An issue is public on GitHub from the moment it is opened, before the operator reads it. Anyone can read it, and the GitHub username of the person who opened it is shown with it.
 The intake (GitHub Actions) checks whether the fields and boxes are complete, and adds a label and one comment of fixed wording.
@@ -49,4 +49,4 @@ Removing an added scene, and editing or deleting an issue, can be asked for by t
 
 <!-- entries -->
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-30.
