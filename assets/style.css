@@ -48,6 +48,17 @@ body::after { content: ""; position: absolute; z-index: -2; inset: 0 0 auto; hei
   -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
 ::selection { background: color-mix(in srgb, var(--gold) 30%, transparent); }
 
+/* はじめにのいちばん上：魔法は実在しないことと、前提の文（2026-11-30）。色は地と文字の決まった組だけを使う。 */
+.truth { background: var(--paper); color: var(--ink); border-bottom: 3px solid var(--accent); }
+.truth > * { max-width: calc(var(--measure) + 14rem); margin-left: auto; margin-right: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+.truth .truth-say { margin-top: 0; margin-bottom: 0; padding-top: 1rem; font-family: var(--head); font-weight: 700; font-size: clamp(1.05rem, 3.4vw, 1.3rem); line-height: 1.7; letter-spacing: .02em; }
+.truth .truth-also { margin-top: .3rem; margin-bottom: 0; font-size: .9rem; line-height: 1.8; }
+.truth .truth-paper { margin-top: .6rem; margin-bottom: 0; font-size: .84rem; line-height: 1.8; color: var(--muted); }
+.truth .truth-links { list-style: none; margin-top: .2rem; margin-bottom: 0; padding-bottom: .9rem; display: flex; flex-wrap: wrap; gap: 0 1.4rem; font-size: .84rem; line-height: 1.8; }
+.truth .truth-links li { overflow-wrap: anywhere; }
+.truth a { color: var(--accent); }
+footer .sns { color: var(--muted); }
+
 /* 上の帯：娯楽の枠 */
 .frame { background: #0b0c0f; border-bottom: 1px solid #1d2026; }
 .frame p { max-width: calc(var(--measure) + 14rem); margin: 0 auto; padding-block: .5rem; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));

@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-30.
 
 ## About these terms
 
@@ -15,6 +15,9 @@ Reading and a game for fun, built on an urban legend.
 It is not scientific law, and it is not medical, psychological, or sexual advice.
 It judges no one's sexual experience and does not call any particular person a wizard.
 It contains no sexual depictions.
+Magic does not exist. The claim that a person who has had no sexual experience by thirty becomes able to use magic is empirically false.
+This site promises no effect of any power that cannot be rationally proven, such as magic, psychic insight, fortune-telling, or luck-bringing. It does not stir up anxiety, or recommend anything, on the ground of such powers.
+It gives no diagnosis, treatment, or advice on health, medicine, or psychology. It handles nothing that claims an effect of a medicine or on health.
 This is an in-joke, and some people may find it offensive. Please keep that in mind.
 It is not elitism, and it does not treat wizards as better than other people, or as chosen.
 The operator does not speak for wizards.
@@ -34,6 +37,8 @@ This site does not expect the following uses.
 - Using the text or figures of this site as material to pry into, make fun of, or blame anyone for their sexual experience.
 - Presenting the text of this site as grounds in science, medicine, or psychology.
 - Falsely presenting anything as approved by this site or its operator.
+- Presenting the text or figures of this site as backing for the effect of magic, psychic insight, or the like, in order to sell goods or services or to recommend a contract.
+- Using the text or figures of this site in place of a diagnosis or treatment of health, medicine, or psychology.
 - Disrupting the working of the site or the repository.
 
 ## Using the text and figures
@@ -113,6 +118,10 @@ Nothing in these terms limits any right that the law does not allow to be limite
 The names "〘ステルス・ウィザード〙" (Stealth Wizard), "〘地味な魔法使い〙" (Quiet Wizard) and "quiet-wizard" have not been filed as trademarks, and will not be.
 Whether the same or similar names are registered as trademarks has not been searched in the Japan Patent Office database.
 If a rights holder gets in touch, the name will be changed or no longer used ([requests and contact](requests.en.html)).
+
+## Social media
+
+Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too.
 
 ## Contact
 
