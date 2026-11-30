@@ -1,6 +1,6 @@
 # Legal Handling of the Design
 
-Last updated: 2026-11-25.
+Last updated: 2026-12-01.
 
 <!-- toc -->
 
@@ -199,6 +199,23 @@ The following have not been checked.
 - The contrast where the soft background tints overlap.
 - Whether everything outside the figure text can be read without relying on colour alone.
 - How screen readers actually read the pages.
+
+## Finishing touches (2026-12-01)
+
+On 2026-12-01 the look of the site was refined.
+No text and no rule changed.
+
+- The statement at the very top of the home page stays first on the page, in larger type. It is not made smaller, fainter or hidden.
+- The checks confirm in style.css that its type is no smaller than before, that its weight is kept, and that it prints in black. The browser check confirms that it comes first on the page and is no smaller than before at any width.
+- Japanese paragraphs and list items are justified. English pages stay left-aligned.
+- Narrow parts, such as tables of contents, tables and the class sheet, keep breaking lines at phrase boundaries, as before.
+- On narrow screens, the title of the home page fits on one line, and the navigation in the masthead is centred.
+- Tables are set wider than the text.
+
+On rights:
+Only rules in style.css were added. No image and no typeface was added.
+Nothing copies or imitates the magic circles, emblems or screens of any other work, game, anime or film.
+No image made by a generative model is used.
 
 ## People and organisations
 
