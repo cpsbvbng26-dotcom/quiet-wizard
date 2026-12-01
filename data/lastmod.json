@@ -90,20 +90,20 @@
       "sha256": "f66e735d366ad5a8848128048409d1c9b05bbb62430f5ca1e065a9b7253c3fd7"
     },
     "legality.html": {
-      "date": "2026-11-30",
-      "sha256": "5089f60f5f44e0ec57067615337491238cd9f1dadc7b771897ec88a521e0cde3"
+      "date": "2026-12-01",
+      "sha256": "be9465365b962889da8d7c99d76260913242bfca39cb3401a9c23e1d389ba0e6"
     },
     "legality.en.html": {
-      "date": "2026-11-30",
-      "sha256": "0ae213b40b716cde4263cd51600238bd6de28f8e7d72333f18ee4a2e2e282aa8"
+      "date": "2026-12-01",
+      "sha256": "0bc5a49f3c185ea52fbe66691e25f95213a44a926c6d9373d0b493b71bde0911"
     },
     "design.html": {
       "date": "2026-12-01",
-      "sha256": "675543f6daad24eaf59ba5e6b142f5184fa35197db7e6de68f5e5903564b32f0"
+      "sha256": "04a171369ec34436b27e3817df2caf5901c3cd56753ddea13d9fbf6e2ca9be3b"
     },
     "design.en.html": {
       "date": "2026-12-01",
-      "sha256": "56d0b3f9059555ac901180f1b8a68ebd702903a9aefc47d89fee996f1fdb33e3"
+      "sha256": "3c7a76f7fe3867a97218b866925b2b5cee2a6c8696ef4e19fa99aefc3603adcd"
     }
   }
 }
