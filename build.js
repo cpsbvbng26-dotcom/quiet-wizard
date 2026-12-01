@@ -101,7 +101,7 @@ function statutes(html, lang) {
     });
     if (!n) return html;
     const last = html.lastIndexOf(END);
-    const note = '\n<p class="note">Source: retrieved from the e-Gov Laws API (v1) and recorded by the operator on ' + esc(STATUTES.recorded) + ' (verification/statutes-texts.json in another of the operator\'s repositories, commit ' + esc(STATUTES.from.commit.slice(0, 7)) + '). The copy is in verification/statutes-texts.json in this repository. The statutes are shown in the Japanese original only.</p>';
+    const note = '\n<p class="note">Source: retrieved from the e-Gov Laws API (v1) and recorded by ' + esc(STATUTES.recorded) + ' (verification/statutes-texts.json in another of the operator\'s repositories, commit ' + esc(STATUTES.from.commit.slice(0, 7)) + '). The copy is in verification/statutes-texts.json in this repository. The statutes are shown in the Japanese original only.</p>';
     return (html.slice(0, last) + note + html.slice(last + 1)).split(END).join('');
   }
   const text = (k) => { const t = STATUTES.texts[k]; if (!t) throw new Error('条文の写しに無い：' + k); return t; };
@@ -118,7 +118,7 @@ function statutes(html, lang) {
   });
   if (!n) return html;
   const last = html.lastIndexOf(END);
-  const note = '\n<p class="note">出どころ：e-Gov 法令 API（v1）から取り寄せ、運営者が ' + esc(STATUTES.recorded) + ' に記した文の写し（運営者の別のリポジトリの verification/statutes-texts.json、コミット ' + esc(STATUTES.from.commit.slice(0, 7)) + '）。写しは、このリポジトリの verification/statutes-texts.json にあります。</p>';
+  const note = '\n<p class="note">出どころ：e-Gov 法令 API（v1）から取り寄せ、' + esc(STATUTES.recorded) + ' までに記した文の写し（運営者の別のリポジトリの verification/statutes-texts.json、コミット ' + esc(STATUTES.from.commit.slice(0, 7)) + '）。写しは、このリポジトリの verification/statutes-texts.json にあります。</p>';
   return (html.slice(0, last) + note + html.slice(last + 1)).split(END).join('');
 }
 /* どの頁の下にも出す断り。 */
