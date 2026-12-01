@@ -1,6 +1,6 @@
 # Notes on Legality
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 <!-- toc -->
 
@@ -64,11 +64,13 @@ On 2026-11-30 the user asked for the site to be made as legally tight as possibl
 This section too records the operator's own understanding, and has not been checked by a lawyer.
 Some of the laws and articles in this section are not in this repository's copy of statutes. Those are named by name and number only, and their texts are not quoted.
 The numbers were checked against texts from the e-Gov Laws API. Article 8 of the Consumer Contract Act was read in the copy of another of the operator's repositories; the others were read in e-Gov Laws API texts returned by Legal Data Hunter.
+Article 17 of the Medical Practitioners' Act and Articles 66 and 68 of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices have been in this repository's copy of statutes since 2026-12-01.
+The Japanese phrases in the row on health and medicine below are cut out of that copy, character for character.
 
 | Risk | Laws touched | What this site has decided | What is left over |
 | --- | --- | --- | --- |
 | Solicitation on the ground of psychic insight and the like | Not in the copy: Consumer Contract Act, Article 4(3)(viii) | The very top of the home page and of the README says that magic does not exist and that the claim that a person who has had no sexual experience by thirty becomes able to use magic is empirically false. Nothing is sold, no contract is recommended, and no effect of magic is promised. The terms of use say that selling goods or services with the site as backing for such an effect is a use the site does not expect | This article lets a consumer cancel a declaration of intention made because of what a business told them when soliciting a consumer contract; the site takes it that it has no contract and no solicitation. This reading has not been checked by a lawyer |
-| Health and medicine | Not in the copy: Medical Practitioners' Act, Article 17; Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices, Articles 66 and 68 | No diagnosis, treatment, or advice is given on health, medicine, or psychology. Nothing that claims an effect of a medicine or on health is handled or advertised. The terms of use say that using the site in place of a diagnosis or treatment is a use the site does not expect | Nothing |
+| Health and medicine | Medical Practitioners' Act, Article 17: 〘「医師でなければ、医業をなしてはならない。」〙 (in summary: no one who is not a physician may practise medicine); Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices, Article 66(1): 〘「虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。」〙 (in summary: no one may advertise, describe or spread false or exaggerated statements about such products) and Article 68: 〘「その名称、製造方法、効能、効果又は性能に関する広告をしてはならない。」〙 (in summary: no one may advertise the name, manufacturing method, efficacy, effects or performance of such a product before it is approved) | No diagnosis, treatment, or advice is given on health, medicine, or psychology. Nothing that claims an effect of a medicine or on health is handled or advertised. The terms of use say that using the site in place of a diagnosis or treatment is a use the site does not expect | Nothing |
 | Clauses that lighten the operator's responsibility | Consumer Contract Act, Article 10. Not in the copy: Consumer Contract Act, Article 8 | There is no clause that exempts the operator from all liability for damages, and none that exempts part of the liability for intent or gross negligence. The terms of use say that they do not lighten the operator's responsibility beyond what the law allows | Nothing |
 | A play on a sexual subject, and readers who are minors | Not in the copy: Act on Development of an Environment That Provides Safe and Secure Internet Use for Young People, Article 2(3) | There are no sexual depictions and no explicit expressions. Sending scenes is limited to people aged 18 or older | Readers are not asked their age, and it is not checked |
 | Discrimination by sexual experience or way of life | Penal Code, Article 231; Civil Code, Article 709 | No one is put down or ranked for having or not having sexual experience, for their sexual orientation, or for a way of life without interest in romance or sex. Wizards are treated neither as better people nor as chosen ones | Whether a piece of writing hurts people rests on the operator's reading |
@@ -76,7 +78,7 @@ The numbers were checked against texts from the e-Gov Laws API. Article 8 of the
 | The operator's social media | No article is named | Only social media is run loosely. Social media posts are outside this site's policies and checks; where they differ, this site prevails. The law is observed on social media too | Social media posts are not checked by this site's checks |
 | Readers outside Japan | No article is named | The terms of use are governed by Japanese law. Requests are received in the same way from people in any country | Laws outside Japan have not been examined |
 
-The laws and articles not in the copy (Consumer Contract Act, Article 4(3)(viii) and Article 8; Medical Practitioners' Act, Article 17; Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices, Articles 66 and 68; Act on Development of an Environment That Provides Safe and Secure Internet Use for Young People, Article 2(3)) are named by name and number only. Their texts are not quoted on this page.
+The laws and articles not in the copy (Consumer Contract Act, Article 4(3)(viii) and Article 8; Act on Development of an Environment That Provides Safe and Secure Internet Use for Young People, Article 2(3)) are named by name and number only. Their texts are not quoted on this page.
 
 ## Acts outside the terms that may break the law
 

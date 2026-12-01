@@ -46,8 +46,10 @@ const PLAYFUL = '> これは遊びです。';
 const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'design'];
 /* 条文の写しの SHA-256。写しを手で書き換えれば落ちる。
  * 2026-11-22 に改めた。デザインに関する法的な扱いが引く十の条を、運営者の別のリポジトリのコミット 85dd680 の写しから足したため。
- * もとからあった十の条は、その写しでも一字一句同じ。 */
-const STATUTES_SHA = '08669436f247be3f831dab1a491dc7f0bbefe0735d74b1e08833e728fd131670';
+ * もとからあった十の条は、その写しでも一字一句同じ。
+ * 2026-12-01 に改めた。適法性の説明が「」で語句を引く医師法第17条と薬機法第66条・第68条を、同じリポジトリのコミット 2d3ed5a の写しから足したため。
+ * それまでの二十の条は、その写しでも一字一句同じ。 */
+const STATUTES_SHA = 'b86d857c48b1271273d59f3753270b9600d68ed0efbe380427cbd0141bd584ec';
 const LEGAL = {
   'src/terms.md': ['この決まりは日本法に準拠します。', '話し合いで解決しない紛争は、法令の定める裁判所が管轄します。', 'この決まりは、法令が認める以上に運営者の責任を軽くしません。', 'このサイトは、誰からも料金を取りません。', '読む人に不利になる変更は、変える中身と効力の生じる日を、その日より前にこの頁で示します。', '同じ名や似た名の商標が登録されているかは、特許庁のデータベースで調べていません。', 'このサイトの文や図を、人の性経験を詮索したり、からかったり、責めたりする材料にすること。'],
   'src/privacy.md': ['サイトは、何も集めません。', '性経験・年齢・名前など、読む人についての何も尋ねません。', 'GitHub のアカウントを持たない人や、連絡先を公開しない人が、非公開で知らせる道は、いまはありません。'],
@@ -840,7 +842,7 @@ function legalEnVerdict(x) {
       if (b[5] !== 'Summary, not a translation') bad.push(s + '.en：' + k + ' の英語に「Summary, not a translation」の札が無い');
       if (!b[1].startsWith(B.statuteEn(k))) bad.push(s + '.en：' + k + ' の英語の名');
     }
-    if ((eh.match(/<p class="note">Source: /g) || []).length !== 1 || !eh.includes('commit ' + String((S.from || {}).commit || '').slice(0, 7) + ')') || !eh.includes('recorded by the operator on ' + S.recorded)) bad.push(s + '.en：条文の出どころ');
+    if ((eh.match(/<p class="note">Source: /g) || []).length !== 1 || !eh.includes('commit ' + String((S.from || {}).commit || '').slice(0, 7) + ')') || !eh.includes('and recorded by ' + S.recorded + ' (')) bad.push(s + '.en：条文の出どころ');
   }
   /* 適法性の説明：表は、引いた条をすべて挙げる。 */
   const le = x['src/legality.en.md'] || '';
@@ -1179,7 +1181,7 @@ function designVerdict(x) {
   const cited = new Set(full.concat(ex.map((e) => e[0])));
   for (const k of ['著作権法 第2条第1項第1号', '著作権法 第10条第1項第4号', '著作権法 第19条', '著作権法 第20条', '意匠法 第2条', '意匠法 第23条', '商標法 第25条', '不正競争防止法 第2条第1項第1号・第2号', '不正競争防止法 第2条第1項第3号', '障害者差別解消法 第2条', '障害者差別解消法 第8条']) if (!cited.has(k)) bad.push('頁の文が拠る条を引いていない：' + k);
   for (const [k, q] of DESIGN_QUOTES) if (!(T[k] || '').includes(q) || !md.includes('「' + q + '」')) bad.push('頁が「」で引く語句が写しと違う：' + q.slice(0, 16));
-  if ((h.match(/<p class="note">出どころ：/g) || []).length !== 1 || !h.includes('コミット ' + String((S.from || {}).commit || '').slice(0, 7) + '）') || String((S.from || {}).commit || '').slice(0, 7) !== '85dd680' || !h.includes('運営者が ' + S.recorded + ' に記した文の写し')) bad.push('条文の出どころ（コミットと記した日）');
+  if ((h.match(/<p class="note">出どころ：/g) || []).length !== 1 || !h.includes('コミット ' + String((S.from || {}).commit || '').slice(0, 7) + '）') || String((S.from || {}).commit || '').slice(0, 7) !== '2d3ed5a' || !h.includes('から取り寄せ、' + S.recorded + ' までに記した文の写し（')) bad.push('条文の出どころ（コミットと記した日）');
   const formal = '障害を理由とする差別の解消の推進に関する法律（障害者差別解消法）';
   if (md.indexOf(formal) < 0 || md.indexOf('障害者差別解消法') < md.indexOf(formal)) bad.push('障害者差別解消法の正式の名を、初めに書いていない');
   /* 研究の系列と、ほかの遊びの国の名を出さない（決めごと 4）。 */
@@ -1431,7 +1433,7 @@ const dbreaks = [
   ['頁の条文を手で変える', dmut('site/design.html', '業として登録意匠及びこれに類似する意匠', '登録意匠及びこれに類似する意匠')],
   ['頁の文が拠る条を引かない', dmut('src/design.md', '<!-- 条文 障害者差別解消法 第8条 -->', '')],
   ['「」で引く語句を一字変える', dmut('src/design.md', '「思想又は感情を創作的に表現したもの」', '「思想又は感情を創作的に表現したものの」')],
-  ['条文の出どころのコミットを外す', dmut('site/design.html', '、コミット 85dd680）', '）')],
+  ['条文の出どころのコミットを外す', dmut('site/design.html', '、コミット 2d3ed5a）', '）')],
   ['障害者差別解消法の正式の名を外す', dmut('src/design.md', '障害を理由とする差別の解消の推進に関する法律（障害者差別解消法）', '障害者差別解消法')],
   ['決まりの頁の一覧から外す', Object.assign({}, real, { '#pages': JSON.stringify(B.PAGES.filter(([k]) => k !== 'design')) })],
   /* 2026-11-23 に足した壊し方。 */
@@ -1583,7 +1585,7 @@ const ebreaks = [
   ['英語の頁で条を一つ引かない', emut('src/legality.en.md', /<!-- statute 民法 第709条[^\n]*\n/, '')],
   ['英語の抜粋を写しに無い文にする', emut('src/design.en.md', '第二十条 著作者は、その著作物及びその題号の同一性', '第二十条 著作者は、その著作物の同一性')],
   ['英語の条文の要約を外す', emut('src/legality.en.md', '｜Whoever publicly insults a person, even without stating facts, is punished.', '')],
-  ['英語の条文の出どころのコミットを外す', emut('site/design.en.html', ', commit 85dd680)', ')')],
+  ['英語の条文の出どころのコミットを外す', emut('site/design.en.html', ', commit 2d3ed5a)', ')')],
   ['英語の適法性の説明の表から条を外す', emut('src/legality.en.md', /\| Civil Code, Article 709 [^\n]+\n/, '')],
   ['英語の部品の表から一行外す', emut('src/design.en.md', /\| Favicon \|[^\n]+\n/, '')],
   ['英語の部品の表のカードの SHA-256 を違える', emut('src/design.en.md', /(\| `assets\/card\.png` \|[^|]*SHA-256 is )[0-9a-f]{64}/, '$1' + '0'.repeat(64))],
@@ -2566,10 +2568,18 @@ const SNS_FULL = { ja: 'SNS だけは、緩く運用しています。運営者�
 const SNS_SHORT = { ja: 'SNS だけは、緩く運用しています。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。', en: 'Only social media is run loosely. Where a social media post and this site differ, this site prevails.' };
 const LAW1130 = {
   ja: { head: '\n## 2026-11-30 の点検で足した危うさ\n', risks: ['霊感などを理由にした勧誘', '健康と医療', '運営者の責任を軽くする条項', '性を題材にした遊びと、未成年の読む人', '性経験の有無や生き方による差別', '広告であることを隠す表示', '運営者の SNS', '日本の外の読む人'],
-    says: ['消費者契約法 第4条第3項第8号', '医師法 第17条', '医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律 第66条・第68条', '写しに無いもの：消費者契約法 第8条', '青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律 第2条第3項', '弁護士の確認は受けていません。', '番号は、e-Gov 法令 API の文で確かめました。', '文はこの頁に引いていません。'] },
+    says: ['消費者契約法 第4条第3項第8号', '医師法 第17条', '医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律（薬機法） 第66条第1項', '写しに無いもの：消費者契約法 第8条', '青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律 第2条第3項', '弁護士の確認は受けていません。', '番号は、e-Gov 法令 API の文で確かめました。', '文はこの頁に引いていません。'] },
   en: { head: '\n## Risks added at the review of 2026-11-30\n', risks: ['Solicitation on the ground of psychic insight and the like', 'Health and medicine', "Clauses that lighten the operator's responsibility", 'A play on a sexual subject, and readers who are minors', 'Discrimination by sexual experience or way of life', 'Representations that hide that they are advertising', "The operator's social media", 'Readers outside Japan'],
-    says: ['Consumer Contract Act, Article 4(3)(viii)', "Medical Practitioners' Act, Article 17", 'Articles 66 and 68', 'Not in the copy: Consumer Contract Act, Article 8', 'Article 2(3)', 'has not been checked by a lawyer.', 'The numbers were checked against texts from the e-Gov Laws API.', 'Their texts are not quoted on this page.'] },
+    says: ['Consumer Contract Act, Article 4(3)(viii)', "Medical Practitioners' Act, Article 17", 'Article 66(1)', 'Not in the copy: Consumer Contract Act, Article 8', 'Article 2(3)', 'has not been checked by a lawyer.', 'The numbers were checked against texts from the e-Gov Laws API.', 'Their texts are not quoted on this page.'] },
 };
+/* 2026-12-01 から、健康と医療の三つの条は写しにある（運営者の別のリポジトリの見張りの表に、同じ日に足した）。頁は「」で語句を引く。
+ * 語句はどれも写しの文の一部で、健康と医療の行にあり、英語の頁では日本語のまま〘「」〙で置く。写しに無い法令の一覧と「写しに無いもの」に、この三つを戻さない。 */
+const LAW1130_QUOTES = [
+  ['医師法 第17条', '医師でなければ、医業をなしてはならない。'],
+  ['薬機法 第66条', '虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。'],
+  ['薬機法 第68条', 'その名称、製造方法、効能、効果又は性能に関する広告をしてはならない。'],
+];
+const LAW1130_HELD = { ja: ['医師法', '医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律', '薬機法'], en: ["Medical Practitioners' Act", 'Pharmaceuticals and Medical Devices'] };
 const TERMS1130 = { 'src/terms.md': [TOP.ja.say, 'このサイトは、魔法・霊感・占い・開運など、合理的に実証できない力の効き目を約束しません。そうした力を理由に、不安をあおることも、何かを勧めることもしません。', '健康・医療・心理について、診断も治療も助言もしません。', '- このサイトの文や図を、魔法や霊感などの効き目の裏付けとして示し、物や役務を売ったり、契約を勧めたりすること。', '- このサイトの文や図を、健康・医療・心理の診断や治療の代わりにすること。', 'この決まりは、法令が認める以上に運営者の責任を軽くしません。'],
   'src/terms.en.md': [TOP.en.say, 'This site promises no effect of any power that cannot be rationally proven, such as magic, psychic insight, fortune-telling, or luck-bringing.', 'It gives no diagnosis, treatment, or advice on health, medicine, or psychology.', '- Presenting the text or figures of this site as backing for the effect of magic, psychic insight, or the like, in order to sell goods or services or to recommend a contract.', '- Using the text or figures of this site in place of a diagnosis or treatment of health, medicine, or psychology.'],
   'src/privacy.md': ['運営者が個人情報取扱事業者に当たるかは、決めていません。当たるものとして、個人情報保護法の次の条の求めに沿って扱います。', '- 利用目的（第21条）', '- 第三者への提供（第27条・第28条）', '- 本人の知り得る状態に置く事項（第32条）：運営者の氏名と住所は、求めた人が自分の GitHub のプロフィールに公開している連絡先へ、遅滞なく知らせます。issue には書きません。', '- 開示・訂正・利用停止など（第33条・第34条・第35条）'],
@@ -2615,6 +2625,16 @@ function premiseVerdict(x) {
     if (rows.map((r) => r[0].slice(2)).join('|') !== L.risks.join('|') || rows.some((r) => r.length !== 4 || !r[3].replace(/ \|$/, '').trim())) bad.push('適法性の説明（' + lang + '）：2026-11-30 の危うさの行が決めた八つでないか、欄が四つでない');
     for (const w of L.says) if (!sec.includes(w)) bad.push('適法性の説明（' + lang + '）：2026-11-30 の節に「' + w.slice(0, 24) + '」が無い');
     if (/第4条第3項第6号|Article 4\(3\)\(vi\)[^i]/.test(md)) bad.push('適法性の説明（' + lang + '）：霊感の条の号を違えている');
+    let T = {};
+    try { T = JSON.parse(x['verification/statutes-texts.json']).texts || {}; } catch (e) { bad.push('条文の写しが読めない'); }
+    const health = sec.split('\n').find((l) => l.startsWith(lang === 'en' ? '| Health and medicine | ' : '| 健康と医療 | ')) || '';
+    for (const [k, q] of LAW1130_QUOTES) {
+      if (!(T[k] || '').includes(q)) bad.push('適法性の説明（' + lang + '）：健康と医療の語句が写しの ' + k + ' の文に無い：' + q.slice(0, 16));
+      if (!health.includes(lang === 'en' ? '〘「' + q + '」〙' : '「' + q + '」')) bad.push('適法性の説明（' + lang + '）：健康と医療の行に ' + k + ' の語句が無い');
+    }
+    const outList = (sec.split(lang === 'en' ? '\nThe laws and articles not in the copy (' : '\n写しに無い法令と条（')[1] || '').split(lang === 'en' ? ') are named' : '）は、名と番号だけ')[0];
+    if (!outList) bad.push('適法性の説明（' + lang + '）：2026-11-30 の節の、写しに無い法令の一覧が無い');
+    for (const w of LAW1130_HELD[lang]) if (outList.includes(w) || health.includes(lang === 'en' ? 'Not in the copy' : '写しに無いもの')) bad.push('適法性の説明（' + lang + '）：写しにある「' + w + '」を、写しに無いものとして挙げている');
   }
   for (const [f, says] of Object.entries(TERMS1130)) for (const w of says) if (!(x[f] || '').includes(w)) bad.push(f + '：' + w.slice(0, 30));
   return bad;
@@ -2649,6 +2669,13 @@ function premiseSection() {
     ['適法性の説明の 2026-11-30 の行を一つ外す', pm('src/legality.md', /\n\| 健康と医療 \|[^\n]*/.exec(real['src/legality.md'])[0], '')],
     ['霊感の条を第6号にする', pm('src/legality.md', '消費者契約法 第4条第3項第8号', '消費者契約法 第4条第3項第6号')],
     ['英語の霊感の条を (vi) にする', pm('src/legality.en.md', 'Article 4(3)(viii)', 'Article 4(3)(vi)')],
+    ['医師法の語句を写しに無い文にする', pm('src/legality.md', '「医師でなければ、医業をなしてはならない。」', '「医師でなければ、医業をしてはならない。」')],
+    ['薬機法第68条の語句を健康と医療の行から外す', pm('src/legality.md', '・第68条「その名称、製造方法、効能、効果又は性能に関する広告をしてはならない。」', '・第68条')],
+    ['英語の頁の薬機法第66条の語句を〘〙から出す', pm('src/legality.en.md', '〘「虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。」〙', '「虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。」')],
+    ['写しの薬機法第66条の文を変える', Object.assign({}, real, { 'verification/statutes-texts.json': String(real['verification/statutes-texts.json']).replace('虚偽又は誇大な記事を広告し', '虚偽の記事を広告し') })],
+    ['写しに無い法令の一覧に医師法を戻す', pm('src/legality.md', '写しに無い法令と条（消費者契約法 第4条第3項第8号・第8条、', '写しに無い法令と条（消費者契約法 第4条第3項第8号・第8条、医師法 第17条、')],
+    ['英語の写しに無い法令の一覧に薬機法を戻す', pm('src/legality.en.md', '(Consumer Contract Act, Article 4(3)(viii) and Article 8; ', '(Consumer Contract Act, Article 4(3)(viii) and Article 8; Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices, Articles 66 and 68; ')],
+    ['健康と医療の行に「写しに無いもの」を戻す', pm('src/legality.md', '| 健康と医療 | 医師法 第17条', '| 健康と医療 | 写しに無いもの：医師法 第17条')],
     ['番号を確かめた断りを外す', pm('src/legality.md', '番号は、e-Gov 法令 API の文で確かめました。', '')],
     ['英語の 2026-11-30 の行の欄を一つ減らす', pm('src/legality.en.md', ' | Laws outside Japan have not been examined |', ' |')],
     ['利用規約から効き目を約束しない文を外す', pm('src/terms.md', 'このサイトは、魔法・霊感・占い・開運など、合理的に実証できない力の効き目を約束しません。', '')],
