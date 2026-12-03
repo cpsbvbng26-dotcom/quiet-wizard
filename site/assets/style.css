@@ -1,7 +1,7 @@
 /* ステルス・ウィザード：意匠。
  * 都会の夜の色。黒と白、プラチナの灰、シャンパンの金を一つだけ。細い大文字の英字、角ゴシックの見出し、建築の図面のような細い格子。
  * 和文は端末の角ゴシック。英字だけ Inter Tight（SIL OFL 1.1）を配る。
- * 枠の印（四隅の鉤）は、ここが運営者の学術的な活動とは別の、娯楽の枠であることの目印。 */
+ * 枠の印（四隅の鉤）は、ここが学術の研究ではない、娯楽の枠であることの目印。 */
 @font-face { font-family: "Inter Tight"; src: url(intertight.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root {
   --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;

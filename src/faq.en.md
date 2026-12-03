@@ -5,7 +5,7 @@
 ## Is it science?
 
 No.
-This is an entertainment space, separate from the operator's academic work. It is not science.
+This is an entertainment space, not academic research. It is not science.
 The laws of the canon were written from intuition; no experiment or survey has tested them.
 This page, too, is reading for fun.
 
@@ -72,4 +72,4 @@ No.
 This site collects nothing from anyone. There are no input fields and no cookies.
 Scenes for the [Field Guide by Visitors](entries.en.html) are sent in as GitHub issues by those who wish to. That form does not ask about sexual experience either.
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-03.

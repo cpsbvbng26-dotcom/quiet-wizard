@@ -3,14 +3,9 @@
 > [!IMPORTANT]
 > Magic does not exist. The claim that a person who has had no sexual experience by thirty becomes able to use magic is empirically false.
 > Magic, as this site uses the word, is a word inside the frame of a play. It is no real power, and it promises no effect of any kind.
->
-> The text this magic system presupposes: 「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム (an essay in Japanese, version 1.0, 2026-10-03; not peer reviewed)
->
-> - Zenodo: <https://doi.org/10.5281/zenodo.23114131>
-> - Knowledge Commons (KC Works) record: <https://works.hcommons.org/records/vaa96-ss949>
 
 > This is a play.
-> This is an entertainment space, separate from the operator's academic work. It is not science.
+> This is an entertainment space, not academic research. It is not science.
 > This site is for fun. Its subject is the urban legend that "if you are still a virgin at thirty, you become a wizard."
 > The "laws" here are not scientific laws. They are not medical or psychological claims either, and they judge no one's sexual experience.
 > Nor do they call any particular person a wizard.
@@ -97,4 +92,4 @@ The playful parts, the build of the pages and the code, and the English translat
 - Code: MIT (`LICENSE-CODE`)
 - Latin-script typeface: Inter Tight, SIL Open Font License 1.1 (`assets/OFL-InterTight.txt`), cut down to Latin characters
 
-It is separate from the operator's research. The only links to research pages are the two locations of the presupposed text, at the very top of this README, at the very top of the home page, and in "The scholarly text" on the disclaimer page (decided by the user on 2026-11-30).
+It is not part of any academic research. It is not linked to research pages, in either direction (decided by the user on 2026-12-03; until then, the two locations of the presupposed text were given in this README, on the home page and on the disclaimer page).
