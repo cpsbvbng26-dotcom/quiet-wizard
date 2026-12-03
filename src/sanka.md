@@ -12,7 +12,7 @@
 ## 参加の場
 
 - GitHub の issue：このリポジトリの様式で寄せます。issue は、開いたその時から GitHub で公開されます。
-- Discord：ステルス・ウィザード、天機剣理流、ABC 予想と IUT の三つのサイトで、一つのサーバーを使い、サイトごとに部屋を分けます。
+- Discord：運営者のほかの二つのサイトと一つのサーバーを使い、サイトごとに部屋を分けます。
 - Discord の招待の道は、[https://discord.gg/FmYRTTCNq](https://discord.gg/FmYRTTCNq) です。
 
 ## 加われる人

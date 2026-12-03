@@ -12,7 +12,7 @@ It is always assumed that people outside are reading.
 ## Where to take part
 
 - GitHub issues: contributions go through the forms of this repository. An issue is public on GitHub from the moment it is opened.
-- Discord: the three sites Stealth Wizard, Tenki Kenri-ryū, and the abc conjecture and IUT share one server, with a room for each site.
+- Discord: one server is shared with two other sites run by the operator, with a room for each site.
 - The Discord invitation is [https://discord.gg/FmYRTTCNq](https://discord.gg/FmYRTTCNq).
 
 ## Who can take part
