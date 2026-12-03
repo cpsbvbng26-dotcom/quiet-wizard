@@ -59,12 +59,11 @@ const LEGAL = {
   'src/about.md': ['このサイトは、運営者を含め、誰の性経験についても何も述べません。'],
   'src/strict.md': ['この版は、運営者の求めで Claude が書いたものです。原典ではありません。', '「厳密」なのは言葉の運びのことで、中身が科学として正しいという意味ではありません。', '**定理四　この法則は、外より成果を観て反証するを得ず。**', '**定理九　十の法則は、互いに独立なり。いづれの一つも、他の九つと定義六とより導かれず。**', '注。この版は、第一巻の第十法則の注から、L を外より見えざるものと読む。', '**定理五　魔法使ひは、他の人に優るにあらず。**', '**要請二　値**　人の値は、魔法使ひたると否と、童貞たると否とに由らず。'],
 };
-/* 利用者が正文とした論文。DataCite で確かめた版の DOI。 */
-const PAPER_LINK = '<a href="https://doi.org/10.5281/zenodo.23114131" rel="noopener">10.5281/zenodo.23114131</a>';
+/* 2026-12-03 まで、利用者が正文とした論文の DOI を断りと開示に置いていた。いまはどの頁にも置かない（研究の系列とつながない）。 */
 /* 利用者が求めた断り（2026-11-21）。 */
 const CAUTION = ['これは内輪ノリであり、気分を害する方がいる可能性があります。ご注意ください。', '選民思想ではありません。', '運営者は、魔法使いの代表ではありません。'];
-/* 運営者の学術的な活動とは別の枠だという断り（2026-11-21 に利用者が求めた）。どの頁の上の帯と下の欄、はじめに・断りと開示・問い・README のどれにも置く。 */
-const FRAME = 'これは運営者の学術的な活動とは別の、エンターテインメントの枠です。科学ではありません。';
+/* 学術の研究ではない枠だという断り（2026-11-21 に利用者が求めた。2026-12-03 に「運営者の学術的な活動とは別の」から改めた）。どの頁の上の帯と下の欄、はじめに・断りと開示・問い・README のどれにも置く。 */
+const FRAME = 'これは学術の研究ではない、エンターテインメントの枠です。科学ではありません。';
 /* クラスは職業のたとえで、人を分ける区分ではない（2026-11-21、名をクラスへ替えたときに決めた）。 */
 const CLASS_NOTE = 'ここで言うクラスは、ゲームの職業のたとえです。人を分ける区分ではなく、誰かを当てはめるものでもありません。';
 /* 配る書体の指紋（Inter Tight を英字に絞り、許諾の欄を残した woff2）。差し替えたら、ここも同じ日に変える。 */
@@ -76,7 +75,7 @@ const INTUITION = '魔法が実在できないのは魔法が存在しないか�
 const NOT_SCIENCE = { 'src/index.md': '科学の法則ではありません。', 'src/canon.md': '科学の法則ではありません。', 'src/guide.md': '科学の主張でもありません。', 'src/play.md': '何も測らず、何も占わず、何も記録しません。', 'src/faq.md': '原典の法則は、直観から書かれた文で、実験や調査で確かめたものではありません。', 'src/about.md': '科学の法則ではありません。' };
 const DISCLOSE = ['遊びの部分は Claude（Anthropic の言語モデル）が書きました。Claude は著者ではありません。', '文は CC BY 4.0、コードは MIT。'];
 /* 研究の系列と、ほかの遊びの国へはつながない。 */
-/* 2026-11-30 に Knowledge Commons（hcommons）を足した。前提の文の KC Works のレコードは、はじめにの頁のいちばん上の一つだけに置く。 */
+/* 2026-11-30 に Knowledge Commons（hcommons）を足した。2026-12-03 から、例外は置かない。 */
 const AWAY = ['cpsbvbng26-dotcom.github.io', 'sophaxis', 'nusquama', 'zenodo.org', 'orcid.org', 'doi.org', 'researchmap', 'osf.io', 'ssrn', 'psyarxiv', 'hcommons'];
 
 /* 配る書体（woff2）の名前表と、収める字。依存を足さずに読む（WOFF2 の表の並びを解き、Brotli を解いて、name と cmap の形式 4 を読む）。
@@ -225,17 +224,17 @@ const KANJI_N = ['', '一', '二', '三', '四', '五', '六', '七', '八', '�
 const langOf = (f) => (/\.en\.html$|\.en\.md$/.test(f) ? 'en' : 'ja');
 const pageOf = (f) => f.replace(/^(site|src)\//, '').replace(/(\.en)?\.(html|md)$/, '');
 /* 英語の頁の上の帯と下の欄（日本語の FRAME と FOOT と同じことを言う）。どの英語の頁にも置く。 */
-const FRAME_EN = "This is an entertainment space, separate from the operator's academic work. It is not science.";
+const FRAME_EN = "This is an entertainment space, not academic research. It is not science.";
 const DISCLOSE_EN = ['The playful parts were written by Claude (a language model made by Anthropic). Claude is not an author.', 'The English pages were translated from the Japanese by Claude.', 'Text is CC BY 4.0; code is MIT.'];
 const CAUTION_EN = ['This is an in-joke, and some people may find it offensive. Please keep that in mind.', 'It is not elitism', 'does not speak for wizards.'];
 /* 頁ごとに、言葉で変わる決まった語。 */
 const LW = {
-  ja: { FOOT: B.FOOT, FRAME, skip: '本文へ', footFrame: '運営者の学術的な活動とは別の、エンターテインメントの枠です。科学ではありません。',
+  ja: { FOOT: B.FOOT, FRAME, skip: '本文へ', footFrame: '学術の研究ではない、エンターテインメントの枠です。科学ではありません。',
     footWords: ['これは遊びです。', '科学の法則ではなく', '誰の性経験も評価せず', '特定の人を指しません。'],
     footCaution: ['内輪ノリであり、気分を害する方がいる可能性があります。ご注意ください。', '選民思想ではなく、運営者は魔法使いの代表ではありません。'],
     disclose: DISCLOSE, ruleHref: (up, l) => 'href="' + up + l + '.html"',
     header: (up) => '<header><div class="mast"><a class="site" href="' + (up || 'index.html') + '"><img class="crest" src="' + up + 'assets/emblem-crest.svg" alt="クラスの紋" width="34" height="40"><span class="titles"><span class="name">' + B.NAME + '</span><span class="sub" lang="la" aria-hidden="true">Magus Occultus</span></span></a>' },
-  en: { FOOT: B.FOOT_EN, FRAME: FRAME_EN, skip: 'Skip to content', footFrame: "an entertainment space, separate from the operator's academic work. It is not science.",
+  en: { FOOT: B.FOOT_EN, FRAME: FRAME_EN, skip: 'Skip to content', footFrame: "an entertainment space, not academic research. It is not science.",
     footWords: ['This is a play.', 'not scientific laws', "judge no one's sexual experience", 'point at no particular person.'],
     footCaution: ['This is an in-joke, and some people may find it offensive. Please keep that in mind.', 'It is not elitism, and the operator does not speak for wizards.'],
     disclose: DISCLOSE_EN, ruleHref: (up, l) => 'href="' + up + l + (B.hasEn(l) ? '.en' : '') + '.html"',
@@ -287,15 +286,14 @@ function verdict(x) {
   if ((/^> [^\n]+\n> ([^\n]+)/m.exec(x['src/index.md']) || [])[1] !== FRAME) bad.push('はじめにの断りの二行目が、別の枠だという断りでない');
   /* 上の帯を、見た目で消していないこと。 */
   if (/\.frame\b[^{]*\{[^}]*(display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0[;}\s])/.test(x['assets/style.css'])) bad.push('style.css が上の帯を隠している');
-  for (const f of ['src/index.md', 'src/about.md', 'src/faq.md', 'README.md']) if (!x[f].includes(FRAME)) bad.push(f + '：学術的な活動とは別の枠だという断り');
+  for (const f of ['src/index.md', 'src/about.md', 'src/faq.md', 'README.md']) if (!x[f].includes(FRAME)) bad.push(f + '：学術の研究ではない枠だという断り');
   /* ブラウザでの検査（2026-11-23）：README と CLAUDE.md が命令を挙げ、CI が確かめと壊し方の両方を走らせる。 */
   for (const f of ['README.md', 'README.en.md', 'CLAUDE.md']) for (const c of ['', ' --break']) if (!new RegExp('^node verification/check_browser\\.js' + c + '(\\s+#.*)?$', 'm').test(x[f] || '')) bad.push(f + '：ブラウザでの検査の命令 node verification/check_browser.js' + c);
   const wf = x['.github/workflows/check.yml'] || '';
   if (!wf.includes('npm install -g playwright@1.56.1') || !wf.includes('runs-on: ubuntu-24.04') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js\n') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js --break\n')) bad.push('CI がブラウザでの検査と壊し方を走らせない');
   if (!x['verification/check_browser.js']) bad.push('ブラウザでの検査のファイルが無い');
   if (!x['src/faq.md'].includes('選民思想ではありません。') || !x['src/terms.md'].includes('運営者は、魔法使いの代表ではありません。')) bad.push('問いか利用規約の断り');
-  if (!(x['site/about.html'] || '').includes(PAPER_LINK) || (x['site/about.html'] || '').split('doi.org').length !== 2) bad.push('学術的な正文の DOI は、確かめた一つだけ');
-  if (!x['src/about.md'].includes('その DOI は、ここには書いていません。確かめていないためです。')) bad.push('英語の版の DOI を確かめていないという断り');
+  if (/doi\.org|zenodo|hcommons|学術的な正文/.test((x['site/about.html'] || '') + (x['src/about.md'] || ''))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
   /* 原理の数：定義十、要請二、法則十、定理七。原文の行は、原典の文と一字一句同じ。 */
   const st = x['src/strict.md'];
   if ((st.match(/^\*\*定義[一二三四五六七八九十]+　/mg) || []).length !== 20 || (st.match(/^\*\*要請[一二三四五]　/mg) || []).length !== 5 || (st.match(/^\*\*第[一二三四五六七八九十]+法則　/mg) || []).length !== 10 || (st.match(/^\*\*定理[一二三四五六七八九十]+　/mg) || []).length !== 26) bad.push('原理の定義・要請・法則・定理の数');
@@ -345,7 +343,7 @@ function verdict(x) {
   for (const k of cited) { if (!(S.texts || {})[k]) bad.push('写しに無い条：' + k); else if (!lp.includes(B.inline(S.texts[k]).replace(/<[^>]+>/g, ''))) bad.push('頁に原文が無い：' + k); }
   for (const k of cited) { const law = k.split(' ')[0], art = k.split(' ')[1]; if (!x['src/legality.md'].split('\n').some((l) => l.startsWith('| ' + law) && l.includes(art.replace(/^第/, '')))) bad.push('表に無い条：' + k); }
   for (const [f, w] of Object.entries(NOT_SCIENCE)) if (!x[f].includes(w)) bad.push(f + '：科学ではないという断り');
-  if (!x['src/about.md'].includes('誰の性経験も評価しません。') || !x['src/about.md'].includes('特定の人を魔法使いと呼ぶものではありません。') || !x['src/about.md'].includes('下の「学術的な正文」と、はじめにの頁のいちばん上に置いた同じ文の二つの所在のほかは、研究の頁とつないでいません。')) bad.push('断りと開示の三つの断り');
+  if (!x['src/about.md'].includes('誰の性経験も評価しません。') || !x['src/about.md'].includes('特定の人を魔法使いと呼ぶものではありません。') || !x['src/about.md'].includes('学術の研究の一部ではありません。研究の頁とは、どちらの向きにもつないでいません。')) bad.push('断りと開示の三つの断り');
   if (!x['src/faq.md'].includes('このサイトは、誰からも何も集めません。')) bad.push('問い：何も集めない');
   const html = Object.keys(x).filter((f) => f.startsWith('site/') && f.endsWith('.html'));
   if (html.length !== B.PAGES.length + B.EN_PAGES.length + 2) bad.push('生成した頁の数が ' + html.length);
@@ -378,10 +376,8 @@ function verdict(x) {
     /* 外へ読みに行く要素。canonical と、言葉の対（alternate、2026-11-23）は読みに行かないので除く。 */
     if (/<(script|img|link|iframe|source)\b(?![^>]*rel="(?:canonical|alternate)")[^>]*\s(src|href)="https?:/i.test(h)) bad.push(f + '：外へ読みに行く');
     if (/\sstyle="|<style|\son[a-z]+="/i.test(h)) bad.push(f + '：頁の中の style か事件の属性');
-    /* 例外は二つ：断りと開示の「学術的な正文」が、確かめた DOI 一つだけを示す。はじめにの頁のいちばん上の断り（2026-11-30）が、前提の文の二つの所在だけを示す。
-     * いちばん上の断りの中身と並びとつなぎの数は、節 11 の premiseVerdict が固める。ここで外すのは、本文へのつなぎのすぐ後の一つだけ。 */
-    const hh = pageOf(f) === 'about' ? h.split(PAPER_LINK).join('') : pageOf(f) === 'index' ? h.replace(/(<a class="skip" href="#main">[^<]*<\/a>\n)<aside class="truth" [\s\S]*?<\/aside>\n/, '$1') : h;
-    for (const a of AWAY) if (hh.toLowerCase().includes(a)) bad.push(f + '：' + a + ' につないでいる');
+    /* 2026-12-03 から例外は無い。どの頁も、研究の系列の所在を持たない。 */
+    for (const a of AWAY) if (h.toLowerCase().includes(a)) bad.push(f + '：' + a + ' につないでいる');
   }
   /* 頁の頭の説明と共有のカード（2026-11-23）。説明は頁ごとに違い、短く、短い断りで終える。カードは canonical の所在を指し、
    * 題と説明は頁の title と description と同じ。404 は所在を持たないので、カードを出さない。どの頁も、帯の色と、ホーム画面のアイコンを持つ。 */
@@ -621,8 +617,7 @@ const EN_SAYS = {
     'Conclusion. Magic cannot be within knowledge not because it does not exist, but because it must not be there. The place where it must not be is within knowledge; the place where it may be is outside knowledge.',
     'declares in its top band "' + FRAME_EN + '"', 'If x is made a wizard, L10 is broken (Λ > 30), and if x is not, L1 is broken', '**Corollary. Magic must not be within knowledge.**',
     "it is a translation, and the Japanese page is the original of this version."],
-  'src/about.en.md': ["It judges no one's sexual experience.", 'It does not call any particular person a wizard.', 'Apart from "The scholarly text" below and the two locations of the same text at the very top of the home page, it is not linked to any research page.',
-    'Its DOI is not given here, because it has not been checked.', 'Inter Tight (Copyright 2022 The Inter Project Authors, SIL Open Font License 1.1)', "This site says nothing about anyone's sexual experience, the operator's included.",
+  'src/about.en.md': ["It judges no one's sexual experience.", 'It does not call any particular person a wizard.', 'It is not part of any academic research. It is not linked to research pages, in either direction.', 'Inter Tight (Copyright 2022 The Inter Project Authors, SIL Open Font License 1.1)', "This site says nothing about anyone's sexual experience, the operator's included.",
     'The head of every page carries a Google Search Console ownership token, but the pages send nothing to Google with it', FRAME_EN,
     "**The English pages**: translations of the Japanese pages, written by Claude at the operator's request. If the two differ, the Japanese page governs."],
   'src/faq.en.md': ['This site collects nothing from anyone.', CLASS_NOTE_EN, 'It is not elitism.', FRAME_EN, 'The operator does not speak for wizards.'],
@@ -787,9 +782,8 @@ function englishVerdict(x) {
     const stray = b.replace(/<[^>]+>/g, '').match(/[\u3040-\u30ff\u4e00-\u9fff]+/g);
     if (stray) bad.push(f + '：lang="ja" の外に日本語がある（' + stray.slice(0, 3).join('、') + '）');
   }
-  /* 断りと開示の英語：学術的な正文の DOI は確かめた一つだけ。 */
-  const ah = x['site/about.en.html'] || '';
-  if (!ah.includes(PAPER_LINK) || ah.split('doi.org').length !== 2) bad.push('英語の断りと開示：学術的な正文の DOI は、確かめた一つだけ');
+  /* 断りと開示の英語：2026-12-03 から、研究の所在を置かない。 */
+  if (/doi\.org|zenodo|hcommons|scholarly text/i.test(x['site/about.en.html'] || '')) bad.push('英語の断りと開示：研究の所在が残る');
   return bad;
 }
 
@@ -1246,14 +1240,14 @@ const breaks = [
   ['内輪ノリの断りを外す', mut('src/index.md', 'これは内輪ノリであり、気分を害する方がいる可能性があります。ご注意ください。', '')],
   ['選民思想の断りを外す', mut('src/about.md', '選民思想ではありません。', '')],
   ['代表の断りを外す', mut('site/guide.html', '運営者は魔法使いの代表ではありません。', '')],
-  ['論文の DOI をもう一つ足す', mut('site/about.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.99999999">x</a></main>')],
-  ['研究の頁へ、正文の例外の外でつなぐ', mut('site/faq.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.23114131">x</a></main>')],
-  ['英語の版の DOI を確かめずに書く', mut('src/about.md', 'その DOI は、ここには書いていません。確かめていないためです。', 'DOI は 10.5281/zenodo.0 です。')],
+  ['断りと開示に論文の DOI を戻す', mut('site/about.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.23114131">x</a></main>')],
+  ['研究の頁へつなぐ', mut('site/faq.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.23114131">x</a></main>')],
+  ['断りと開示の元に「学術的な正文」を戻す', mut('src/about.md', '\n## SNS\n', '\n## 学術的な正文\n\nx\n\n## SNS\n')],
   ['外のスクリプトを読む', mut('site/play.html', '<script src="assets/play.js" defer></script>', '<script src="https://cdn.example.com/x.js"></script>')],
-  ['学術的な活動とは別の枠だという断りを外す', mut('src/index.md', FRAME, '')],
+  ['学術の研究ではない枠だという断りを外す', mut('src/index.md', FRAME, '')],
   ['上の帯を外す', mut('site/strict.html', /<aside class="frame"[^\n]+\n/, '')],
   ['上の帯の文を弱める', mut('site/terms.html', '<span class="say">' + FRAME, '<span class="say">これは娯楽です。')],
-  ['下の欄の、別の枠だという断りを外す', Object.assign({}, real, { 'site/faq.html': real['site/faq.html'].split('<footer>')[0] + '<footer>' + real['site/faq.html'].split('<footer>')[1].replace('運営者の学術的な活動とは別の、エンターテインメントの枠です。', '') })],
+  ['下の欄の、別の枠だという断りを外す', Object.assign({}, real, { 'site/faq.html': real['site/faq.html'].split('<footer>')[0] + '<footer>' + real['site/faq.html'].split('<footer>')[1].replace('学術の研究ではない、エンターテインメントの枠です。', '') })],
   ['下の欄から「科学の法則ではなく」を外す', Object.assign({}, real, { 'site/guide.html': real['site/guide.html'].split('<footer>')[0] + '<footer>' + real['site/guide.html'].split('<footer>')[1].replace('科学の法則ではなく、', '') })],
   ['下の欄を消す', mut('site/privacy.html', /<footer>[\s\S]*<\/footer>/, '')],
   ['上の帯を見た目で隠す', mut('assets/style.css', '/* 上の帯：娯楽の枠 */', '/* 上の帯：娯楽の枠 */\n.frame { display: none; }')],
@@ -1567,7 +1561,7 @@ const ebreaks = [
   ['英語のはじめにの原理の行から巻を一つ外す', emut('src/index.en.md', 'Book III the dynamics of relationships, ', '')],
   ['英語のはじめにの原典の数を違える', emut('src/index.en.md', 'Nine definitions and ten laws.', 'Ten definitions and ten laws.')],
   ['英語の図鑑の法則の表から一行外す', emut('src/guide.en.md', /\| Law 6 Return [^\n]+\n/, '')],
-  ['英語の断りと開示に DOI をもう一つ足す', emut('site/about.en.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.99999999">x</a></main>')],
+  ['英語の断りと開示に DOI を戻す', emut('site/about.en.html', '</main>', '<a href="https://doi.org/10.5281/zenodo.23114131">x</a></main>')],
   ['英語の断りと開示から英語の頁の開示を外す', emut('src/about.en.md', 'If the two differ, the Japanese page governs.', '')],
   ['日本語の断りと開示から英語の頁の開示を外す', emut('src/about.md', '二つが食い違うときは、日本語の頁に従います。', '')],
   ['デザインの頁から英語の図の文字の扱いを外す', emut('src/design.md', '英語の文字も、形を色の名で指しません。', '')],
@@ -1606,7 +1600,7 @@ const ebreaks = [
   ['英語の README から別の枠だという断りを外す', emut('README.en.md', FRAME_EN, '')],
   ['英語の README からクラスの断りを外す', emut('README.en.md', CLASS_NOTE_EN, '')],
   ['日本語のデザインの頁から英語の頁の表を直す断りを外す', emut('src/design.md', '英語の頁（`src/design.en.md`）の表と文も、同じ変更で直します。', '')],
-  ['英語の断りと開示から英語の版の DOI の断りを外す', emut('src/about.en.md', 'Its DOI is not given here, because it has not been checked.', 'Its DOI is 10.5281/zenodo.0.')],
+  ['英語の断りと開示から、研究とつながない断りを外す', emut('src/about.en.md', 'It is not linked to research pages, in either direction.', '')],
 ];
 const emissed = ebreaks.filter(([, y]) => englishVerdict(y).length === 0 && legalEnVerdict(y).length === 0 && verdict(y).length === 0).map(([k]) => k);
 ok('壊して確かめる：英語の頁の断り・切り替え・hreflang・sitemap・原文・数・遊び場・図の文字のどれでも落ちる（' + (ebreaks.length - emissed.length) + ' / ' + ebreaks.length + '）', emissed.length === 0, emissed.join(' / '));
@@ -2558,11 +2552,12 @@ function mutant(a, b) {
  * 文は build.js から読まず、ここに同じ文を書いて固める（build.js ごと弱めても通らないように）。 */
 const TOP = {
   ja: { say: '魔法は実在しません。三十歳まで性経験が無いと魔法が使えるようになる、という主張は、経験的に偽です。', also: 'このサイトで言う魔法は、遊びの枠の中の言葉です。実在の力ではなく、何の効き目も約束しません。',
-    paper: '「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム', peer: '査読は受けていません', skip: '本文へ', title: '# ステルス・ウィザード', play: '> これは遊びです。' },
+    skip: '本文へ', title: '# ステルス・ウィザード', play: '> これは遊びです。' },
   en: { say: 'Magic does not exist. The claim that a person who has had no sexual experience by thirty becomes able to use magic is empirically false.', also: 'Magic, as this site uses the word, is a word inside the frame of a play. It is no real power, and it promises no effect of any kind.',
-    paper: '「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム', peer: 'not peer reviewed', skip: 'Skip to content', title: '# Stealth Wizard', play: '> This is a play.' },
+    skip: 'Skip to content', title: '# Stealth Wizard', play: '> This is a play.' },
 };
-const TOP_DOI = 'https://doi.org/10.5281/zenodo.23114131', TOP_KC = 'https://works.hcommons.org/records/vaa96-ss949';
+/* 2026-12-03 まで、断りの後に前提の文の題と二つの所在（Zenodo と KC Works）を置いていた。いまは置かない。所在の語は、どこにも戻さない。 */
+const RESEARCH_AT = /doi\.org|zenodo|hcommons|30歳魔法使い」都市伝説の構造分析/i;
 const SNS_FULL = { ja: 'SNS だけは、緩く運用しています。運営者の SNS の投稿は、このサイトの規程と検査の対象の外にあり、このサイトほど厳密には確かめていません。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。SNS の投稿は、このサイトの規程や約束の一部ではありません。緩いのは確かめの厳密さのことで、法令は SNS でも守ります。',
   en: "Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too." };
 const SNS_SHORT = { ja: 'SNS だけは、緩く運用しています。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。', en: 'Only social media is run loosely. Where a social media post and this site differ, this site prevails.' };
@@ -2590,22 +2585,21 @@ function premiseVerdict(x) {
     const T = TOP[lang], f = 'site/index' + (lang === 'en' ? '.en' : '') + '.html', h = x[f] || '';
     if (!h.includes('<body class="p-index">\n<a class="skip" href="#main">' + T.skip + '</a>\n<aside class="truth" ')) bad.push(f + '：本文へのつなぎのすぐ後（いちばん上）に、魔法の実在の断りが無い');
     const a = h.indexOf('<aside class="truth" '), e = a < 0 ? -1 : h.indexOf('</aside>', a), blk = a < 0 || e < 0 ? '' : h.slice(a, e);
-    const at = [blk.indexOf('<p class="truth-say">' + T.say + '</p>'), blk.indexOf(T.also), blk.indexOf(T.paper), blk.indexOf(T.peer), blk.indexOf('<a href="' + TOP_DOI + '" rel="noopener">'), blk.indexOf('<a href="' + TOP_KC + '" rel="noopener">')];
-    if (at.some((i) => i < 0) || at.some((i, k) => k && i <= at[k - 1])) bad.push(f + '：いちばん上の並び（偽だという断り・遊びの言葉だという断り・前提の文の題・査読の断り・Zenodo・KC Works）が違う');
-    if ((blk.match(/href="/g) || []).length !== 2) bad.push(f + '：いちばん上のつなぎが二つでない');
+    const at = [blk.indexOf('<p class="truth-say">' + T.say + '</p>'), blk.indexOf('<p class="truth-also">' + T.also + '</p>')];
+    if (at.some((i) => i < 0) || at[1] <= at[0]) bad.push(f + '：いちばん上の並び（偽だという断り・遊びの言葉だという断り）が違う');
+    if ((blk.match(/href="/g) || []).length !== 0) bad.push(f + '：いちばん上の断りにつなぎがある');
     if (e < 0 || h.indexOf('<aside class="frame"') < e) bad.push(f + '：いちばん上の断りが上の帯より後にある');
-    if (h.split('doi.org').length !== 2 || h.split('hcommons').length !== 2) bad.push(f + '：前提の文のつなぎは、いちばん上の二つだけ');
+    if (RESEARCH_AT.test(h)) bad.push(f + '：研究の所在か前提の文の題がある');
   }
   for (const f of Object.keys(x).filter((k) => /^site\/.+\.html$/.test(k) && !/^site\/index(\.en)?\.html$/.test(k))) if (x[f].includes('<aside class="truth"')) bad.push(f + '：いちばん上の断りは、はじめにの頁に置くもの');
   for (const [f, lang] of [['README.md', 'ja'], ['README.en.md', 'en']]) {
     const r = x[f] || '', T = TOP[lang];
     if (!r.startsWith(T.title + '\n\n> [!IMPORTANT]\n> ' + T.say + '\n> ' + T.also + '\n')) bad.push(f + '：いちばん上に、魔法の実在の断りが無い');
-    const at = [r.indexOf(T.say), r.indexOf(T.paper), r.indexOf(T.peer), r.indexOf('<' + TOP_DOI + '>'), r.indexOf('<' + TOP_KC + '>'), r.indexOf(T.play)];
-    if (at.some((i) => i < 0) || at.some((i, k) => k && i <= at[k - 1])) bad.push(f + '：いちばん上の並び（偽だという断り・前提の文の題・査読の断り・Zenodo・KC Works・遊びの断り）が違う');
-    if (r.split('doi.org').length !== 2 || r.split('hcommons').length !== 2 || r.split('zenodo').length !== 2) bad.push(f + '：前提の文の所在は、いちばん上の二つだけ');
+    if (!r.startsWith(T.title + '\n\n> [!IMPORTANT]\n> ' + T.say + '\n> ' + T.also + '\n\n' + T.play + '\n')) bad.push(f + '：いちばん上の断りのすぐ後が、遊びの断りでない');
+    if (RESEARCH_AT.test(r)) bad.push(f + '：研究の所在か前提の文の題がある');
   }
   const rule4 = ((x['CLAUDE.md'] || '').split('\n4. ')[1] || '').split('\n5. ')[0];
-  if (!rule4.includes('を置く（2026-11-30 に利用者が決めた）。') || !rule4.includes(TOP_KC) || !rule4.includes('はじめにの頁のいちばん上') || !rule4.includes('README のいちばん上') || !rule4.includes('Nusquama へつながない')) bad.push('CLAUDE.md の決めごと 4：2026-11-30 の例外の書き方');
+  if (!rule4.includes('例外は置かない。') || !rule4.includes('2026-12-03 に利用者が求めて外した。') || !rule4.includes('Nusquama へつながない') || RESEARCH_AT.test(rule4)) bad.push('CLAUDE.md の決めごと 4：例外を置かないことと、外した日');
   /* SNS：断りと開示と利用規約に全文、どの頁の下の欄に短い文。SNS の名もリンクも書かない。 */
   for (const [f, lang, h2] of [['src/about.md', 'ja', '## SNS'], ['src/about.en.md', 'en', '## Social media'], ['src/terms.md', 'ja', '## SNS'], ['src/terms.en.md', 'en', '## Social media']]) {
     const sec = ((x[f] || '').split('\n' + h2 + '\n')[1] || '').split('\n## ')[0];
@@ -2651,16 +2645,15 @@ function premiseSection() {
     ['偽だという断りを弱める', pm('site/index.html', '経験的に偽です。</p>', '経験的には確かめられていません。</p>')],
     ['英語の頁の偽だという断りを外す', pm('site/index.en.html', '<p class="truth-say">' + TOP.en.say + '</p>\n', '')],
     ['遊びの言葉だという断りを外す', pm('site/index.html', '<p class="truth-also">' + TOP.ja.also + '</p>\n', '')],
-    ['査読の断りを外す', pm('site/index.html', '。査読は受けていません）', '）')],
-    ['Zenodo と KC Works の順を入れ替える', pm('site/index.html', 'Zenodo：<a href="' + TOP_DOI + '"', 'Zenodo：<a href="' + TOP_KC + '"')],
-    ['いちばん上に三つ目のつなぎを足す', pm('site/index.html', '</ul>\n</aside>', '<li><a href="https://doi.org/10.5281/zenodo.23114130" rel="noopener">x</a></li></ul>\n</aside>')],
-    ['はじめにの本文に DOI をもう一つ置く', pm('site/index.html', '</main>', '<p><a href="https://doi.org/10.5281/zenodo.23114131" rel="noopener">x</a></p></main>')],
+    ['いちばん上の断りにつなぎを戻す', pm('site/index.html', '</p>\n</aside>', '</p>\n<ul><li><a href="https://doi.org/10.5281/zenodo.23114131" rel="noopener">x</a></li></ul>\n</aside>')],
+    ['はじめにの本文に DOI を置く', pm('site/index.html', '</main>', '<p><a href="https://doi.org/10.5281/zenodo.23114131" rel="noopener">x</a></p></main>')],
+    ['前提の文の題を英語の頁に戻す', pm('site/index.en.html', '</main>', '<p>「30歳魔法使い」都市伝説の構造分析</p></main>')],
     ['ほかの頁にもいちばん上の断りを置く', pm('site/faq.html', '<aside class="frame"', blk('ja') + '<aside class="frame"')],
     ['README のいちばん上の断りを外す', pm('README.md', '> ' + TOP.ja.say + '\n', '')],
-    ['README の前提の文を遊びの断りの後へ動かす', Object.assign({}, real, { 'README.md': real['README.md'].replace('> - Zenodo：<' + TOP_DOI + '>\n', '').replace('> これは遊びです。\n', '> これは遊びです。\n> - Zenodo：<' + TOP_DOI + '>\n') })],
-    ['英語の README の KC Works を外す', pm('README.en.md', '> - Knowledge Commons (KC Works) record: <' + TOP_KC + '>\n', '')],
-    ['README に Zenodo の所在をもう一つ書く', pm('README.md', '## 頁\n', '<https://zenodo.org/records/23114131>\n\n## 頁\n')],
-    ['CLAUDE.md の例外の日を外す', pm('CLAUDE.md', '2026-11-30 に利用者が決めた', '利用者が決めた')],
+    ['README の断りと遊びの断りの間に所在を戻す', pm('README.md', '> ' + TOP.ja.also + '\n\n', '> ' + TOP.ja.also + '\n>\n> - Zenodo：<https://doi.org/10.5281/zenodo.23114131>\n\n')],
+    ['英語の README に KC Works を戻す', pm('README.en.md', '## Pages\n', '<https://works.hcommons.org/records/vaa96-ss949>\n\n## Pages\n')],
+    ['README に Zenodo の所在を書く', pm('README.md', '## 頁\n', '<https://zenodo.org/records/23114131>\n\n## 頁\n')],
+    ['CLAUDE.md の外した日を外す', pm('CLAUDE.md', '2026-12-03 に利用者が求めて外した。', '利用者が求めて外した。')],
     ['断りと開示から SNS の文を外す', pm('src/about.md', SNS_FULL.ja, 'SNS だけは、緩く運用しています。')],
     ['英語の利用規約から SNS の文を外す', pm('src/terms.en.md', SNS_FULL.en, 'Only social media is run loosely.')],
     ['SNS の節にアカウントへのリンクを足す', pm('src/terms.md', SNS_FULL.ja + '\n', SNS_FULL.ja + '\nhttps://x.com/example\n')],
