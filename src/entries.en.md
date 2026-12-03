@@ -9,7 +9,7 @@ The text of each scene was written by the person who sent it in. Claude does not
 
 ## How taking part works
 
-Taking part means sending in a scene, and nothing else.
+Taking part through issues means sending in a scene, and nothing else. The rules for talking on Discord are on the [Participation rules](sanka.en.html) page.
 There is no way for anyone to sign up as a player or list themselves as a wizard.
 A list of names would line up real GitHub users as wizards.
 That would go against two rules of this site: no particular person is called a wizard, and no one's sexual experience is judged.
@@ -49,4 +49,4 @@ Removing an added scene, and editing or deleting an issue, can be asked for by t
 
 <!-- entries -->
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-04.

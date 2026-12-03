@@ -24,10 +24,11 @@ const NAME = 'ステルス・ウィザード';
 /* 頁の順。[元, 出力, 案内の短い名, 上の案内に出すか] 上に出さない頁は、下の欄からつなぐ。 */
 const PAGES = [['index', 'index', 'はじめに', true], ['canon', 'canon', '原典', true], ['strict', 'strict', '原理', true], ['guide', 'guide', '図鑑', true], ['entries', 'entries', 'みんなの図鑑', true], ['play', 'play', '遊び場', true], ['faq', 'faq', '問い', true],
   ['about', 'about', '断りと開示', false], ['terms', 'terms', '利用規約', false], ['privacy', 'privacy', '個人情報', false], ['requests', 'requests', '求めと連絡', false], ['legality', 'legality', '適法性の説明', false],
+  ['sanka', 'sanka', '参加の規程', false],
   ['design', 'design', 'デザインに関する法的な扱い', false]];
 /* 英語の頁（2026-11-23）。日本語の頁ごとに一つ、src/<名>.en.md から site/<名>.en.html を作る。英語の頁は訳で、日本語の頁がもと。
  * ここに挙げた頁だけに英語の頁がある。まだ英語の無い頁へのつなぎは、日本語の頁へ向け、hreflang="ja" を付ける。 */
-const EN_PAGES = ['index', 'canon', 'strict', 'guide', 'entries', 'play', 'faq', 'about', 'terms', 'privacy', 'requests', 'legality', 'design'];
+const EN_PAGES = ['index', 'canon', 'strict', 'guide', 'entries', 'play', 'faq', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
 const LANGS = ['ja', 'en'];
 const hasEn = (out) => out === '404' || EN_PAGES.includes(out);
 /* 頁のファイルの名と、所在。英語の頁は <名>.en.html。日本語のはじめには根（/）を所在とする。 */
@@ -374,12 +375,12 @@ const EMBLEMS = `<figure class="emblems"><div class="emb">
 </div><figcaption>原理の印、クラスの紋、三十の目盛り。目盛りの針は、三十の手前を指しています。三十歳は目安にすぎません（第五法則）。紋の帽子はクラスの印で、魔法使いの見た目ではありません。見た目には、杖も帽子もありません。</figcaption></figure>`;
 /* 頁の題の下に置く英語の添え名（飾り。読み上げからは外す）と、上の案内の英語。 */
 const EN = { index: 'Magus Occultus', canon: 'The Canon', strict: 'Principia Magi Occulti', guide: 'Field Guide', entries: 'Field Guide by Visitors', play: 'Playground', faq: 'FAQ',
-  about: 'Disclaimers & Disclosure', terms: 'Terms of Use', privacy: 'Privacy', requests: 'Requests & Contact', legality: 'On Legality', design: 'Legal Handling of the Design', 404: 'Not Found' };
+  about: 'Disclaimers & Disclosure', terms: 'Terms of Use', privacy: 'Privacy', requests: 'Requests & Contact', legality: 'On Legality', sanka: 'Participation Rules', design: 'Legal Handling of the Design', 404: 'Not Found' };
 /* 上の案内の英語。読み上げにも残す（見えている名と、読まれる名を揃える）。 */
 const NAV_EN = { index: 'Home', canon: 'Canon', strict: 'Principia', guide: 'Field Guide', entries: 'By Visitors', play: 'Playground', faq: 'FAQ' };
 /* 頁の題の上に置く小さな見出し。 */
 const EYEBROW = { index: '三十歳魔法使い都市伝説から生まれた、遊びのクラス', canon: '原典　定義九・法則十', strict: '原理　定義・要請・法則・定理', guide: '図鑑　十の法則の地味な現れ', entries: 'みんなの図鑑　読む人が寄せた場面', play: '遊び場　関係の上で働く法則', faq: '問いと答え',
-  about: '断りと開示', terms: '決まり', privacy: '決まり', requests: '決まり', legality: '決まり', design: '決まり', 404: '迷子' };
+  about: '断りと開示', terms: '決まり', privacy: '決まり', requests: '決まり', legality: '決まり', sanka: '決まり', design: '決まり', 404: '迷子' };
 /* 頁ごとの短い説明（meta の description と og:description）。どれも短い断りで終える（2026-11-23）。断りの全文は、頁の上の帯と下の欄にある。 */
 const DESC_TAIL = '遊びであり、科学ではありません。';
 const DESC = {
@@ -395,6 +396,7 @@ const DESC = {
   privacy: 'このサイトは何も集めません。配信の事業者、検索の側の集計、issue での求めの扱いを書いた頁です。',
   requests: '文の誤りの知らせ、記載を消すことや直すことの求め、権利者からの知らせの受け方です。',
   legality: 'このサイトが日本の法令のどこに触れうるかと、触れないための決めを、条文の写しと並べた頁です。法的な助言ではありません。',
+  sanka: '読む人が GitHub の issue と Discord で加わる場と、そこでの決まりの頁です。加われるのは 18 歳以上です。',
   design: '書体・印・ファビコン・図・共有のカードなど、見た目の部品の出所と許諾と、法令との関わりです。法的な助言ではありません。',
   404: 'この所在に頁はありません。',
 };
@@ -517,10 +519,10 @@ const PLAY_EN = `<div class="play" id="play">
 <script src="assets/play.js" defer></script>`;
 /* 英語の頁の、案内の名・題の上の小さな見出し・題の下の添え名・頁ごとの説明。添え名は、日本語の頁の名（はじめにと原理はラテン語）。 */
 const SHORT_EN = { index: 'Home', canon: 'Canon', strict: 'Principia', guide: 'Field Guide', entries: 'By Visitors', play: 'Playground', faq: 'FAQ',
-  about: 'Disclaimers and disclosure', terms: 'Terms of use', privacy: 'Privacy', requests: 'Requests and contact', legality: 'Notes on legality', design: 'Legal handling of the design' };
+  about: 'Disclaimers and disclosure', terms: 'Terms of use', privacy: 'Privacy', requests: 'Requests and contact', legality: 'Notes on legality', sanka: 'Participation rules', design: 'Legal handling of the design' };
 const EYEBROW_EN = { index: 'A play class from an urban legend', canon: 'Canon · nine definitions, ten laws', strict: 'Principia · definitions, postulates, laws, propositions',
   guide: 'Field guide · how the ten laws quietly show', entries: 'Field guide by visitors · scenes sent in by readers', play: 'Playground · laws at work on relationships', faq: 'Questions and answers',
-  about: 'Disclaimers and disclosure', terms: 'Rules', privacy: 'Rules', requests: 'Rules', legality: 'Rules', design: 'Rules', 404: 'Lost' };
+  about: 'Disclaimers and disclosure', terms: 'Rules', privacy: 'Rules', requests: 'Rules', legality: 'Rules', sanka: 'Rules', design: 'Rules', 404: 'Lost' };
 const SUB_EN = { index: ['la', 'Magus Occultus'], strict: ['la', 'Principia Magi Occulti'], 404: ['ja', '頁が見つかりません'] };
 const DESC_TAIL_EN = 'It is a play, not science.';
 const DESC_EN = {
@@ -536,13 +538,14 @@ const DESC_EN = {
   privacy: 'This site collects nothing. Notes on the hosting provider, search-side statistics, and how requests in issues are handled.',
   requests: 'How error reports, requests to remove or correct an entry, and notices from rights holders are received.',
   legality: 'Where this site might touch Japanese law and what it does to stay clear, with the Japanese statute texts. Not legal advice.',
+  sanka: 'Where readers can take part through GitHub issues and Discord, and the rules there. Participants must be 18 or over.',
   design: 'Where the visual parts come from, their licences, and how they relate to Japanese law. Not legal advice.',
   404: 'There is no page at this address.',
 };
 /* 404 の頁の英語。所在は根から書く。 */
 const NOT_FOUND_EN = '<h1>Page not found</h1>\n<p>There is no page at this address. By Law 6 it may just be invisible, but most likely it really is not here.</p>\n<p>Return to the <a href="/index.en.html">home page</a>.</p>';
 /* 英語の決まりの頁に一度だけ置く断り。二つの言葉の頁が食い違えば、日本語の頁に従う。 */
-const RULE_PAGES = ['terms', 'privacy', 'requests', 'legality', 'design'];
+const RULE_PAGES = ['terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
 const GOVERNS_EN = 'This page is an English version of a Japanese page. If the two differ, the Japanese page governs.';
 /* 頁の枠の英語。上の帯、上の欄、下の欄の決まった語。 */
 const UI = {

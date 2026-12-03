@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-04.
 
 ## Who handles information
 
@@ -48,6 +48,13 @@ Of these, only the title, text, language, law, date added, and whether it was ed
 The GitHub username is written neither on the page nor in `data/entries.json`. The issue number is not shown on the page either. It is kept in `data/entries.json` to meet requests for removal.
 GitHub holds the issue under its own rules. The issue itself stays public with the GitHub username of the person who opened it. The operator cannot stop anyone from tracing an issue from the text of a scene.
 On request, an added scene is removed promptly from the current version of the page and of `data/entries.json`. Requests to edit the body of an issue, or to delete the issue, are also met.
+
+## Discord
+
+A Discord (United States) server is used as a place where readers can talk. The rules are on the [Participation rules](sanka.en.html) page.
+Discord handles posts and account information under its own rules.
+The operator does not take information out of Discord for any other purpose.
+Personal information that is posted is removed by the operator on finding it.
 
 ## Giving issues to a language model
 
