@@ -122,32 +122,30 @@ function statutes(html, lang) {
   return (html.slice(0, last) + note + html.slice(last + 1)).split(END).join('');
 }
 /* どの頁の下にも出す断り。 */
-/* 運営者の学術的な活動とは別の枠であること（2026-11-21 に利用者が求めた）。どの頁の上の帯にも出す。 */
-const FRAME = 'これは運営者の学術的な活動とは別の、エンターテインメントの枠です。科学ではありません。';
-const FOOT = 'これは遊びです。運営者の学術的な活動とは別の、エンターテインメントの枠です。科学ではありません。都市伝説を題材にした娯楽の頁で、ここに書く法則は科学の法則ではなく、誰の性経験も評価せず、特定の人を指しません。内輪ノリであり、気分を害する方がいる可能性があります。ご注意ください。選民思想ではなく、運営者は魔法使いの代表ではありません。';
-/* はじめにの頁のいちばん上（2026-11-30 に利用者が求めた）。魔法の実在が経験的に偽であることを先に、その後に、この魔法体系が前提とする文の二つの所在を置く。
- * 偽だと言うのは運営者で、前提の文の主張ではない。前提の文はエッセイで、査読を受けていない（運営者の目録の記載）。DOI は DataCite で確かめた版の DOI だけを書く。
- * Knowledge Commons のレコードの番号は利用者から受け取ったもので、その DOI は受け取っていないので書かない。README のいちばん上にも同じ文を置き、検査が同じ文で固める。 */
-const PAPER_DOI = 'https://doi.org/10.5281/zenodo.23114131';
-const PAPER_KC = 'https://works.hcommons.org/records/vaa96-ss949';
+/* 学術の研究ではない枠であること（2026-11-21 に利用者が求めた）。どの頁の上の帯にも出す。
+ * 2026-12-03 まで「運営者の学術的な活動とは別の」と書いていた。運営者が研究者だという手がかりになるので、利用者が求めて改めた。 */
+const FRAME = 'これは学術の研究ではない、エンターテインメントの枠です。科学ではありません。';
+const FOOT = 'これは遊びです。学術の研究ではない、エンターテインメントの枠です。科学ではありません。都市伝説を題材にした娯楽の頁で、ここに書く法則は科学の法則ではなく、誰の性経験も評価せず、特定の人を指しません。内輪ノリであり、気分を害する方がいる可能性があります。ご注意ください。選民思想ではなく、運営者は魔法使いの代表ではありません。';
+/* はじめにの頁のいちばん上（2026-11-30 に利用者が求めた）。魔法の実在が経験的に偽であることを先に置く。偽だと言うのは運営者である。
+ * 2026-12-03 まで、その下に、この魔法体系が前提とする研究のエッセイの題と二つの所在（Zenodo と Knowledge Commons）を置いていた。
+ * 遊びの頁と研究の所在が結び付くと、切り取られたときに運営者の研究ごと笑いの種になるので、利用者が求めて外した。README のいちばん上にも同じ文を置き、検査が同じ文で固める。 */
 const TRUTH = {
   ja: { say: '魔法は実在しません。三十歳まで性経験が無いと魔法が使えるようになる、という主張は、経験的に偽です。', also: 'このサイトで言う魔法は、遊びの枠の中の言葉です。実在の力ではなく、何の効き目も約束しません。',
-    label: '魔法の実在について', paper: 'この魔法体系が前提とする文：「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム（エッセイ、日本語、版 1.0、2026-10-03。査読は受けていません）', kc: 'Knowledge Commons（KC Works）のレコード' },
+    label: '魔法の実在について' },
   en: { say: 'Magic does not exist. The claim that a person who has had no sexual experience by thirty becomes able to use magic is empirically false.', also: 'Magic, as this site uses the word, is a word inside the frame of a play. It is no real power, and it promises no effect of any kind.',
-    label: 'On whether magic exists', paper: 'The text this magic system presupposes: 〘「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム〙 (an essay in Japanese, version 1.0, 2026-10-03; not peer reviewed)', kc: 'Knowledge Commons (KC Works) record' },
+    label: 'On whether magic exists' },
 };
 function truthBlock(lang) {
   const T = TRUTH[lang === 'en' ? 'en' : 'ja'];
-  return '<aside class="truth" aria-label="' + esc(T.label) + '">\n<p class="truth-say">' + esc(T.say) + '</p>\n<p class="truth-also">' + esc(T.also) + '</p>\n<p class="truth-paper">' + esc(T.paper).replace(/〘([^〙]+)〙/g, '<span lang="ja">$1</span>') + '</p>\n'
-    + '<ul class="truth-links"><li>Zenodo' + (lang === 'en' ? ': ' : '：') + '<a href="' + PAPER_DOI + '" rel="noopener">10.5281/zenodo.23114131</a></li><li>' + esc(T.kc) + (lang === 'en' ? ': ' : '：') + '<a href="' + PAPER_KC + '" rel="noopener">vaa96-ss949</a></li></ul>\n</aside>\n';
+  return '<aside class="truth" aria-label="' + esc(T.label) + '">\n<p class="truth-say">' + esc(T.say) + '</p>\n<p class="truth-also">' + esc(T.also) + '</p>\n</aside>\n';
 }
 /* SNS だけは緩く運用していること（2026-11-30 に利用者が求めた）。全文は断りと開示と利用規約に置き、どの頁の下の欄にも短い文を置く。SNS のアカウントの名もリンクも書かない。 */
 const SNS = { ja: 'SNS だけは、緩く運用しています。運営者の SNS の投稿は、このサイトの規程と検査の対象の外にあり、このサイトほど厳密には確かめていません。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。SNS の投稿は、このサイトの規程や約束の一部ではありません。緩いのは確かめの厳密さのことで、法令は SNS でも守ります。',
   en: "Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too." };
 const SNS_FOOT = { ja: 'SNS だけは、緩く運用しています。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。', en: 'Only social media is run loosely. Where a social media post and this site differ, this site prevails.' };
 /* 英語の頁の上の帯と下の欄（2026-11-23）。日本語の FRAME と FOOT と同じことを、英語で言う。検査が同じ文で固める。 */
-const FRAME_EN = "This is an entertainment space, separate from the operator's academic work. It is not science.";
-const FOOT_EN = "This is a play. It is an entertainment space, separate from the operator's academic work. It is not science. This site is for fun, and its subject is an urban legend. The laws written here are not scientific laws. They judge no one's sexual experience and point at no particular person. This is an in-joke, and some people may find it offensive. Please keep that in mind. It is not elitism, and the operator does not speak for wizards.";
+const FRAME_EN = "This is an entertainment space, not academic research. It is not science.";
+const FOOT_EN = "This is a play. It is an entertainment space, not academic research. It is not science. This site is for fun, and its subject is an urban legend. The laws written here are not scientific laws. They judge no one's sexual experience and point at no particular person. This is an in-joke, and some people may find it offensive. Please keep that in mind. It is not elitism, and the operator does not speak for wizards.";
 const META_CSP ="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
 /* frame-ancestors は meta では効かないので、配信のヘッダーにだけ足す。 */
 const CSP = META_CSP + "; frame-ancestors 'none'";
@@ -790,4 +788,4 @@ function build() {
 }
 
 if (require.main === module) console.log('生成しました: site/（頁 ' + build() + '）');
-module.exports = { PAPER_DOI, PAPER_KC, TRUTH, truthBlock, SNS, SNS_FOOT, ARCHIVE_CLOSED, ARCHIVE_BOTS, E, FORM_URL, entriesHtml, loadEntries, ENTRIES_FILE, statuteEn, SUMMARY_K, RULE_PAGES, GOVERNS_EN, LAW_EN, ITEM_HEAD_EN, CITE_EN, BOOK_TOP, EN_PAGES, LANGS, hasEn, fileOf, urlOf, NAME_EN, FRAME_EN, FOOT_EN, HERO_EN, EMBLEMS_EN, CLASS_EN, PLAY_EN, SHORT_EN, EYEBROW_EN, DESC_EN, DESC_TAIL_EN, NOT_FOUND_EN, UI, FIG_EN, figText, CARD_ALT_EN, DESC, DESC_TAIL, CARD, THEME, NOT_FOUND, VERCEL, ROBOTS, LASTMOD_FILE, LASTMOD_NOTE, SITEMAP_PAGES, sha256, jstDay, lastmods, lastmodText, readLastmod, sitemap, headIds, tocList, CITE, GSC, INDEXNOW_KEY, EMBLEMS, MARK, FIG_STYLE, principiaItems, crossref, kanNum, principia, githubFig, EN, FRAME, CLASS, render, HERO, statutes, STATUTES, markdown, inline, page, build, PAGES, FOOT, CSP, META_CSP, BASE, NAME, PLAY };
+module.exports = { TRUTH, truthBlock, SNS, SNS_FOOT, ARCHIVE_CLOSED, ARCHIVE_BOTS, E, FORM_URL, entriesHtml, loadEntries, ENTRIES_FILE, statuteEn, SUMMARY_K, RULE_PAGES, GOVERNS_EN, LAW_EN, ITEM_HEAD_EN, CITE_EN, BOOK_TOP, EN_PAGES, LANGS, hasEn, fileOf, urlOf, NAME_EN, FRAME_EN, FOOT_EN, HERO_EN, EMBLEMS_EN, CLASS_EN, PLAY_EN, SHORT_EN, EYEBROW_EN, DESC_EN, DESC_TAIL_EN, NOT_FOUND_EN, UI, FIG_EN, figText, CARD_ALT_EN, DESC, DESC_TAIL, CARD, THEME, NOT_FOUND, VERCEL, ROBOTS, LASTMOD_FILE, LASTMOD_NOTE, SITEMAP_PAGES, sha256, jstDay, lastmods, lastmodText, readLastmod, sitemap, headIds, tocList, CITE, GSC, INDEXNOW_KEY, EMBLEMS, MARK, FIG_STYLE, principiaItems, crossref, kanNum, principia, githubFig, EN, FRAME, CLASS, render, HERO, statutes, STATUTES, markdown, inline, page, build, PAGES, FOOT, CSP, META_CSP, BASE, NAME, PLAY };
