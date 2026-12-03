@@ -31,7 +31,7 @@ Magic is turning a negative into the positive on its opposite side and returning
 - [Playground](play.en.html) A game on the relationships of 8 people: flip faces, store negatives, wait for the switch.
 - [FAQ](faq.en.html) Is it science? Who is a wizard? What happens on the thirtieth birthday?
 - [Disclaimers and disclosure](about.en.html) What this site is not, who wrote what, and the licences.
-- [Rules](terms.en.html) The terms of use. The privacy policy, requests and contact, notes on legality, and legal handling of the design can be opened from the footer of every page.
+- [Rules](terms.en.html) The terms of use. The privacy policy, requests and contact, notes on legality, participation rules, and legal handling of the design can be opened from the footer of every page.
 
 ## The first line of the canon
 
