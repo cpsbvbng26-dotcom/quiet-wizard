@@ -43,7 +43,8 @@ const LAWS = [
 const PREFACE = '本稿は論文とは別のものであり、著者の主体的な直観によるものである。';
 const PLAYFUL = '> これは遊びです。';
 /* 遊びと断る冒頭を持たない頁（原典と、決まりの頁）。 */
-const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'design'];
+/* 参加の規程（2026-12-04）も、ほかの決まりの頁と同じく、冒頭の遊びの句を持たず、上の帯と下の欄が断る。 */
+const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
 /* 条文の写しの SHA-256。写しを手で書き換えれば落ちる。
  * 2026-11-22 に改めた。デザインに関する法的な扱いが引く十の条を、運営者の別のリポジトリのコミット 85dd680 の写しから足したため。
  * もとからあった十の条は、その写しでも一字一句同じ。
@@ -51,6 +52,11 @@ const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'de
  * それまでの二十の条は、その写しでも一字一句同じ。 */
 const STATUTES_SHA = 'b86d857c48b1271273d59f3753270b9600d68ed0efbe380427cbd0141bd584ec';
 const LEGAL = {
+  /* 参加の規程（2026-12-04、利用者が issue と Discord の参加型にした）。18 歳以上、性経験を尋ねず明かさない、言語モデルに渡さない。 */
+  'src/sanka.md': ['18 歳以上の人。', '誰かを魔法使いと呼びません。自分や他人の性経験を、尋ねたり、明かしたりしません。', '性的な内容を書くこと。',
+    '運営者は、書き込みを言語モデルに渡しません。同意があっても渡しません。', '都市伝説を、本当のことのように語る場ではありません。魔法は実在しません。'],
+  'src/sanka.en.md': ['People aged 18 or over.', "No one is called a wizard. No one's sexual experience, one's own or anyone else's, is asked about or disclosed.", 'Post sexual content.',
+    'The operator gives posts to no language model, even with consent.', 'It is not a place to tell the urban legend as if it were true. Magic does not exist.'],
   'src/terms.md': ['この決まりは日本法に準拠します。', '話し合いで解決しない紛争は、法令の定める裁判所が管轄します。', 'この決まりは、法令が認める以上に運営者の責任を軽くしません。', 'このサイトは、誰からも料金を取りません。', '読む人に不利になる変更は、変える中身と効力の生じる日を、その日より前にこの頁で示します。', '同じ名や似た名の商標が登録されているかは、特許庁のデータベースで調べていません。', 'このサイトの文や図を、人の性経験を詮索したり、からかったり、責めたりする材料にすること。'],
   'src/privacy.md': ['サイトは、何も集めません。', '性経験・年齢・名前など、読む人についての何も尋ねません。', 'GitHub のアカウントを持たない人や、連絡先を公開しない人が、非公開で知らせる道は、いまはありません。'],
   'src/requests.md': ['運営者のほかの人が開いた issue の題・本文・コメントは、2026-11-30 から、どの言語モデルにも渡しません。', '同意があっても渡しません。', '判断の前に、その記載をいまの版から外します。'],
@@ -1212,6 +1218,8 @@ const breaks = [
   ['準拠法を外す', mut('src/terms.md', 'この決まりは日本法に準拠します。', '')],
   ['責任を軽くする', mut('src/terms.md', 'この決まりは、法令が認める以上に運営者の責任を軽くしません。', '運営者は一切の責任を負いません。')],
   ['集めると書く', mut('src/privacy.md', 'サイトは、何も集めません。', 'サイトは、アクセスを解析します。')],
+  ['参加の規程から、性経験を尋ねず明かさない旨を外す', mut('src/sanka.md', '誰かを魔法使いと呼びません。自分や他人の性経験を、尋ねたり、明かしたりしません。', '')],
+  ['英語の参加の規程から、18 歳以上の条件を外す', mut('src/sanka.en.md', 'People aged 18 or over.', 'Anyone.')],
   ['同意なく issue を言語モデルに渡す', mut('src/requests.md', '書いた人がその issue の中で同意したときだけ、', '')],
   ['弁護士の確認の断りを外す', mut('src/legality.md', '弁護士の確認は受けていません。', '')],
   ['条文の写しを手で変える', mut('verification/statutes-texts.json', '三年以下の拘禁刑', '二年以下の拘禁刑')],
@@ -1815,8 +1823,8 @@ const ENTRY_SAYS = {
   'src/requests.en.md': ['## Scenes in the Field Guide by Visitors', 'On a request, the scene is removed promptly from the current version of the page and of `data/entries.json`, before any decision.', 'Requests to edit the body of an issue, and to delete an issue, are also met.', 'the body is edited or the issue deleted without waiting for a request.', 'The box under "Use of a language model" on the form of the Field Guide by Visitors was removed on 2026-11-30.'],
   'src/about.md': ['- **みんなの図鑑の場面**：寄せた人が書いた文です。', 'Claude は、寄せられた場面を書きません。'],
   'src/about.en.md': ['- **The scenes of the Field Guide by Visitors**: texts written by the people who sent them in.', 'Claude does not write the scenes.'],
-  'README.md': ['参加は、みんなの図鑑に場面を寄せることだけです。', 'node intake/entry.js --self-test'],
-  'README.en.md': ['Taking part means sending a scene to the Field Guide by Visitors, and nothing else.', 'node intake/entry.js --self-test'],
+  'README.md': ['issue での参加は、みんなの図鑑に場面を寄せることだけです。', '加われるのは 18 歳以上で、決まりはサイトの[参加の規程](https://quiet-wizard.vercel.app/sanka.html)にあります。', 'node intake/entry.js --self-test'],
+  'README.en.md': ['Taking part through issues means sending a scene to the Field Guide by Visitors, and nothing else.', 'Participants must be 18 or over', 'node intake/entry.js --self-test'],
   'CLAUDE.md': ['参加は、みんなの図鑑（`src/entries.md`）に場面を寄せることだけ', 'node intake/entry.js --self-test', 'Claude にもほかの言語モデルにも渡さない。同意があっても渡さない。どの様式にも、言語モデルに渡すことへの同意の欄を置かない。', '言語モデルに渡すことへの同意の欄は、2026-11-30 に外した（決めごと 12）。'],
 };
 /* 参加の法的な扱い（2026-11-23）。危うさの行、写しに無い法令は名と番号だけで文を引かないこと、引いた条文はどれも写しの文の一部であること。 */
