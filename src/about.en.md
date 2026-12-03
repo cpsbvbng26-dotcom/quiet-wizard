@@ -2,7 +2,7 @@
 
 ## What this site is not
 
-- This is an entertainment space, separate from the operator's academic work. It is not science.
+- This is an entertainment space, not academic research. It is not science.
 - They are not scientific laws. The laws of the canon were written from the author's intuition.
 - It is not medical, psychological, or sexual advice. It judges no one's sexual experience.
 - It does not call any particular person a wizard. Nor is it material for making fun of anyone.
@@ -10,18 +10,7 @@
 - It is not elitism. Wizards are not treated as better than other people, or as chosen. Having or lacking sexual experience does not make anyone worth more or less.
 - The operator does not speak for wizards. Nothing here was written on anyone's behalf.
 - It is not a paper. The canon itself says that it "is not a paper".
-- It is not part of the operator's research. Apart from "The scholarly text" below and the two locations of the same text at the very top of the home page, it is not linked to any research page.
-
-## The scholarly text
-
-A scholarly analysis of this urban legend exists apart from this site. That analysis is the authoritative text; this site is reading for fun.
-
-- Title: 〘「30歳魔法使い」都市伝説の構造分析 —— クラスチェンジと強化解除の物語的メカニズム〙 (a structural analysis of the "wizard at thirty" urban legend, on the narrative mechanisms of class change and buff removal; in Japanese, version 1.0, 2026-10-03)
-- DOI: [10.5281/zenodo.23114131](https://doi.org/10.5281/zenodo.23114131) (Zenodo)
-- Knowledge Commons record: vaa96-ss949
-- An English version 1.1 (The "Wizard at Thirty" Urban Legend: A Structural Analysis) is also on Knowledge Commons and Zenodo. Its DOI is not given here, because it has not been checked.
-
-That text has not been peer reviewed. The canon and the Principia of this site are not part of it.
+- It is not part of any academic research. It is not linked to research pages, in either direction.
 
 ## Who wrote what
 
@@ -60,4 +49,4 @@ Only social media is run loosely. The operator's social media posts are outside 
 
 Errors are received as issues in the [repository](https://github.com/cpsbvbng26-dotcom/quiet-wizard). How they are received is set out in [requests and contact](requests.en.html).
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.

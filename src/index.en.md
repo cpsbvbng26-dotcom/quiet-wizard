@@ -5,7 +5,7 @@ A Stealth Wizard is a play class that no one can spot by looks.
 <!-- emblems -->
 
 > This is a play.
-> This is an entertainment space, separate from the operator's academic work. It is not science.
+> This is an entertainment space, not academic research. It is not science.
 > This site is for fun. Its subject is the urban legend that "if you are still a virgin at thirty, you become a wizard."
 > The "laws" here are not scientific laws. They are not medical or psychological claims either, and they judge no one's sexual experience.
 > Nor do they call any particular person a wizard.
@@ -42,6 +42,5 @@ The canon begins like this.
 
 This site is not a paper either.
 It takes the image of the wizard from that intuition and digs into it as a play.
-A scholarly analysis of this urban legend exists separately ([Disclaimers and disclosure](about.en.html), "The scholarly text").
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-03.
