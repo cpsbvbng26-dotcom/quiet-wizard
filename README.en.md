@@ -28,7 +28,7 @@ On the English rule pages, statutes are quoted in the Japanese original, and the
 
 ## Taking part
 
-Taking part through issues means sending a scene to the Field Guide by Visitors, and nothing else. Discord is also used as a place where readers can talk (one server shared with two other sites run by the operator, with a room for each; the invitation is https://discord.gg/FmYRTTCNq). Participants must be 18 or over, and the rules are on the site's [Participation rules](https://quiet-wizard.vercel.app/sanka.en.html) page.
+Taking part through issues means sending a scene to the Field Guide by Visitors, and nothing else. Discord is also used as a place where readers can talk (one server shared with one other site run by the operator, with a room for each; the invitation is https://discord.gg/FmYRTTCNq). Participants must be 18 or over, and the rules are on the site's [Participation rules](https://quiet-wizard.vercel.app/sanka.en.html) page.
 There is no way for anyone to sign up as a player or list themselves as a wizard.
 A list of names would line up real GitHub users as wizards.
 That would go against two rules of this site: no particular person is called a wizard, and no one's sexual experience is judged.
