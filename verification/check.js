@@ -1165,6 +1165,21 @@ function designVerdict(x) {
   if (allR.some((r) => r.sel.some((z) => /:lang\(en\)/.test(z)) && /text-align:\s*justify/.test(r.body))) bad.push('英語の頁を両端そろえにしている');
   for (const want of ['はじめにのいちばん上の断りは、頁の初めに置いたまま、字を大きくしました。小さくも薄くもせず、隠しもしません。', '日本語の本文の段と箇条は、両端をそろえて組みます。英語の頁は、左にそろえます。', '足したのは style.css の指定だけで、画像も書体も足していません。'])
     if (!md.includes(want)) bad.push('頁：仕上げ（2026-12-01）の文：' + want.slice(0, 20));
+  /* 洗練（2026-12-08）。飾りの線と菱形と矢じりは、文字を持たない擬似要素で描く。擬似要素に置く文字は、はじめにの断りの札と、見出しと目次の番号と、
+   * 狭い画面の表の欄の名だけ（読み上げに、決めていない文字を渡さない）。下の欄の帯は、印刷で外す。帯が頁を横に広げないことは、ブラウザでの検査のはみ出しが見る。 */
+  const PSEUDO_OK = ['""', 'none', '"断り"', '"Notice"', 'counter(chapter, decimal-leading-zero)', 'counter(idx, decimal-leading-zero)', 'attr(data-col)'];
+  const pseudo = [...css.matchAll(/(?:^|[;{\s])content:\s*([^;}]+)/g)].map((m) => m[1].trim());
+  if (!pseudo.length) bad.push('擬似要素の content が見つからない（読み方の誤り）');
+  for (const v of pseudo) if (!PSEUDO_OK.includes(v)) bad.push('擬似要素に、決めていない文字を置く：' + v);
+  if (!allR.some((r) => r.sel.includes('footer') && /border-image:[^;]*\bfill\b[^;]*100vmax/.test(r.body))) bad.push('下の欄の帯を border-image の張り出しで描いていない');
+  if (!printRules.some((r) => r.sel.includes('footer') && /border-image:\s*none !important/.test(r.body))) bad.push('印刷で、下の欄の帯を外していない');
+  const de12 = x['src/design.en.md'] || '';
+  for (const [want, doc] of [['飾りの線と菱形と矢じりは、文字を持たない擬似要素で描き、読み上げに渡しません。', md], ['擬似要素に置く文字は、はじめにの断りの札（「断り」と「Notice」）、見出しと目次の番号、狭い画面の表の欄の名だけです。', md],
+    ['帯は border-image の外への張り出しで描くので、頁を横に広げません。', md], ['印刷では、下の欄の帯と引用の淡い地を外します。', md],
+    ['Decorative lines, diamonds and arrowheads are drawn as pseudo-elements without text, so screen readers are not given them.', de12],
+    ['The only text placed in pseudo-elements is the label of the notice on the home page ("〘断り〙" and "Notice"), the numbers of headings and contents, and the column names of tables on narrow screens.', de12],
+    ['The band is drawn with the outset of border-image, so it does not widen the page.', de12], ['In print, the footer band and the soft ground of quotations are removed.', de12]])
+    if (!doc.includes(want)) bad.push('頁：洗練（2026-12-08）の文：' + want.slice(0, 20));
   /* 条文：引いた条はすべて写しにあり、抜粋は写しの文の一部で、頁に原文のまま出る。出どころのコミットを書く。 */
   let S = {};
   try { S = JSON.parse(x['verification/statutes-texts.json']); } catch (e) { bad.push('条文の写しが読めない'); }
@@ -1470,6 +1485,12 @@ const dbreaks = [
   ['頁の高さの段の数を違える', dmut('src/design.md', '高さは四つの段', '高さは三つの段')],
   ['図の四隅の鉤を縁の明かりで覆う', dmut('assets/style.css', '.fig { background-color: var(--paper); border-radius: var(--r1); box-shadow: var(--sh1); }', '.fig { background-color: var(--paper); border-radius: var(--r1); box-shadow: var(--sh1), var(--bevel); }')],
   ['クラス表の四隅の鉤を内側の線で覆う', dmut('assets/style.css', '.class-sheet { border: 1px solid;', '.class-sheet { box-shadow: inset 0 0 0 1px #262b33; border: 1px solid;')],
+  ['節の前の菱形に文字を置く', dmut('assets/style.css', 'main > h3::before { content: "";', 'main > h3::before { content: "◆";')],
+  ['はじめにの目次の矢じりを文字にする', dmut('assets/style.css', '.p-index main > ul > li::after { content: "";', '.p-index main > ul > li::after { content: "→";')],
+  ['頁から擬似要素の文字の決めを外す', dmut('src/design.md', '擬似要素に置く文字は、はじめにの断りの札（「断り」と「Notice」）、見出しと目次の番号、狭い画面の表の欄の名だけです。', '')],
+  ['英語の頁から擬似要素の文字の決めを外す', dmut('src/design.en.md', 'The only text placed in pseudo-elements', 'Text placed in pseudo-elements')],
+  ['下の欄の帯を外して頁の文と違える', dmut('assets/style.css', 'border-image: linear-gradient(var(--hair) 0 1px, var(--tint) 1px) fill 0 / 0 / 0 100vmax;', 'background: var(--tint);')],
+  ['印刷で下の欄の帯を残す', dmut('assets/style.css', '@media print { footer { border-image: none !important; }', '@media print { footer { border-image: inherit; }')],
 ];
 const dmissed = dbreaks.filter(([, y]) => designVerdict(y).length === 0).map(([k]) => k);
 ok('壊して確かめる：部品の表・許諾・書体の名・書体の名前表と字・許諾の文・SVG の要素・ラスター・色の比・動き・代わりの文・拡大・フォーカス・条文の抜粋と引用と出どころ・正式の名のどれでも落ちる（' + (dbreaks.length - dmissed.length) + ' / ' + dbreaks.length + '）', dmissed.length === 0, dmissed.join(' / '));
