@@ -106,12 +106,12 @@
       "sha256": "c770aafe069f0fbfb14e67bb430a677015011fad02e04b4e27ea86383536f6f9"
     },
     "design.html": {
-      "date": "2026-12-04",
-      "sha256": "8aab9a6e00be0f8c7428c328d0c857ae76209831ffa7d4ceebc17af1c1d5b334"
+      "date": "2026-12-08",
+      "sha256": "6224f1a2dabe84100fa162e0e96857b2f9cf2386a3d35240ce45b9944a1c3c99"
     },
     "design.en.html": {
-      "date": "2026-12-04",
-      "sha256": "4bc92f684cf9c83319b35d8701543580edcea0063f601b97db04d6620c3d6f72"
+      "date": "2026-12-08",
+      "sha256": "faeeb7c3438c8e90bd3e9312ada37e775f128b5d8e5e0cd0bac6f725ea181052"
     }
   }
 }
