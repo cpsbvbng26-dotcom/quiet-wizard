@@ -494,3 +494,93 @@ main > .table { max-width: calc(var(--measure) + 8rem); }
 }
 /* 印刷では、いちばん上の断りを白地の黒字にする。 */
 @media print { .truth { background: none !important; border-bottom-color: #000 !important; } .truth, .truth * { color: #000 !important; } }
+
+/* 洗練（2026-12-08）。文と決まりは変えず、組みと線と色の細部だけを整える。足したのは、このファイルの指定だけで、画像も書体も足していない。
+ * 箱を軽くし、線は細い罫に寄せる。見出しは大きさの段をはっきりさせ、英語の頁は字間を英文の組みに戻す。
+ * 飾りの線と菱形と矢じりは、文字を持たない擬似要素で描き、読み上げに渡さない。触れたときの動きは、動きを減らす設定で止まる。
+ * 角は、これまでのとおり、建築の図面のように、ほとんど丸めない。 */
+:root { --rule: color-mix(in srgb, var(--hair) 60%, transparent); --goldline: color-mix(in srgb, var(--gold) 55%, transparent); --ease: cubic-bezier(.2, .7, .2, 1); }
+body { font-kerning: normal; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body::after { opacity: .22; }
+
+/* つなぎ：下線を細く淡くし、触れたときだけ金にする。 */
+a { text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); text-underline-offset: .3em; transition: color .2s, text-decoration-color .2s; }
+a:hover { text-decoration-color: var(--gold); }
+
+/* 見出しの段。題、章、節の大きさの差をはっきりさせ、章の上を広く空ける。章の罫は右へ消えていく。節の前には金の小さな菱形を置く。 */
+h1 { font-size: clamp(1.6rem, 1.05rem + 2.2vw, 2rem); line-height: 1.38; letter-spacing: .045em; }
+.en-title { margin-bottom: 2.9rem; }
+h2 { font-size: clamp(1.14rem, 1rem + .6vw, 1.3rem); letter-spacing: .06em; margin-top: 4.4rem; margin-bottom: 1.4rem; gap: 1rem; }
+h2::after { background: linear-gradient(90deg, var(--hair), transparent); }
+main > h3 { font-size: 1.04rem; letter-spacing: .06em; margin-top: 2.8rem; margin-bottom: .7rem; }
+main > h3::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: .75rem; vertical-align: .22em; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+/* 引用：左の金の線に、右へ消える面の色の地を添える。地は --paper と --bg のあいだの色なので、文字の色の比は二つの比のあいだにある。 */
+blockquote { padding: 1.1rem 1.2rem 1.1rem 1.4rem; border-left: 2px solid var(--goldline); border-radius: 0 var(--r1) var(--r1) 0; background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 80%, transparent), transparent 88%); }
+code { padding: .06rem .34rem; border: 1px solid var(--rule); border-radius: var(--r1); }
+
+/* 表：頭の行を小さく締め、行を少し広げる。広い画面では、触れた行に淡い地を敷く。 */
+.table { margin-top: 1.6rem; margin-bottom: 1.9rem; }
+table { font-variant-numeric: tabular-nums; }
+th { font-family: var(--head); font-size: .68rem; letter-spacing: .2em; padding-top: .6rem; padding-bottom: .65rem; }
+@media (min-width: 34.01rem) {
+  th:first-child, td:first-child { padding-left: .7rem; }
+  td { padding-top: .9rem; padding-bottom: .9rem; transition: background .2s; }
+  tr:hover > td { background: color-mix(in srgb, var(--tint) 75%, transparent); }
+}
+
+/* いちばん上の断り：下の線を少し細くする。字の大きさと太さと色は変えない。 */
+.truth { border-bottom-width: 2px; }
+
+/* 上の帯：枠の札を細く、地をわずかに金に寄せる。 */
+.frame .tag { padding: .02rem .5rem .02rem .7rem; font-size: .64rem; border-color: rgba(205, 180, 126, .6); background: rgba(205, 180, 126, .07); }
+
+/* 上の欄：金の二本の線を 1px の細い線にし、間を詰める。言葉の切り替えは、平らな細い枠にする。 */
+header { margin-bottom: 3px; box-shadow: 0 2px 0 var(--bg), 0 3px 0 var(--mastgold), var(--sh3); }
+header .mast { padding-block: 1.25rem 1.05rem; }
+header nav { gap: .2rem 2rem; padding-block: .6rem .72rem; }
+header nav .en { font-size: .58rem; letter-spacing: .26em; }
+header nav a:hover { border-bottom-color: color-mix(in srgb, var(--mastgold) 45%, transparent); }
+header .lang { padding: .24rem .8rem; font-family: var(--display); font-size: .7rem; letter-spacing: .14em; border-color: #3a3f48; background: transparent; box-shadow: none; transition: color .2s, border-color .2s, background .2s; }
+header .lang:hover { color: var(--mastgold); border-color: var(--mastgold); background: rgba(205, 180, 126, .07); box-shadow: none; }
+
+/* はじめに：題の下の金の線を、両端の消える細い線にする。断りの札は、上の金の線を細くし、四隅をそろえる。目次の項には、右に矢じりを置く。 */
+.p-index .en-title::after { width: 6rem; height: 1px; margin-top: 1.4rem; background: linear-gradient(90deg, transparent, var(--gold) 22%, var(--gold) 78%, transparent); }
+.p-index main > blockquote:first-of-type { border-top-width: 2px; border-radius: var(--r2); }
+.p-index main > ul { border-top-color: var(--goldline); }
+.p-index main > ul > li { padding-right: 2.2rem; }
+.p-index main > ul > li::after { content: ""; position: absolute; right: .9rem; top: 50%; width: .42rem; height: .42rem; margin-top: -.21rem; border-top: 1px solid var(--muted); border-right: 1px solid var(--muted); transform: rotate(45deg); transition: right .25s var(--ease), border-color .25s; }
+.p-index main > ul > li:hover::after { right: .6rem; border-color: var(--gold); }
+
+/* 目次の面：上の線を金にし、角をそろえる。 */
+.toc { border-top-color: var(--gold); border-radius: var(--r2); }
+.langnote { border: 0; border-left: 2px solid var(--goldline); }
+
+/* 下の欄：頁の幅いっぱいに淡い地の帯を敷き、上に細い罫を引く。帯は border-image の外への張り出しで描くので、頁を横に広げない。 */
+footer { margin-top: 3.4rem; padding-block: 3.4rem 3.6rem; border: 0 solid; border-image: linear-gradient(var(--hair) 0 1px, var(--tint) 1px) fill 0 / 0 / 0 100vmax; }
+footer .wordmark { margin-bottom: 1.9rem; }
+footer nav { margin-top: 1.6rem; padding-top: 1.1rem; gap: .3rem 1.6rem; border-top: 1px solid var(--rule); }
+footer nav a { color: var(--muted); }
+footer nav a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* 英語の頁：日本語の頁の字間（.1em から .3em）を英文に持ち込まない。小さな見出しは大文字で字間を空け、本文と説明は詰める。 */
+html:lang(en) body { font-size: 1.0625rem; }
+html:lang(en) main > h1 { letter-spacing: -.012em; font-weight: 650; }
+html:lang(en) h2 { letter-spacing: -.004em; }
+html:lang(en) .eyebrow { font-family: var(--display); font-weight: 500; font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; }
+html:lang(en) .p-index main > .en-title + p { font-weight: 300; font-size: clamp(1.14rem, 3.6vw, 1.42rem); line-height: 1.6; letter-spacing: 0; }
+html:lang(en) .emblems figcaption, html:lang(en) .cap, html:lang(en) .fig figcaption, html:lang(en) .eye-switch, html:lang(en) nav, html:lang(en) footer, html:lang(en) .frame p { letter-spacing: .01em; }
+html:lang(en) th, html:lang(en) .cls-stats dt { font-family: var(--display); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+html:lang(en) .frame .tag, html:lang(en) .cls-kind, html:lang(en) .class-sheet h3, html:lang(en) .eye h3, html:lang(en) .p-index main > blockquote:first-of-type::before { font-family: var(--display); font-size: .62rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+html:lang(en) blockquote p:first-child, html:lang(en) .p-strict main > p:has(> strong:first-child), html:lang(en) .toc-books a { letter-spacing: .004em; }
+html:lang(en) .orig-k, html:lang(en) .proof-k { font-family: var(--display); font-size: .6rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+
+/* 狭い画面：上の欄の案内を四つの列にそろえる。下の欄の帯の上と下を詰める。 */
+@media (max-width: 34rem) {
+  header nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; justify-items: center; gap: .1rem .6rem; padding-block: .5rem .6rem; }
+  header nav a, header nav > span { white-space: nowrap; }
+  h2 { margin-top: 3.2rem; }
+  footer { padding-block: 2.6rem 2.8rem; }
+}
+/* 印刷では、下の欄の帯と、引用の淡い地を外す。 */
+@media print { footer { border-image: none !important; } blockquote { background: none !important; } }
