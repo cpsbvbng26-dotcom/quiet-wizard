@@ -74,36 +74,36 @@
       "sha256": "b081d276b24a8f7ee88080ac3af51b68a8f5d2191bc17244fe3a99551ab50b3b"
     },
     "privacy.html": {
-      "date": "2026-12-04",
-      "sha256": "570827943dad0b7bd14d27ab10945ad7f7e549f98ae3f6f7cbe32581bb634357"
+      "date": "2026-12-10",
+      "sha256": "f099bd9319174b88a04afa9978712c3be50210f577f24671f0ccf9a1d64a736b"
     },
     "privacy.en.html": {
-      "date": "2026-12-04",
-      "sha256": "6628e533c916411f630e19425d056e6686c1f0828bb2aa0e3342efa8536037bf"
+      "date": "2026-12-10",
+      "sha256": "695afd4c4843e9c7d49e579f1c41ec1f6c597c565c593543159cc7a764da0193"
     },
     "requests.html": {
-      "date": "2026-12-04",
-      "sha256": "b219f65410dc28e3de9de7ab094e522fc49303094608d2cc0065bd32d047cb7f"
+      "date": "2026-12-10",
+      "sha256": "3d86300ea81b41a2e880cb9ddafd24c5cbeac5ec035b5484b64c5b978379791a"
     },
     "requests.en.html": {
-      "date": "2026-12-04",
-      "sha256": "3d6d5a60a586d05afc0ce5ace1fe7caa4d294226970a1e3c9bd037237e900b2f"
+      "date": "2026-12-10",
+      "sha256": "02e651c81ea7e7459e5c53899abc6768d611b92b57b9e9dcf0227b40f72b4b07"
     },
     "legality.html": {
-      "date": "2026-12-04",
-      "sha256": "dcff54d5fe8758ee538a6ed604c884cea8e6e39241f5e6610a19ec5c454b69ca"
+      "date": "2026-12-10",
+      "sha256": "4c7e09c25f72ad79ee1dcff2e33e33e47a9e8c4c900a0e4c03a88f16150410e1"
     },
     "legality.en.html": {
-      "date": "2026-12-04",
-      "sha256": "5d074520c711df4e3d8ef51d52891bb66bf6506a8711fc4fea8fa343d4da0213"
+      "date": "2026-12-10",
+      "sha256": "5fc71f3abd60e06f71dadbe50cbb4fa48b533930e1af22a1e90f457c5fbeca45"
     },
     "sanka.html": {
-      "date": "2026-12-04",
-      "sha256": "d1f862696bead1e456034aafa19f06fe969136d08d8145fb2f92f22b98d016bf"
+      "date": "2026-12-10",
+      "sha256": "f3c54b5e91e5d567b5db4b173955eae25e28765c98adc0d838c46bb241a0ea8b"
     },
     "sanka.en.html": {
-      "date": "2026-12-04",
-      "sha256": "c770aafe069f0fbfb14e67bb430a677015011fad02e04b4e27ea86383536f6f9"
+      "date": "2026-12-10",
+      "sha256": "8e472a5647397eff9f65118c62bcd161416b3b9b85bc0baf9a58a191599fc59f"
     },
     "design.html": {
       "date": "2026-12-08",
