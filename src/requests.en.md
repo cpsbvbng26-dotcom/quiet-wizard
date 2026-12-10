@@ -1,6 +1,6 @@
 # Requests and Contact
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-10.
 
 ## What is received
 
@@ -33,6 +33,12 @@ If they have not, the operator replies in the issue without going into the detai
 - Scenes on the page are shown without the sender's name. The name shown with an issue comes from GitHub's rules, and hiding it means deleting the issue.
 - Requests to edit the body of an issue, and to delete an issue, are also met. GitHub's edit history, and copies made outside GitHub, may be beyond the operator's reach.
 - When the operator finds personal information, or anything against the rules, written in an issue, the body is edited or the issue deleted without waiting for a request.
+
+## Posts in the Discord room
+
+- A request to remove a post about oneself, or one that touches one's rights, is received in the way set out above. It can also be told to the operator inside Discord.
+- On such a request, the post is removed before any decision.
+- Discord holds the sender information for the room. Requests to disclose sender information go to Discord. The operator sees only what Discord shows a room's administrator.
 
 ## Language models
 

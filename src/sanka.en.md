@@ -1,6 +1,6 @@
 # Participation rules
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## About this page
 
@@ -13,6 +13,7 @@ It is always assumed that people outside are reading.
 
 - GitHub issues: contributions go through the forms of this repository. An issue is public on GitHub from the moment it is opened.
 - Discord: one server is shared with one other site run by the operator, with a room for each site.
+- The server is shared. On joining, one's Discord profile and the fact of joining are visible to the participants of both rooms.
 - The Discord invitation is [https://discord.gg/FmYRTTCNq](https://discord.gg/FmYRTTCNq).
 - [This site's room on Discord](https://discord.com/channels/1578081405043220541/1578085068487008360) opens after joining the server.
 
@@ -47,6 +48,7 @@ When someone turns out to be under 18, their posts are removed and they are remo
 - The operator removes posts that break the rules on this page. People who break them repeatedly or seriously are removed from the place.
 - The operator does not check every post in advance, and deals with posts as they are noticed.
 - A request to remove a post about oneself, or one that touches one's rights, is made as the [Requests](requests.en.html) page describes.
+- The operator does not call for meeting in person or for people to gather either.
 - The operator gives posts to no language model, even with consent. Whether to remove a post is decided by the operator, who reads it in person.
 
 ## What is posted
@@ -59,6 +61,7 @@ When someone turns out to be under 18, their posts are removed and they are remo
 
 - GitHub and Discord are both businesses in the United States, and each handles posts and account information under its own rules.
 - The operator does not take information out of them for any other purpose.
+- As the server's administrator, the operator can see user names, display names, avatars, the day each person joined the server, and posts in the server. Direct messages between participants are not visible to the operator. What the operator sees is used only to keep the participation rules. An account removed from the place stays on Discord's ban list.
 - Details are on the [Privacy](privacy.en.html) page.
 
 ## Revising this page

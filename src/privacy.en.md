@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## Who handles information
 
@@ -54,6 +54,8 @@ On request, an added scene is removed promptly from the current version of the p
 A Discord (United States) server is used as a place where readers can talk. The rules are on the [Participation rules](sanka.en.html) page.
 Discord handles posts and account information under its own rules.
 The operator does not take information out of Discord for any other purpose.
+As the server's administrator, the operator can see user names, display names, avatars, the day each person joined the server, and posts in the server. Direct messages between participants are not visible to the operator. What the operator sees is used only to keep the participation rules. An account removed from the place stays on Discord's ban list.
+The server is shared with the room of one other site run by the operator.
 Personal information that is posted is removed by the operator on finding it.
 
 ## Giving issues to a language model
