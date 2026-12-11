@@ -27,6 +27,23 @@ The urban legend is only its subject, and its claim remains empirically false.
 What sets it apart from an urban legend is how it is built: on the definitions and laws of the canon it lays principles composed item by item in the form of proofs, and it keeps a record of its revisions, an account of the law and rules for taking part.
 It is not academic research. It seeks no academic evaluation and is not to be taken as scientific law.
 
+These are the criteria that fix its place, and how it differs from either side.
+
+| Criterion | Occultism and urban legend | Stealth Wizard | Academic work |
+| --- | --- | --- | --- |
+| Supernatural power | Claims it exists, or assumes it | Claims nothing of the kind, and says at the top that magic does not exist | Does not deal in it |
+| Source | Hearsay of unknown origin | The canon is fixed word for word, and the operator answers for it | Peer-reviewed literature |
+| System | Scattered lore | Definitions, postulates, laws, theorems and corollaries are numbered, and checks confirm that the references in proofs never go in a circle | Theory |
+| Revision | Not recorded | Revisions are kept in the history of the repository | Errata and retractions |
+| Checking | None | Only the inner consistency of the text and numbers is checked by machine | Empirical testing and peer review |
+| Evaluation from outside | Not sought | Not sought | Sought |
+
+What it lacks against academic work is empirical testing, peer review and evaluation from outside.
+What puts it above occultism and urban legend is that it claims nothing supernatural, fixes its source, has a system and keeps its revisions.
+
+It aims to take part in Comic Market (Comiket).
+Nothing is sold now. Before any distribution starts, the premise that nothing is sold will be revised first in the Terms and the account of legality.
+
 <!-- hero -->
 
 <!-- class -->
