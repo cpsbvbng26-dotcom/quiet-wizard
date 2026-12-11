@@ -18,6 +18,15 @@ That wizard cannot be told by looks. There is no staff and no hat, and the spell
 A result melts into people's lives the moment it appears, and can no longer be seen from outside (Law 6). That is why the class is called stealth.
 Magic is turning a negative into the positive on its opposite side and returning it to relationships no one can see ([Book IV](strict.en.html#s9) of the [Principia](strict.en.html)).
 
+## Where this stands
+
+Stealth Wizard is a magic system as a work of subculture.
+It is neither occultism nor an urban legend.
+It claims no supernatural power and does not say that magic exists.
+The urban legend is only its subject, and its claim remains empirically false.
+What sets it apart from an urban legend is how it is built: on the definitions and laws of the canon it lays principles composed item by item in the form of proofs, and it keeps a record of its revisions, an account of the law and rules for taking part.
+It is not academic research. It seeks no academic evaluation and is not to be taken as scientific law.
+
 <!-- hero -->
 
 <!-- class -->
@@ -43,4 +52,4 @@ The canon begins like this.
 This site is not a paper either.
 It takes the image of the wizard from that intuition and digs into it as a play.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-11.

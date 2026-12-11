@@ -2,12 +2,12 @@
   "_": "sitemap の lastmod の控え（2026-11-25）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。始めの日は、それまでの git の履歴で、その頁のファイルを最後に変えたコミットの日（日本時間）から取った。",
   "pages": {
     "index.html": {
-      "date": "2026-12-04",
-      "sha256": "ec8a5e9dc878c2b5e7331bd6b759eb4198f9c92fd331f2b39c3f6adbc60c0f07"
+      "date": "2026-12-11",
+      "sha256": "50095430784b929d9484c88be8cc1bcee4f0e7bc3578491fa2066c0498d15afb"
     },
     "index.en.html": {
-      "date": "2026-12-04",
-      "sha256": "525f667f4c3ecd0e056256312cfb566ea5562e340c8abbdd4f964d646921729f"
+      "date": "2026-12-11",
+      "sha256": "428f943e9ebe050c400e38cd3120990bf99b61925eb645e11d9b63e43df1c2bd"
     },
     "canon.html": {
       "date": "2026-12-04",
