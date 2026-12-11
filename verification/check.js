@@ -2608,8 +2608,17 @@ const TERMS1130 = { 'src/terms.md': [TOP.ja.say, 'このサイトは、魔法・
   'src/terms.en.md': [TOP.en.say, 'This site promises no effect of any power that cannot be rationally proven, such as magic, psychic insight, fortune-telling, or luck-bringing.', 'It gives no diagnosis, treatment, or advice on health, medicine, or psychology.', '- Presenting the text or figures of this site as backing for the effect of magic, psychic insight, or the like, in order to sell goods or services or to recommend a contract.', '- Using the text or figures of this site in place of a diagnosis or treatment of health, medicine, or psychology.'],
   'src/privacy.md': ['運営者が個人情報取扱事業者に当たるかは、決めていません。当たるものとして、個人情報保護法の次の条の求めに沿って扱います。', '- 利用目的（第21条）', '- 第三者への提供（第27条・第28条）', '- 本人の知り得る状態に置く事項（第32条）：運営者の氏名と住所は、求めた人が自分の GitHub のプロフィールに公開している連絡先へ、遅滞なく知らせます。issue には書きません。', '- 開示・訂正・利用停止など（第33条・第34条・第35条）'],
   'src/privacy.en.md': ['Whether the operator is a business operator handling personal information is not decided.', '- Purpose of use (Article 21)', '- Provision to third parties (Articles 27 and 28)', "- Matters to be made knowable to the person (Article 32): the operator's name and address are sent without delay to a contact that the person asking has made public on their own GitHub profile. They are not written in an issue.", '- Disclosure, correction, suspension of use, and the like (Articles 33, 34 and 35)'] };
+/* 位置づけ（2026-12-11、利用者が求めた）。オカルト・都市伝説より上、学術より下の、サブカルチャーの作品としての魔法体系。はじめにの頁に置く。 */
+const STANDING = {
+  ja: ['ステルス・ウィザードは、サブカルチャーの作品としての魔法体系です。', 'オカルトでも都市伝説でもありません。', '学術の研究ではありません。'],
+  en: ['Stealth Wizard is a magic system as a work of subculture.', 'It is neither occultism nor an urban legend.', 'It is not academic research.'],
+};
 function premiseVerdict(x) {
   const bad = [];
+  for (const lang of ['ja', 'en']) {
+    const fS = 'site/index' + (lang === 'en' ? '.en' : '') + '.html';
+    for (const s of STANDING[lang]) if (!(x[fS] || '').includes(s)) bad.push(fS + '：位置づけの文「' + s.slice(0, 20) + '」が無い');
+  }
   for (const lang of ['ja', 'en']) {
     const T = TOP[lang], f = 'site/index' + (lang === 'en' ? '.en' : '') + '.html', h = x[f] || '';
     if (!h.includes('<body class="p-index">\n<a class="skip" href="#main">' + T.skip + '</a>\n<aside class="truth" ')) bad.push(f + '：本文へのつなぎのすぐ後（いちばん上）に、魔法の実在の断りが無い');
@@ -2672,6 +2681,8 @@ function premiseSection() {
     ['いちばん上の断りを上の帯の後へ動かす', Object.assign({}, real, { 'site/index.html': real['site/index.html'].replace(blk('ja'), '').replace('</aside>\n<header>', '</aside>\n' + blk('ja') + '<header>') })],
     ['偽だという断りを外す', pm('site/index.html', '<p class="truth-say">' + TOP.ja.say + '</p>\n', '')],
     ['偽だという断りを弱める', pm('site/index.html', '経験的に偽です。</p>', '経験的には確かめられていません。</p>')],
+    ['位置づけから、オカルトでも都市伝説でもない旨を外す', pm('site/index.html', 'オカルトでも都市伝説でもありません。', '')],
+    ['英語の位置づけから、学術の研究ではない旨を外す', pm('site/index.en.html', 'It is not academic research.', '')],
     ['英語の頁の偽だという断りを外す', pm('site/index.en.html', '<p class="truth-say">' + TOP.en.say + '</p>\n', '')],
     ['遊びの言葉だという断りを外す', pm('site/index.html', '<p class="truth-also">' + TOP.ja.also + '</p>\n', '')],
     ['いちばん上の断りにつなぎを戻す', pm('site/index.html', '</p>\n</aside>', '</p>\n<ul><li><a href="https://doi.org/10.5281/zenodo.23114131" rel="noopener">x</a></li></ul>\n</aside>')],
