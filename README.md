@@ -10,7 +10,11 @@
 > ここに書く「法則」は、科学の法則ではありません。医学や心理学の主張でもなく、誰の性経験も評価しません。
 > 特定の人を魔法使いと呼ぶものでもありません。
 
-サイト：<https://quiet-wizard.vercel.app/>
+サイト：[quiet-wizard.vercel.app](https://quiet-wizard.vercel.app/)
+
+種類：エンターテインメント　状態：運営中
+
+**日本語** ｜ [English](README.en.md)
 
 原理（定義・要請・法則・定理と証明の全文）は、[PRINCIPIA.md](PRINCIPIA.md) で読めます。
 

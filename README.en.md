@@ -12,6 +12,10 @@
 
 Site: <https://quiet-wizard.vercel.app/index.en.html> (Japanese: <https://quiet-wizard.vercel.app/>)
 
+Kind: Entertainment　Status: Active
+
+[日本語](README.md) ｜ **English**
+
 This is the English version of the README. The Japanese [README.md](README.md) is the original; if the two differ, the Japanese one governs.
 
 The site grew from a single text the operator wrote from intuition, "On the Urban Legend of the Wizard at Thirty".
