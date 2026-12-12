@@ -12,9 +12,13 @@
 
 Site: <https://quiet-wizard.vercel.app/index.en.html> (Japanese: <https://quiet-wizard.vercel.app/>)
 
-Kind: Entertainment　Status: Active
+<div align="center">
+
+<sub>Kind: Entertainment　Status: Active</sub>
 
 [日本語](README.md) ｜ **English**
+
+</div>
 
 This is the English version of the README. The Japanese [README.md](README.md) is the original; if the two differ, the Japanese one governs.
 
