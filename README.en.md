@@ -14,7 +14,7 @@ Site: <https://quiet-wizard.vercel.app/index.en.html> (Japanese: <https://quiet-
 
 <div align="center">
 
-<sub>Kind: Entertainment　Status: Active</sub>
+<sub>Type: Entertainment · Status: Running</sub>
 
 [日本語](README.md) ｜ **English**
 
@@ -94,7 +94,7 @@ The pages themselves take no input. Taking part happens through a GitHub issue f
 ## Disclosure and licences
 
 The canon is the operator's text.
-The playful parts, the build of the pages and the code, and the English translations were written by Claude (a language model made by Anthropic) at the operator's request. Claude is not an author.
+The playful parts, the build of the pages and the code, and the English translations were written by Claude (a language model made by Anthropic) at the operator's request. Claude is not an author. On 2026-12-12, at the operator's request, Muse (Meta) restyled the top of the README.
 
 - Text (including the canon): CC BY 4.0 (`LICENSE`)
 - Code: MIT (`LICENSE-CODE`)

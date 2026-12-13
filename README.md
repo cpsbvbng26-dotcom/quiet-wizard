@@ -107,7 +107,7 @@ Google は IndexNow を読みません。sitemap を読みます（robots.txt �
 ## 開示とライセンス
 
 原典は運営者の文です。
-遊びの部分の文と、頁とコードの作りは、運営者の求めで Claude（Anthropic の言語モデル）が書きました。Claude は著者ではありません。
+遊びの部分の文と、頁とコードの作りは、運営者の求めで Claude（Anthropic の言語モデル）が書きました。Claude は著者ではありません。2026-12-12 に、運営者の求めで、Muse（Meta）が README の冒頭の意匠を整えました。
 
 - 文（原典を含む）：CC BY 4.0（`LICENSE`）
 - コード：MIT（`LICENSE-CODE`）
