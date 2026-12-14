@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336"><style>.s{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4}.f-ln{stroke:#0d0f13}.f-mt{stroke:#555b65}.f-gd{stroke:#9a7b2f}.f-inkfill{fill:#0d0f13}.f-goldf{fill:#9a7b2f}.f-tx{fill:#555b65;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}</style><rect width="480" height="336" fill="#ffffff"/><g class="s f-ln"><rect x="105" y="34" width="30" height="30"/><rect x="175" y="34" width="30" height="30"/><rect x="270" y="34" width="30" height="30"/><rect x="340" y="34" width="30" height="30"/><rect x="105" y="122" width="30" height="30"/><rect x="175" y="122" width="30" height="30"/><rect x="270" y="122" width="30" height="30"/><rect x="340" y="122" width="30" height="30"/></g>
+<g class="f-inkfill"><rect x="132" y="34" width="6" height="30"/><rect x="172" y="34" width="6" height="30"/><rect x="337" y="34" width="6" height="30"/><rect x="132" y="122" width="6" height="30"/><rect x="172" y="122" width="6" height="30"/></g>
+<g class="s f-gd" stroke-width="3.2"><path d="M300 34v30M300 122v30M340 122v30"/></g>
+<g class="s f-mt"><path d="M141 49h28M306 49h28M141 137h28"/><path d="M222 49h33M248 43l7 6-7 6M222 137h33M248 131l7 6-7 6M222 248h33M248 242l7 6-7 6"/></g>
+<path class="s f-gd" d="M306 137h28" stroke-width="3"/>
+<g class="s f-ln"><path d="M155 216L120 276"/><path d="M320 216L355 276"/></g>
+<g class="s f-mt" stroke-dasharray="4 5"><path d="M155 216L190 276M120 276H190"/><path d="M320 216L285 276M285 276H355"/></g>
+<g class="s f-gd" stroke-width="1.6"><circle cx="120" cy="276" r="7"/><circle cx="190" cy="276" r="7"/><circle cx="285" cy="276" r="7"/><circle cx="355" cy="276" r="7"/></g>
+<g class="f-goldf"><circle cx="155" cy="216" r="7"/><circle cx="320" cy="216" r="7"/></g>
+<g class="f-tx" font-size="13"><text x="105" y="22">片転　衝 → 偏</text><text x="105" y="110">相転　衝 → 和</text><text x="105" y="196">総反　均衡は動かない</text></g>
+<g class="f-tx" font-size="11"><text x="167" y="212">x</text><text x="332" y="212">x</text><text x="200" y="280">z</text><text x="365" y="280">z</text></g>
+<g class="f-tx" font-size="11" text-anchor="end"><text x="110" y="280">y</text><text x="275" y="280">y</text></g>
+<g class="f-tx" font-size="11" text-anchor="middle"><text x="155" y="302">組 {x, y} と {z}</text><text x="320" y="302">組 {x, z} と {y}</text><text x="240" y="326">細い線の辺は相＋、太い帯の辺は相−。実線は相＋、点線は相−</text></g>
+</svg>
