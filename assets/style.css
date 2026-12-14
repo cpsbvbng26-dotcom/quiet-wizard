@@ -575,9 +575,9 @@ html:lang(en) .frame .tag, html:lang(en) .cls-kind, html:lang(en) .class-sheet h
 html:lang(en) blockquote p:first-child, html:lang(en) .p-strict main > p:has(> strong:first-child), html:lang(en) .toc-books a { letter-spacing: .004em; }
 html:lang(en) .orig-k, html:lang(en) .proof-k { font-family: var(--display); font-size: .6rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
 
-/* 狭い画面：上の欄の案内を四つの列にそろえる。下の欄の帯の上と下を詰める。 */
+/* 狭い画面：上の欄の案内を三つの列にそろえる（2026-12-15 に、案内が九つになったので四つから改めた）。下の欄の帯の上と下を詰める。 */
 @media (max-width: 34rem) {
-  header nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; justify-items: center; gap: .1rem .6rem; padding-block: .5rem .6rem; }
+  header nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; justify-items: center; gap: .1rem .6rem; padding-block: .5rem .6rem; }
   header nav a, header nav > span { white-space: nowrap; }
   h2 { margin-top: 3.2rem; }
   footer { padding-block: 2.6rem 2.8rem; }
