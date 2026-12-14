@@ -15,6 +15,9 @@
  * 七、第五巻：観測の記録（Obs と V）をいくつも取り、どれも法則の模型で実現できること（定理二十四）、Obs・V・L を
  *     見えるとすれば、魔法使いにしてもしなくても法則の破れる記録があること（定理二十五の二つの候補）、T⁺（魔法使いがいる）も T⁻（いない）も同じ記録を
  *     すべて実現すること、Obs・V・L の記録なら T⁺ と T⁻ が分かれること（定理二十六）を確かめる。
+ * 八、第六巻：界面の相の表で片転と相転を確かめ（定理二十八・二十九）、三人の輪・八人の輪・四人の完全な網で、線の相の割り当てのすべてについて、
+ *     閉路を数え上げて均衡を定め、片転が通る閉路の均衡だけを反すこと（定理三十）、総反がどの閉路の均衡も動かさないこと（定理三十一）、
+ *     均衡する網で総反が組を移すことと、均衡する割り当てが総反で互いに移ること（定理三十二）、均衡する割り当ての数 2^{n−1} と類の数 2^{m−n+1}（定理三十三）を確かめる。
  * 依存は Node.js だけ。
  */
 'use strict';
@@ -201,6 +204,87 @@ function ringSources(n) {
   return out;
 }
 
+/* ---- 八、第六巻：術 ---- */
+
+/* 界面の相の表。相は両の面の相の積。片転は負の側を正に、相転は衝の両の側を正にする（定義二十一・二十二）。 */
+const PHASE = (a, b) => (a > 0 && b > 0 ? '和' : a < 0 && b < 0 ? '衝' : '偏');
+function interfaceArts() {
+  const out = { oneSided: {}, mutual: null, oneSidedFlipsSign: true, noneFromConcord: true };
+  for (const a of [1, -1]) for (const b of [1, -1]) {
+    const sides = [[a, b], [b, a]].filter(([x]) => x < 0);
+    if (PHASE(a, b) === '和' && sides.length) out.noneFromConcord = false;
+    for (const [x, y] of sides) {
+      const after = [-x, y];
+      if (after[0] * after[1] !== -(x * y)) out.oneSidedFlipsSign = false;
+      out.oneSided[PHASE(a, b)] = (out.oneSided[PHASE(a, b)] || new Set()).add(PHASE(after[0], after[1]));
+    }
+  }
+  for (const k of Object.keys(out.oneSided)) out.oneSided[k] = [...out.oneSided[k]].join();
+  out.mutual = { from: PHASE(-1, -1), to: PHASE(1, 1), sameSign: (-1) * (-1) === 1 * 1 };
+  return out;
+}
+/* 網の単純な閉路を、線の集まり（線の番号の組）として数え上げる。小さな網だけに使う。 */
+function cyclesOf(n, edges) {
+  const adj = Array.from({ length: n }, () => []);
+  edges.forEach(([u, v], k) => { adj[u].push([v, k]); adj[v].push([u, k]); });
+  const seen = new Set(), out = [];
+  for (let s = 0; s < n; s++) {
+    const walk = (u, used, verts) => {
+      for (const [v, k] of adj[u]) {
+        if (used.includes(k)) continue;
+        if (v === s && used.length >= 2) { const key = used.concat(k).sort((a, b) => a - b).join(','); if (!seen.has(key)) { seen.add(key); out.push(used.concat(k)); } continue; }
+        if (v < s || verts.includes(v)) continue;
+        walk(v, used.concat(k), verts.concat(v));
+      }
+    };
+    walk(s, [], [s]);
+  }
+  return out;
+}
+function signedNetwork(name, n, edges) {
+  const m = edges.length, cyc = cyclesOf(n, edges), sign = (mask, k) => ((mask >> k) & 1 ? -1 : 1);
+  const balanced = (mask) => cyc.every((c) => c.reduce((p, k) => p * sign(mask, k), 1) > 0);
+  const switchAt = (mask, x) => edges.reduce((mm, [u, v], k) => (u === x || v === x ? mm ^ (1 << k) : mm), mask);
+  let count = 0, flip = true, sw = true, moves = true;
+  for (let mask = 0; mask < 2 ** m; mask++) {
+    const bal = balanced(mask);
+    if (bal) count++;
+    for (let k = 0; k < m; k++) {
+      const after = mask ^ (1 << k);
+      /* 定理三十：片転（一本の線の相を反す）は、その線を通る閉路の積だけを反す。 */
+      for (const c of cyc) { const before = c.reduce((p, j) => p * sign(mask, j), 1), now = c.reduce((p, j) => p * sign(after, j), 1); if ((now === before) === c.includes(k)) flip = false; }
+    }
+    for (let x = 0; x < n; x++) {
+      const after = switchAt(mask, x);
+      /* 定理三十一：総反は、どの閉路の積も変えない。 */
+      for (const c of cyc) if (c.reduce((p, j) => p * sign(mask, j), 1) !== c.reduce((p, j) => p * sign(after, j), 1)) sw = false;
+      /* 定理三十二の前半：均衡する割り当ての分け方で x だけを移すと、総反の後の割り当ての分け方になる。 */
+      if (bal) for (let part = 0; part < 2 ** n; part++) {
+        const side = (i) => (part >> i) & 1;
+        if (!edges.every(([u, v], k) => (side(u) === side(v)) === (sign(mask, k) > 0))) continue;
+        const side2 = (i) => (i === x ? 1 - side(i) : side(i));
+        if (!edges.every(([u, v], k) => (side2(u) === side2(v)) === (sign(after, k) > 0))) moves = false;
+      }
+    }
+  }
+  /* 類：総反で移り合う割り当ての組を、総反を重ねてたどって数える。 */
+  const cls = new Array(2 ** m).fill(-1);
+  let classes = 0, balancedClasses = new Set();
+  for (let mask = 0; mask < 2 ** m; mask++) {
+    if (cls[mask] >= 0) continue;
+    const stack = [mask]; cls[mask] = classes;
+    while (stack.length) { const a = stack.pop(); for (let x = 0; x < n; x++) { const b = switchAt(a, x); if (cls[b] < 0) { cls[b] = classes; stack.push(b); } } }
+    classes++;
+  }
+  for (let mask = 0; mask < 2 ** m; mask++) if (balanced(mask)) balancedClasses.add(cls[mask]);
+  return { name, n, m, cycles: cyc.length, all: 2 ** m, balanced: count, classes, balancedInOneClass: balancedClasses.size === 1, formulaBalanced: 2 ** (n - 1), formulaClasses: 2 ** (m - n + 1), oneSidedFlips: flip, switchKeeps: sw, switchMoves: moves };
+}
+const ringEdges = (n) => Array.from({ length: n }, (_, i) => [i, (i + 1) % n]);
+const completeEdges = (n) => { const e = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) e.push([i, j]); return e; };
+function arts() {
+  return { iface: interfaceArts(), nets: [signedNetwork('三人の輪', 3, ringEdges(3)), signedNetwork('八人の輪', 8, ringEdges(8)), signedNetwork('四人の完全な網', 4, completeEdges(4))] };
+}
+
 function run() {
   const res = { models: {}, M0minus: evaluate(M0minus), M0prime: evaluate(M0prime) };
   for (let k = 0; k <= 10; k++) res.models[k] = evaluate(M[k]);
@@ -244,6 +328,7 @@ function run() {
   const sepPlus = world([wizard('x', 20, { L: 50 })], 20, { Lambda: 40 });
   const sepMinus = world([Object.assign(wizard('x', 20, { L: 50 }), { Act: [], Rel: new Set() })], 20, { Lambda: 40 });
   res.separate = { plus: Object.values(evaluate(sepPlus)).every(Boolean) && allW(sepPlus), minusBreaks: Object.entries(evaluate(sepMinus)).filter(([, v]) => !v).map(([k]) => k).join() };
+  res.arts = arts();
   /* 第四巻 */
   const x0 = M[0].P[0];
   res.magic = {
@@ -295,6 +380,15 @@ function verdict(res) {
   if (!g.afterSwitch) bad.push('定理二十一：切り替わりの前に魔法がある');
   if (!(Object.entries(g.M3primeLaws).filter(([, v]) => !v).map(([k]) => k).join() === 'L3' && g.M3primeNoSwitch)) bad.push('定理二十一の注：M₃′ は第三法則だけを破り、魔法の前に切り替わりがない');
   if (!(g.trIsMag && g.M6notMagic)) bad.push('定理十九：第六法則の下で、成果を生む転化が魔法でない');
+  const ar = res.arts, fc = ar.iface;
+  if (!(fc.oneSidedFlipsSign && fc.noneFromConcord && fc.oneSided['衝'] === '偏' && fc.oneSided['偏'] === '和' && !fc.oneSided['和'])) bad.push('定理二十八：片転が衝を偏に、偏を和にしない：' + JSON.stringify(fc.oneSided));
+  if (!(fc.mutual.from === '衝' && fc.mutual.to === '和' && fc.mutual.sameSign)) bad.push('定理二十九：相転が相を保って衝を和にしない');
+  for (const t of ar.nets) {
+    if (!t.oneSidedFlips) bad.push('定理三十：' + t.name + 'で、片転が通る閉路だけの均衡を反さない');
+    if (!t.switchKeeps) bad.push('定理三十一：' + t.name + 'で、総反が閉路の均衡を動かす');
+    if (!t.switchMoves || !t.balancedInOneClass) bad.push('定理三十二：' + t.name + 'で、総反が組を移さないか、均衡する割り当てが一つの類に収まらない');
+    if (t.balanced !== t.formulaBalanced || t.classes !== t.formulaClasses) bad.push('定理三十三：' + t.name + 'の数が式と違う（均衡 ' + t.balanced + '、類 ' + t.classes + '）');
+  }
   return bad;
 }
 
@@ -307,6 +401,7 @@ if (require.main === module) {
   for (const s of res.solids) console.log(s.name, 'V', s.verts, 'E', s.edges, 'F', s.faces, 'V−E+F', s.euler, '推移', s.transitive, '安定化群', s.stabilizer, '回転群', s.order, '割り当て', String(s.all), '本質', String(s.orbits), '中心対称', s.centrallySymmetric);
   console.log('構造均衡', JSON.stringify(res.balance), '輪の源', res.ring.join(), 'C3', res.ring3.join());
   console.log('魔法', JSON.stringify(res.magic));
+  for (const t of res.arts.nets) console.log('第六巻', t.name, '人', t.n, '線', t.m, '閉路', t.cycles, '割り当て', t.all, '均衡', t.balanced, '類', t.classes);
   console.log('第五巻', '免疫', res.immune, res.immuneCount, '反証', JSON.stringify(res.refutable), '対', JSON.stringify(res.rival), '分け', JSON.stringify(res.separate));
   const bad = verdict(res);
   console.log(bad.length ? '落：' + bad.join(' / ') : '通：すべての主張が成り立つ');

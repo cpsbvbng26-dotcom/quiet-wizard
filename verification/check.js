@@ -44,7 +44,8 @@ const PREFACE = '本稿は論文とは別のものであり、著者の主体的
 const PLAYFUL = '> これは遊びです。';
 /* 遊びと断る冒頭を持たない頁（原典と、決まりの頁）。 */
 /* 参加の規程（2026-12-04）も、ほかの決まりの頁と同じく、冒頭の遊びの句を持たず、上の帯と下の欄が断る。 */
-const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
+/* 頒布の案（2026-12-15）も、決まりの頁と同じく、冒頭の遊びの句を持たず、上の帯と下の欄が断る。 */
+const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design', 'doujin'];
 /* 条文の写しの SHA-256。写しを手で書き換えれば落ちる。
  * 2026-11-22 に改めた。デザインに関する法的な扱いが引く十の条を、運営者の別のリポジトリのコミット 85dd680 の写しから足したため。
  * もとからあった十の条は、その写しでも一字一句同じ。
@@ -75,7 +76,8 @@ const CLASS_NOTE = 'ここで言うクラスは、ゲームの職業のたとえ
 /* 配る書体の指紋（Inter Tight を英字に絞り、許諾の欄を残した woff2）。差し替えたら、ここも同じ日に変える。 */
 const FONT_SHA = '775d0af912f596ab5ace2d458c00a5e8691b3d97270e0df70c7e8397c772c81e';
 /* 原理の定義・要請・法則の本文（文語）の指紋。中身を変えたら、原典より弱めていないか、補ったものを注解に書いたかを確かめ直し、ここも同じ日に変える。 */
-const STRICT_SHA = 'd774cd31b81d73301b2ed5970e21d7b7dd635b399df930db04992ee69ca0ee54';
+/* 2026-12-15：第六巻の定義二十一から二十三を足して改めた。それまでの定義・要請・法則の行は一字も変えていない（前の値 d774cd31… は、その行だけを数えた値）。 */
+const STRICT_SHA = 'bac6f3b8f9bfadb7e29b5b4634a62370992a097b75cd9b1775a76698201fdc2c';
 /* 運営者の直観（2026-11-21）。第五巻の定義二十の原文として、一字一句そのまま置く。 */
 const INTUITION = '魔法が実在できないのは魔法が存在しないからではなく存在してはならないからでありここにおける魔法とは異端の学説を反証させない立場に置いたもの';
 const NOT_SCIENCE = { 'src/index.md': '科学の法則ではありません。', 'src/canon.md': '科学の法則ではありません。', 'src/guide.md': '科学の主張でもありません。', 'src/play.md': '何も測らず、何も占わず、何も記録しません。', 'src/faq.md': '原典の法則は、直観から書かれた文で、実験や調査で確かめたものではありません。', 'src/about.md': '科学の法則ではありません。' };
@@ -300,11 +302,11 @@ function verdict(x) {
   if (!x['verification/check_browser.js']) bad.push('ブラウザでの検査のファイルが無い');
   if (!x['src/faq.md'].includes('選民思想ではありません。') || !x['src/terms.md'].includes('運営者は、魔法使いの代表ではありません。')) bad.push('問いか利用規約の断り');
   if (/doi\.org|zenodo|hcommons|学術的な正文/.test((x['site/about.html'] || '') + (x['src/about.md'] || ''))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
-  /* 原理の数：定義十、要請二、法則十、定理七。原文の行は、原典の文と一字一句同じ。 */
+  /* 原理の数：定義二十三、要請五、法則十、定理三十三（2026-12-15 に第六巻を足した）。原文の行は、原典の文と一字一句同じ。 */
   const st = x['src/strict.md'];
-  if ((st.match(/^\*\*定義[一二三四五六七八九十]+　/mg) || []).length !== 20 || (st.match(/^\*\*要請[一二三四五]　/mg) || []).length !== 5 || (st.match(/^\*\*第[一二三四五六七八九十]+法則　/mg) || []).length !== 10 || (st.match(/^\*\*定理[一二三四五六七八九十]+　/mg) || []).length !== 26) bad.push('原理の定義・要請・法則・定理の数');
+  if ((st.match(/^\*\*定義[一二三四五六七八九十]+　/mg) || []).length !== 23 || (st.match(/^\*\*要請[一二三四五]　/mg) || []).length !== 5 || (st.match(/^\*\*第[一二三四五六七八九十]+法則　/mg) || []).length !== 10 || (st.match(/^\*\*定理[一二三四五六七八九十]+　/mg) || []).length !== 33) bad.push('原理の定義・要請・法則・定理の数');
   for (const [n, , d] of DEFS.concat(LAWS)) { const at = st.indexOf('**' + n + '　'); const line = at < 0 ? '' : st.slice(at).split('\n')[1]; if (line !== '原文：' + d) bad.push('原理の ' + n + ' の原文が、原典の文と同じでない'); }
-  if ((st.match(/Q\.E\.D\.$/mg) || []).length !== 26) bad.push('原理の定理の証明が二十六でない');
+  if ((st.match(/Q\.E\.D\.$/mg) || []).length !== 33) bad.push('原理の定理の証明が三十三でない');
   if (!st.includes('**系　魔法は、知の内に在るべからず。**')) bad.push('原理の第五巻の系');
   /* 第二巻の主張は、verification/models.js が機械で確かめる。頁に書いた数は、計算した数と同じであること。 */
   for (const b of mbad) bad.push('第二巻の模型：' + b);
@@ -530,15 +532,15 @@ const num = (s) => { const i = s.indexOf('十'); if (i < 0) return NUMS[s]; retu
 const FORWARD_OK = { '定理二>定理十': '第二巻の定理十。その証は、第一巻の定理に依らず' };
 /* 英語の原理（2026-11-23）。定理二が後ろの定理十を引く理由は、英語の証明の文にも書く。 */
 const FORWARD_OK_EN = { 'Proposition 2>Proposition 10': 'Book II, Proposition 10, whose proof uses no proposition of Book I' };
-const PRIN_COUNTS = { 定義: 20, 要請: 5, 法則: 10, 定理: 26, 系: 1 };
+const PRIN_COUNTS = { 定義: 23, 要請: 5, 法則: 10, 定理: 33, 系: 1 };
 /* 日本語と英語の、項の頭と引き合いの読み方。英語は「**Definition 1. 」の形で、引き合いは単数の「Proposition 3」「Law 6」と大文字の Corollary。 */
 const KIND_EN = { Definition: '定義', Postulate: '要請', Law: '法則', Proposition: '定理', Corollary: '系' };
 const PV = {
-  ja: { md: 'src/strict.md', html: 'site/strict.html', forward: FORWARD_OK, proof: /^証明。/, books: /<li><a href="#s\d+">第[一二三四五]巻/g, top: /^(第[一二三四五六七八九十]+巻|総注解)/,
+  ja: { md: 'src/strict.md', html: 'site/strict.html', forward: FORWARD_OK, proof: /^証明。/, books: /<li><a href="#s\d+">第[一二三四五六]巻/g, top: /^(第[一二三四五六七八九十]+巻|総注解)/,
     head: (l) => { const m = /^\*\*(定義|要請|定理|系)([一二三四五六七八九十]*)　|^\*\*第([一二三四五六七八九十]+)法則　/.exec(l); if (!m) return null; const kind = m[3] ? '法則' : m[1]; return { kind, n: m[3] ? num(m[3]) : (m[1] === '系' ? 1 : num(m[2])), label: kind === '法則' ? '第' + m[3] + '法則' : m[1] + (m[2] || '') }; },
     /* 系は「系の」の形で引く（「体系の」は除く）。注は、持ち主の項を引くものとして読む（「第十法則の注」「系の後の注」）。2026-11-23 に系を足した。 */
     cites: (t) => [...t.matchAll(/(定義|要請|定理)([一二三四五六七八九十]+)(?!つ)|第([一二三四五六七八九十]+)法則|(?<!体)(系)(?=の)/g)].map((c) => (c[4] ? '系' : c[3] ? '第' + c[3] + '法則' : c[1] + c[2])) },
-  en: { md: 'src/strict.en.md', html: 'site/strict.en.html', forward: FORWARD_OK_EN, proof: /^Proof\. /, books: /<li><a href="#s\d+">Book (?:I|II|III|IV|V)\./g, top: /^(Book [IVX]+\b|General Scholium)/,
+  en: { md: 'src/strict.en.md', html: 'site/strict.en.html', forward: FORWARD_OK_EN, proof: /^Proof\. /, books: /<li><a href="#s\d+">Book (?:I|II|III|IV|V|VI)\./g, top: /^(Book [IVX]+\b|General Scholium)/,
     head: (l) => { const m = /^\*\*(?:(Definition|Postulate|Proposition|Law) (\d+)|(Corollary))\. /.exec(l); if (!m) return null; return { kind: KIND_EN[m[1] || m[3]], n: m[3] ? 1 : Number(m[2]), label: m[3] ? 'Corollary' : m[1] + ' ' + m[2] }; },
     cites: (t) => [...t.matchAll(/\b(Definition|Postulate|Proposition) (\d+)\b|\bLaw (\d+)\b|\b(Corollary)\b/g)].map((c) => (c[4] ? 'Corollary' : c[3] ? 'Law ' + c[3] : c[1] + ' ' + c[2])) },
 };
@@ -588,7 +590,7 @@ function principiaVerdict(x, lang) {
   const order = [...toc.matchAll(/href="#((?:def|post|law|prop|cor)-\d+)"/g)].map((m) => m[1]);
   const want = ['定義', '要請', '法則', '定理', '系'].flatMap((k) => items.filter((it) => it.kind === k).map((it) => it.id));
   if (order.join() !== want.join()) bad.push('原理の索引が、すべての項を順に挙げていない');
-  if (([...toc.matchAll(P.books)]).length !== 5) bad.push('原理の目次が五つの巻を挙げていない');
+  if (([...toc.matchAll(P.books)]).length !== 6) bad.push('原理の目次が六つの巻を挙げていない');
   /* 目次は入れ子（2026-11-23）：巻と総注解を上の段に、巻の中の見出しをその下の段に、頁の見出しをすべて順に挙げる。 */
   const tocBooks = (/<ol class="toc-books">([\s\S]*?)<\/ol><\/nav>|<ol class="toc-books">([\s\S]*?)<\/ol><details/.exec(toc) || [])[2] || '';
   const allH2 = [...h.matchAll(/<h2 id="(s\d+)">([\s\S]*?)<\/h2>/g)];
@@ -728,7 +730,7 @@ function englishVerdict(x) {
   for (const [w, k, w2] of nums) if (w2 ? !se.split('\n').some((l) => l.startsWith(w) && l.includes(' = ' + w2)) : !se.includes(w)) bad.push('英語の原理の' + k + 'が計算と違う');
   if (!se.includes('in a ring-shaped network of four or more people') && !se.includes('In a ring-shaped network of four or more people') || !mr.ring.every(Boolean) || mr.ring3.some((c) => c !== 1)) bad.push('英語の原理の定理十八の人数');
   if ((se.match(/^\| M[₀-₉]+ \|/mg) || []).length !== 10) bad.push('英語の原理の定理九の表が十行でない');
-  if ((se.match(/Q\.E\.D\.$/mg) || []).length !== 26) bad.push('英語の原理の証明が二十六でない');
+  if ((se.match(/Q\.E\.D\.$/mg) || []).length !== 33) bad.push('英語の原理の証明が三十三でない');
   if (!/<nav class="toc"/.test(sh)) bad.push('site/strict.en.html：頁の中の目次が無い');
   /* はじめにの英語：原理の行は五つの巻を順に、決まりの行は決まりの頁を挙げ、原典の数。 */
   const ie = x['src/index.en.md'] || '';
@@ -1343,7 +1345,8 @@ const breaks = [
   ['図の番号を頁をまたいで続ける', mut('src/strict.md', '![図1 和・偏・衝', '![図6 和・偏・衝')],
   ['原理へのリンクの飛び先を違える', mut('site/faq.html', 'strict.html#prop-3', 'strict.html#prop-4')],
   ['原理の巻へのリンクの飛び先を違える', mut('site/index.html', 'strict.html#s9', 'strict.html#s8')],
-  ['はじめにの決まりの行からデザインの頁を外す', mut('src/index.md', '、デザインに関する法的な扱いは', 'は')],
+  ['はじめにの決まりの行からデザインの頁を外す', mut('src/index.md', '、デザインに関する法的な扱い、頒布の案は', '、頒布の案は')],
+  ['はじめにの決まりの行から頒布の案を外す', mut('src/index.md', '、頒布の案は、どの頁の下の欄からも開けます。', 'は、どの頁の下の欄からも開けます。')],
   ['はじめにの原理の行から巻を一つ外す', mut('src/index.md', '第三巻は関係の力学、', '')],
   ['頁の中の目次の見出しを違える', mut('site/design.html', '<a href="#s2">', '<a href="#s9">')],
   ['長い頁から目次を外す', mut('site/legality.html', /<nav class="toc"[\s\S]*?<\/nav>/, '')],
@@ -2077,7 +2080,8 @@ const nbreaks = [
   ['CLAUDE.md のアカウントの上限を違える', () => limitsVerdict(xm('CLAUDE.md', '`ACCOUNT_CAP`（3）', '`ACCOUNT_CAP`（4）'))],
   ['効力の生じる日を、示した日と同じにする', () => limitsVerdict(xm('src/terms.md', '効力の生じる日は、2026-12-08（日本時間）です。', '効力の生じる日は、2026-11-24（日本時間）です。'))],
   ['示した日から効力までの日数を違える', () => limitsVerdict(xm('src/terms.md', '示した日から効力の生じる日までは、14 日です。', '示した日から効力の生じる日までは、7 日です。'))],
-  ['利用規約の最終更新を、示した日より前にする', () => limitsVerdict(xm('src/terms.md', '最終更新：2026-11-30。', '最終更新：2026-11-23。'))],
+  /* 2026-12-15 に利用規約の最終更新を改めたので、日を決めた文字列でなく、最終更新の行の形で壊す（示した日 2026-11-24 より前にすることは同じ）。 */
+  ['利用規約の最終更新を、示した日より前にする', () => limitsVerdict(xm('src/terms.md', /最終更新：\d{4}-\d{2}-\d{2}。/, '最終更新：2026-11-23。'))],
   ['予定している変更から一つを外す', () => limitsVerdict(xm('src/terms.md', '- 寄せは、一つの GitHub のアカウントにつき、生涯で 3 件までとすること。\n', ''))],
   ['英語の利用規約から、上限を前の issue に当てない断りを外す', () => limitsVerdict(xm('src/terms.en.md', 'The two limits do not apply to issues opened before 2026-12-08.', ''))],
   ['受付のアカウントの上限を 4 にする（定数）', () => limitsVerdict(real, Object.assign({}, E, { ACCOUNT_CAP: 4 }))],
@@ -2723,6 +2727,200 @@ function premiseSection() {
   ok('壊して確かめる：はじめにの本文で Knowledge Commons につなぐと、節 1 の外へのつなぎの検査が落ちる', away.some((b) => b.includes('hcommons')), away.join(' / '));
 }
 
+/* 12. 第六巻・資料・小話・頒布の案（2026-12-15）。散文の数は模型と計算から、図の線は原理の文から、年表の日は履歴から、
+ * 頒布の案は「いまは何も売っていない」の文と、値段・様式・催しの決まっていない事柄を書かないことと、改める頁の過不足を見る。 */
+const LAWS_RING = { cx: 240, cy: 200, r: 112 };
+const ringPt = (k) => { const a = (-90 + 36 * (k - 1)) * Math.PI / 180, r1 = (v) => String(Math.round(v * 10) / 10); return r1(LAWS_RING.cx + LAWS_RING.r * Math.cos(a)) + ',' + r1(LAWS_RING.cy + LAWS_RING.r * Math.sin(a)); };
+/* 同じ定理の中（題・証明・注）でともに引かれる法則の組を、原理の文から数える。定理の頭から、次の項の頭・見出し・結語の前まで。 */
+function lawPairs(md, lang) {
+  const en = lang === 'en';
+  const start = en ? /^\*\*Proposition \d+\. / : /^\*\*定理[一二三四五六七八九十]+　/;
+  const stop = en ? /^\*\*(Definition|Postulate|Proposition|Law|Corollary)\b|^## |^Conclusion\./ : /^\*\*(定義|要請|定理|系|第[一二三四五六七八九十]+法則)|^## |^結語。/;
+  const pairs = new Set();
+  let cur = null;
+  const flush = () => { if (cur) { const a = [...cur].sort((p, q) => p - q); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) pairs.add(a[i] + '-' + a[j]); } cur = null; };
+  for (const l of (md || '').split('\n')) {
+    if (start.test(l)) { flush(); cur = new Set(); } else if (stop.test(l)) flush();
+    if (!cur) continue;
+    for (const m of l.matchAll(en ? /\bLaw (\d+)\b/g : /第([一二三四五六七八九十]+)法則/g)) cur.add(en ? Number(m[1]) : num(m[1]));
+  }
+  flush();
+  return [...pairs].sort();
+}
+const kanN = (n) => { const d = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']; let r = ''; const h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), o = n % 10; if (h) r += (h > 1 ? d[h] : '') + '百'; if (t) r += (t > 1 ? d[t] : '') + '十'; return r + d[o]; };
+const DOUJIN_SAYS = {
+  'src/doujin.md': ['いまは何も売っていません。頒布は始まっていません。', 'この頁には、値段も、申し込みや予約の窓口もありません。頁は何も受け取らず、誰の個人の情報も集めません。',
+    '改めるまでは、二つの頁の「何も売らず」が正です。', 'コミックマーケットの名は、催しを指すためだけに使います。この頁は、催しの主催者とは関わりがありません。', '弁護士の確認は受けていません。',
+    '写しに無い法令と条の文は、取り寄せておらず、確かめていません。', '[みんなの図鑑](entries.html)の場面は、紙に載せません。'],
+  'src/doujin.en.md': ['Nothing is sold now. Distribution has not started.', "This page has no price and no place to apply or to reserve. The page takes nothing in and collects no one's personal information.",
+    'Until then, "sells nothing" on those two pages holds.', 'The name Comic Market is used only to refer to the event. This page has no connection with the organisers of the event.', 'It has not been checked by a lawyer.',
+    'The texts of laws and articles not in the copy have not been retrieved and have not been checked.', 'The scenes of the [Field Guide by Visitors](entries.en.html) are not printed.'],
+  'src/index.md': ['いまは何も売っていません。', '頒布の案は、[頒布の案](doujin.html)の頁に置いています。値段も申し込みの窓口もない、案だけの頁です。'],
+  'src/index.en.md': ['Nothing is sold now.', 'The plan for distribution is kept on the [Draft plan for distribution](doujin.en.html) page. It is only a draft, with no price and no way to order.'],
+  'src/terms.md': ['何も売らず、寄付を受けず、広告を出しません。', 'コミックマーケットでの頒布は、まだ案の段階です。案は[頒布の案](doujin.html)にあります。頒布を始める前に、この頁の「何も売らず」を改めます。'],
+  'src/terms.en.md': ['It sells nothing, accepts no donations, and shows no advertising.', 'Distribution at Comic Market is still only a draft. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, "sells nothing" on this page will be revised.'],
+  'src/legality.md': ['何も集めず、何も売らず、広告も寄付もありません。', '- コミックマーケットでの頒布は、まだ始めていません。案は[頒布の案](doujin.html)にあります。頒布を始める前に、この頁の前提を改めます。'],
+  'src/legality.en.md': ['It collects nothing, sells nothing, and has no advertising or donations.', '- Distribution at Comic Market has not started. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, the premises of this page will be revised.'],
+  'site/doujin.html': ['<p class="eyebrow">案　いまは何も売っていません</p>'],
+  'site/doujin.en.html': ['<p class="eyebrow">Draft · nothing is sold now</p>'],
+};
+const TALES_SAYS = {
+  'src/tales.md': ['登場する人は誰でもありません。実在の人や出来事を写したものではなく、観察や調査に基づくものでもありません。', '作り話の中の誰かを、身の回りの人に当てはめることは、この遊びの外です。',
+    '作り話は、何の効き目も約束しません。人の関係についての助言でもありません。', 'この頁の小話は、運営者の求めで Claude が書いた作り話です。'],
+  'src/tales.en.md': ['The people in them are no one. They do not portray real people or events, and they are not based on observation or surveys.', 'Fitting anyone in these fictions onto someone nearby is outside this play.',
+    'The fictions promise no effect of any kind. They are not advice about relationships either.', "The tales on this page are fictions written by Claude at the operator's request."],
+  'src/strict.md': ['術は遊びの語である。人の関係を測ったものではなく、人の関係についての助言でもない。'],
+  'src/strict.en.md': ["The arts are words of the play. They do not measure people's relationships, and they are not advice about relationships."],
+  'src/lexicon.md': [CLASS_NOTE, '事実を指すだけで、人の値を指しません。このサイトは、誰の性経験も評価しません。', '年表は作り話ではなく、このサイトそのものの出来事です。'],
+  'src/lexicon.en.md': [CLASS_NOTE_EN, "It points only to a fact, not to a person's worth. This site judges no one's sexual experience.", 'The chronology is not fiction. It records what happened to this site itself.'],
+};
+/* 履歴のある複製でだけ：コミットの日（日本時間）の集まりと、根のコミットの日。 */
+function commitDays() {
+  const cp = require('child_process');
+  const env = Object.assign({}, process.env, { TZ: 'Asia/Tokyo' });
+  try {
+    if (cp.execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== 'false') return null;
+    const days = cp.execFileSync('git', ['log', '--format=%cd', '--date=format-local:%Y-%m-%d'], { cwd: ROOT, env, encoding: 'utf8' }).split('\n').filter(Boolean);
+    return { set: new Set(days), first: days[days.length - 1] };
+  } catch (e) { return null; }
+}
+function honkakuVerdict(x, days) {
+  const bad = [];
+  /* 第六巻の数：模型で数えた数と、頁の文。八人の輪は、遊び場の人の数と同じ。 */
+  const nets = Object.fromEntries(((mr.arts || {}).nets || []).map((t) => [t.name, t]));
+  const c3 = nets['三人の輪'] || {}, c8 = nets['八人の輪'] || {}, k4 = nets['四人の完全な網'] || {};
+  const st = x['src/strict.md'] || '', se = x['src/strict.en.md'] || '';
+  if (!st.includes('遊び場の' + kanN(c8.n) + '人の輪にては、' + kanN(c8.all) + '通りの中、' + kanN(c8.balanced) + '通りが均衡し、類は' + kanN(c8.classes) + 'つなり。**')) bad.push('原理の定理三十三：八人の輪の数が計算と違う');
+  if (!st.includes('2⁸ = ' + c8.all + '、2⁷ = ' + c8.balanced + '、2^{8−8+1} = ' + c8.classes + '。Q.E.D.') || c8.n !== 8 || c8.m !== 8) bad.push('原理の定理三十三の証明の数が計算と違う');
+  if (!st.includes('三人の輪では' + kanN(c3.all) + '通りの中' + kanN(c3.balanced) + '通りが均衡して類は' + kanN(c3.classes) + 'つ、' + kanN(k4.n) + '人がみな互いに結ばれた網では' + kanN(k4.all) + '通りの中' + kanN(k4.balanced) + '通りが均衡して類は' + kanN(k4.classes) + 'つである。')) bad.push('原理の定理三十三の注の数が計算と違う');
+  if (!se.includes('In the ring of ' + enWord(c8.n) + ' people in the playground, ' + c8.balanced + ' of the ' + c8.all + ' assignments are balanced, and there are ' + enWord(c8.classes) + ' classes.**')) bad.push('英語の原理の定理三十三：八人の輪の数が計算と違う');
+  if (!se.includes('In a ring of three people, ' + c3.balanced + ' of the ' + c3.all + ' assignments are balanced and there are ' + enWord(c3.classes) + ' classes; in a network of ' + enWord(k4.n) + ' people all joined to one another, ' + k4.balanced + ' of the ' + k4.all + ' assignments are balanced and there are ' + enWord(k4.classes) + ' classes.')) bad.push('英語の原理の定理三十三の注の数が計算と違う');
+  let people = null;
+  try { people = simulatePlay(x['assets/play.js'] || '', playOf(x)).people; } catch (e) { bad.push('遊び場を動かせない'); }
+  if (people !== c8.n) bad.push('定理三十三の八人の輪が、遊び場の人の数（' + people + '）と違う');
+  /* 十の法則の環：図の線は、原理の文から数えた組と同じ。日本語と英語の原理で、組は同じ。点は円の上に十。 */
+  const pj = lawPairs(st, 'ja'), pe = lawPairs(se, 'en');
+  if (!pj.length || pj.join() !== pe.join()) bad.push('同じ定理でともに引かれる法則の組が、日本語と英語の原理で違う：' + pj.join(' ') + ' / ' + pe.join(' '));
+  const svg = x['src/figs/fig-laws-ring.svg'] || '';
+  const g = (/<g class="s f-gd chords"[^>]*>([\s\S]*?)<\/g>/.exec(svg) || [, ''])[1];
+  const drawn = [...g.matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"\/>/g)].map((m) => [m[1] + ',' + m[2], m[3] + ',' + m[4]].sort().join(' ')).sort();
+  const want = pj.map((p) => p.split('-').map(Number).map(ringPt).sort().join(' ')).sort();
+  if (drawn.join('|') !== want.join('|') || (g.match(/<line\b/g) || []).length !== drawn.length) bad.push('十の法則の環の線が、原理の文から数えた組と違う');
+  const nodes = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="6"\/>/g)].map((m) => m[1] + ',' + m[2]);
+  if (nodes.join('|') !== [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(ringPt).join('|')) bad.push('十の法則の環の点が、円の上の十でない');
+  /* 年表：日は昇り、どの日にもその日（日本時間）のコミットがあるか、今日（日本時間）。初めの日は根のコミットの日。日本語と英語で日が同じ。 */
+  const chron = (md, h) => { const i = (md || '').indexOf(h); return i < 0 ? [] : [...md.slice(i).matchAll(/^\| (\d{4}-\d{2}-\d{2}) \| /mg)].map((m) => m[1]); };
+  const dj = chron(x['src/lexicon.md'], '## このサイトの年表'), de = chron(x['src/lexicon.en.md'], '## Chronology of this site');
+  if (!dj.length || dj.join() !== de.join()) bad.push('年表の日が、日本語と英語で違う');
+  if (dj.some((d, i) => i && d <= dj[i - 1])) bad.push('年表の日が昇っていない');
+  const today = jstOf(Date.now());
+  if (dj.some((d) => d > today)) bad.push('年表に、今日（日本時間）より後の日がある');
+  if (days) {
+    for (const d of dj) if (!days.set.has(d) && d !== today) bad.push('年表の ' + d + ' に、その日のコミットが無い');
+    if (dj[0] !== days.first) bad.push('年表の初めの日 ' + dj[0] + ' が、根のコミットの日 ' + days.first + ' と違う');
+  }
+  /* 用語集：日本語と英語で、節ごとの語の数が同じ。 */
+  const gl = (md, a, b) => { const s = (md || '').split(a)[1] || ''; return s.split(b)[0].split(/\n### /).slice(1).map((sec) => sec.split('\n').filter((l) => /^\| /.test(l) && !/^\| (語|Word|---) /.test(l)).length); };
+  const gj = gl(x['src/lexicon.md'], '## 用語集', '\n## '), ge = gl(x['src/lexicon.en.md'], '## Glossary', '\n## ');
+  if (!gj.length || gj.join() !== ge.join()) bad.push('用語集の語の数が、日本語と英語で違う：' + gj.join(',') + ' / ' + ge.join(','));
+  /* 小話：断り、作り話の数が日本語と英語で同じ、どの小話も原理の項に拠り、載せない決めの語を持たない。六軒の輪の源。 */
+  for (const [f, says] of Object.entries(TALES_SAYS)) for (const w of says) if (!(x[f] || '').includes(w)) bad.push(f + '：' + w.slice(0, 30));
+  const tales = (md, rest) => (md || '').split(/\n## /).slice(1).map((t) => ({ t, ok: t.split('\n').some((l) => l.startsWith(rest) && /\]\(strict(\.en)?\.html#(def|post|law|prop|cor)-\d+\)/.test(l)) }));
+  const tj = tales(x['src/tales.md'], '拠ったもの：'), te = tales(x['src/tales.en.md'], 'Rests on: ');
+  if (!tj.length || tj.length !== te.length || tj.concat(te).some((z) => !z.ok)) bad.push('小話の数が日本語と英語で違うか、原理の項に拠らない小話がある');
+  for (const f of ['src/tales.md', 'src/tales.en.md']) { const hit = E.forbidden(x[f] || ''); if (hit.length) bad.push(f + '：載せない決めの語（' + hit.join(',') + '）'); }
+  const ring6 = 6, ya = 2, zb = 3, nb = (i) => [(i + 1) % ring6, (i + ring6 - 1) % ring6];
+  const src6 = [...new Set([...nb(ya), ...nb(zb)].filter((w) => w !== ya && w !== zb))].sort((p, q) => p - q).map((w) => w + 1);
+  if (src6.length !== 2 || !(x['src/tales.md'] || '').includes('ある通りの' + kanN(ring6) + '軒は') || !(x['src/tales.md'] || '').includes(kanN(ya + 1) + '軒めと' + kanN(zb + 1) + '軒めのあいだ') || !(x['src/tales.md'] || '').includes(kanN(src6[0]) + '軒めの人かもしれないし、' + kanN(src6[1]) + '軒めの人かもしれない')) bad.push('小話の六：輪の家の数と、太った線の源の二軒が計算と違う');
+  if (!(x['src/tales.en.md'] || '').includes('On a certain street, ' + enWord(ring6) + ' houses') || !(x['src/tales.en.md'] || '').includes('between the ' + EN_ORD[ya + 1] + ' house and the ' + EN_ORD[zb + 1]) || !(x['src/tales.en.md'] || '').includes('the person in the ' + EN_ORD[src6[0]] + ' house, or the person in the ' + EN_ORD[src6[1]] + ' house')) bad.push('英語の小話の六：輪の家の数と源の二軒が計算と違う');
+  /* 頒布の案：決めた文、値段・様式・連絡先・外へのリンク・催しの決まっていない事柄を書かない、日は最終更新だけ。 */
+  for (const [f, says] of Object.entries(DOUJIN_SAYS)) for (const w of says) if (!(x[f] || '').includes(w)) bad.push(f + '：' + w.slice(0, 30));
+  for (const f of ['src/doujin.md', 'src/doujin.en.md']) {
+    const t = x[f] || '';
+    if (/\d[\d,]*\s*円|[¥￥＄]|\$\s?\d|\byen\b|\bJPY\b|https?:\/\/|mailto:|@[a-z0-9]/i.test(t)) bad.push(f + '：値段・リンク・連絡先のどれかがある');
+    if (/\bC\d{2,3}\b|冬コミ|夏コミ|サークル(?:番号|カット|参加)|当選|落選|[東西南]\d{1,2}ホール|[東西南]ホール|\d+\s*日目|\d+\s*月\s*\d+\s*日|\bDay\s*\d/.test(t)) bad.push(f + '：催しの日程・配置・結果のような、決まっていない事柄がある');
+    const ds = t.match(/\d{4}-\d{2}-\d{2}/g) || [], up = (/^(?:最終更新：|Last updated: )(\d{4}-\d{2}-\d{2})/m.exec(t) || [])[1];
+    if (!up || ds.some((d) => d !== up)) bad.push(f + '：最終更新のほかの日がある');
+  }
+  for (const f of ['site/doujin.html', 'site/doujin.en.html']) { const h = x[f] || ''; const main = h.slice(h.indexOf('<main'), h.indexOf('</main>')); if (!main || /<(form|input|textarea|select|button|script|iframe)\b/i.test(main)) bad.push(f + '：様式か、スクリプトがある'); }
+  /* 改める頁：何も売らないことを前提に書いた頁（日本語の頁の「何も売」）を、どれも挙げる。英語の頁は同じ頁を挙げる。 */
+  const listed = (md, head, re) => { const s = ((md || '').split(head)[1] || '').split('\n## ')[0]; return [...s.matchAll(re)].map((m) => m[1]).sort(); };
+  const lj = listed(x['src/doujin.md'], '## 頒布を始める前に改める頁', /\]\(([a-z]+)\.html\)/g), le = listed(x['src/doujin.en.md'], '## Pages to revise before distribution starts', /\]\(([a-z]+)\.en\.html\)/g);
+  const premise = B.PAGES.map(([s]) => s).filter((s) => s !== 'doujin' && /何も売/.test(x['src/' + s + '.md'] || ''));
+  const miss = premise.filter((s) => !lj.includes(s));
+  if (!premise.length || miss.length) bad.push('頒布の案が、何も売らない前提の頁を挙げていない：' + miss.join(','));
+  if (lj.join() !== le.join()) bad.push('頒布の案の改める頁が、日本語と英語で違う');
+  /* 頒布の案の表：写しにある条は写しにあり、写しに無いと書いた条は写しに無い。「」で引く語句は、その条の写しの文の一部。 */
+  let S = {};
+  try { S = JSON.parse(x['verification/statutes-texts.json']).texts || {}; } catch (e) { bad.push('条文の写しが読めない'); }
+  const rows = (x['src/doujin.md'] || '').split('\n').filter((l) => /^\| /.test(l) && !/^\| (事柄|---) /.test(l)).map((l) => l.split(' | '));
+  if (rows.length < 5) bad.push('頒布の案の表が読めない');
+  for (const r of rows) {
+    const law = r[1] || '', notes = r[2] || '';
+    if (/^写しに無いもの：/.test(law)) { for (const k of Object.keys(S)) if (law.includes(k)) bad.push('頒布の案：写しにある条を、写しに無いと書いた：' + k); continue; }
+    const m = /^(\S+法) (第\S+)$/.exec(law);
+    if (!m) continue;
+    const key = m[1] + ' ' + m[2];
+    if (!S[key]) bad.push('頒布の案：写しに無い条を、写しにあるように書いた：' + key);
+    for (const q of notes.matchAll(/「([^」]+)」/g)) if (!String(S[key] || '').includes(q[1])) bad.push('頒布の案：「' + q[1].slice(0, 12) + '」が ' + key + ' の写しの文に無い');
+  }
+  if (!rows.some((r) => (r[1] || '') === '著作権法 第2条第1項第1号' && (r[2] || '').includes('「思想又は感情を創作的に表現したもの」'))) bad.push('頒布の案：著作権の行の語句');
+  return bad;
+}
+function honkakuSection() {
+  console.log('\n12. 第六巻・資料・小話・頒布の案（2026-12-15）');
+  const days = commitDays();
+  const hv = honkakuVerdict(real, days);
+  ok('第六巻の数は模型で数えた数と同じで、八人の輪は遊び場と同じ。十の法則の環の線は原理の文から数えた組と同じ。年表の日は履歴のコミットの日' + (days ? '' : '（浅い複製なので、履歴との突き合わせは省いた）') + '。用語集と小話は日本語と英語で揃い、小話は作り話と断り、載せない決めの語を持たない。頒布の案は、いまは何も売っていないと書き、値段も様式も催しの決まっていない事柄も持たず、何も売らない前提の頁をすべて挙げる', hv.length === 0, hv.join(' / '));
+  const hm = (f, a, b) => Object.assign({}, real, { [f]: String(real[f]).replace(a, b) });
+  const ring = real['src/figs/fig-laws-ring.svg'];
+  const hbreaks = [
+    ['第六巻の八人の輪の均衡の数を違える', hm('src/strict.md', '百二十八通りが均衡し、類は二つなり。**', '百二十通りが均衡し、類は二つなり。**')],
+    ['第六巻の証明の数を違える', hm('src/strict.md', '2⁷ = 128、', '2⁷ = 126、')],
+    ['第六巻の注の四人の網の類を違える', hm('src/strict.md', '六十四通りの中八通りが均衡して類は八つである。', '六十四通りの中八通りが均衡して類は四つである。')],
+    ['英語の第六巻の類の数を違える', hm('src/strict.en.md', '128 of the 256 assignments are balanced, and there are two classes.**', '128 of the 256 assignments are balanced, and there are three classes.**')],
+    ['第六巻から助言ではないという断りを外す', hm('src/strict.md', '人の関係を測ったものではなく、人の関係についての助言でもない。', '人の関係を測ったものではない。')],
+    ['遊び場の人の数を変える', hm('assets/play.js', /var N = \d+/, 'var N = 9')],
+    ['環に線を一本足す', hm('src/figs/fig-laws-ring.svg', '</g>\n<g class="s f-ln">', '<line x1="240" y1="88" x2="346.5" y2="234.6"/></g>\n<g class="s f-ln">')],
+    ['環から線を一本外す', hm('src/figs/fig-laws-ring.svg', /<line [^>]*\/>/, '')],
+    ['原理で、同じ定理に別の法則を引く', hm('src/strict.md', '証明。第六法則により、成果は外より見えず。', '証明。第六法則と第二法則により、成果は外より見えず。')],
+    ['英語の原理だけで、同じ定理に別の法則を引く', hm('src/strict.en.md', 'Proof. By Law 6, results cannot be seen from outside.', 'Proof. By Law 6 and Law 2, results cannot be seen from outside.')],
+    ['環の点を一つずらす', hm('src/figs/fig-laws-ring.svg', '<circle cx="240" cy="312" r="6"/>', '<circle cx="240" cy="310" r="6"/>')],
+    ['年表の日を、コミットの無い日にする', hm('src/lexicon.md', '| 2026-11-25 | sitemap', '| 2026-11-27 | sitemap')],
+    ['年表の日を英語の頁だけ変える', hm('src/lexicon.en.md', '| 2026-12-10 |', '| 2026-12-09 |')],
+    ['年表の日を明日にする', hm('src/lexicon.md', /\| 2026-12-15 \|/, '| 2099-01-01 |')],
+    ['年表の並びを崩す', hm('src/lexicon.md', '| 2026-11-22 | ファビコン', '| 2026-11-20 | ファビコン')],
+    ['用語集の英語から語を一つ外す', hm('src/lexicon.en.md', /\n\| Secrecy 〘秘匿〙[^\n]*/, '')],
+    ['用語集から性経験を評価しない断りを外す', hm('src/lexicon.md', 'このサイトは、誰の性経験も評価しません。 |', '|')],
+    ['小話から誰でもないという断りを外す', hm('src/tales.md', '登場する人は誰でもありません。', '')],
+    ['英語の小話から助言ではないという断りを外す', hm('src/tales.en.md', ' They are not advice about relationships either.', '')],
+    ['小話に人を魔法使いと呼ぶ形を書く', hm('src/tales.md', '話し合いは、天気の話に移って終わりました。', '話し合いは、部長はきっと魔法使いだ、という話に移って終わりました。')],
+    ['小話から拠った項を外す', hm('src/tales.md', '拠ったもの：[第九法則](strict.html#law-9)。', '拠ったもの：第九法則。')],
+    ['小話の六の源を違える', hm('src/tales.md', '二軒めの人かもしれないし、五軒めの人かもしれない', '二軒めの人かもしれないし、六軒めの人かもしれない')],
+    ['英語の小話を一つ外す', hm('src/tales.en.md', /\n## Seven\.[\s\S]*?(?=\nLast updated)/, '\n')],
+    ['頒布の案から何も売っていないという文を外す', hm('src/doujin.md', 'いまは何も売っていません。頒布は始まっていません。', '頒布は始まっていません。')],
+    ['頒布の案に値段を書く', hm('src/doujin.md', '- 頒布の値段と部数。', '- 頒布の値段は 500 円の予定。')],
+    ['英語の頒布の案に値段を書く', hm('src/doujin.en.md', '- The price and the number of copies.', '- The price is planned at ¥500.')],
+    ['頒布の案に申し込みの様式を置く', hm('site/doujin.html', '</main>', '<form><input name="mail"></form></main>')],
+    ['頒布の案に連絡先を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。連絡は mailto:x@example.com へ。')],
+    ['頒布の案に催しの日程を推し量って書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。冬コミの二日目に出す見込み。')],
+    ['頒布の案に配置を書く', hm('src/doujin.en.md', '- The title of the booklet.', '- The title of the booklet. Expected at C107.')],
+    ['頒布の案に最終更新のほかの日を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題（2026-12-30 までに決める）。')],
+    ['改める頁から利用規約を外す', hm('src/doujin.md', '- [利用規約](terms.html)\n', '')],
+    ['英語の改める頁からデザインの頁を外す', hm('src/doujin.en.md', '- [Legal handling of the design](design.en.html)\n', '')],
+    ['何も売らない前提の頁を、案に挙げずに増やす', hm('src/faq.md', '# ', '何も売りません。\n\n# ')],
+    ['景品表示法の条を写しに無い番号にする', hm('src/doujin.md', '| 表示 | 景品表示法 第5条 |', '| 表示 | 景品表示法 第4条 |')],
+    ['写しにある条を写しに無いと書く', hm('src/doujin.md', '| 名の商標 | 商標法 第25条 |', '| 名の商標 | 写しに無いもの：商標法 第25条 |')],
+    ['著作権の行の語句を一字変える', hm('src/doujin.md', '「思想又は感情を創作的に表現したもの」に当たるか', '「思想又は感情を創作的に表現したものの」に当たるか')],
+    ['利用規約から頒布の案への文を外す', hm('src/terms.md', 'コミックマーケットでの頒布は、まだ案の段階です。', '')],
+    ['適法性の説明から何も売らない前提を外す', hm('src/legality.md', '何も集めず、何も売らず、広告も寄付もありません。', '何も集めず、広告も寄付もありません。')],
+    ['英語のはじめにから頒布の案への文を外す', hm('src/index.en.md', 'It is only a draft, with no price and no way to order.', '')],
+    ['頒布の案の題の上の見出しから、何も売っていないという語を外す', hm('site/doujin.html', '<p class="eyebrow">案　いまは何も売っていません</p>', '<p class="eyebrow">案</p>')],
+  ];
+  const hmiss = hbreaks.filter(([, y]) => honkakuVerdict(y, days).length === 0).map(([k]) => k);
+  ok('壊して確かめる：第六巻の数と断り・遊び場の人の数・環の線と点・原理の法則の引き合い・年表の日と並び・用語集と小話の揃いと断り・載せない決めの語・小話の輪の源・頒布の案の文と値段と様式と連絡先と日程と配置と日・改める頁・条の写し・語句・決まりの頁の文のどれでも落ちる（' + (hbreaks.length - hmiss.length) + ' / ' + hbreaks.length + '）', hmiss.length === 0, hmiss.join(' / '));
+}
+
 (async () => {
   const lm = await limitsMachine(E);
   ok('寄せの数の上限：作り物の API で、アカウントの ' + PROSE_CAPS.account + ' 件と法則の ' + PROSE_CAPS.law + ' 件の境、' + PROSE_CAPS.effective + '（日本時間）の境で受けるか受けないかが利用規約のとおりで、ログとコメントにアカウントの名を出さず、閉じない', lm.length === 0, lm.join(' / '));
@@ -2746,6 +2944,7 @@ function premiseSection() {
   await waybackSection();
   lastmodSection();
   premiseSection();
+  honkakuSection();
   console.log('\n' + '-'.repeat(48));
   if (fails.length) { console.log(pass + ' 件が通り、' + fails.length + ' 件が通りませんでした。'); process.exit(1); }
   console.log(pass + ' 件すべて通りました。');
