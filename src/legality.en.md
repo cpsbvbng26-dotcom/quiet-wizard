@@ -1,6 +1,6 @@
 # Notes on Legality
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-15.
 
 <!-- toc -->
 
@@ -17,6 +17,7 @@ How the visual parts (typeface, seal, favicon, figures, colours) are handled is 
 ## Facts this rests on
 
 - The site is static pages plus a playground that runs only inside the browser. It collects nothing, sells nothing, and has no advertising or donations.
+- Distribution at Comic Market has not started. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, the premises of this page will be revised.
 - The canon is the operator's text, and the playful parts were written by Claude at the operator's request. No one else's work is copied.
 - No particular person is named, and no real person is used as an example.
 - It contains no sexual depictions.

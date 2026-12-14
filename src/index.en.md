@@ -43,6 +43,7 @@ What puts it above occultism and urban legend is that it claims nothing supernat
 
 It aims to take part in Comic Market (Comiket).
 Nothing is sold now. Before any distribution starts, the premise that nothing is sold will be revised first in the Terms and the account of legality.
+The plan for distribution is kept on the [Draft plan for distribution](doujin.en.html) page. It is only a draft, with no price and no way to order.
 
 <!-- hero -->
 
@@ -51,13 +52,15 @@ Nothing is sold now. Before any distribution starts, the premise that nothing is
 ## Pages
 
 - [Canon](canon.en.html) The single text the play grew from, in English with the Japanese original. Nine definitions and ten laws.
-- [Principia](strict.en.html) The canon rebuilt in the style of a classical mathematics book. Book I holds the definitions and laws, Book II the laws as formulas, Book III the dynamics of relationships, Book IV what magic is, and Book V the ban on magic.
+- [Principia](strict.en.html) The canon rebuilt in the style of a classical mathematics book. Book I holds the definitions and laws, Book II the laws as formulas, Book III the dynamics of relationships, Book IV what magic is, Book V the ban on magic, and Book VI the arts.
 - [Field Guide](guide.en.html) How the ten laws quietly show up in daily life.
 - [Field Guide by Visitors](entries.en.html) Scenes of the ten laws in daily life, sent in by readers as GitHub issues and chosen by the operator.
 - [Playground](play.en.html) A game on the relationships of 8 people: flip faces, store negatives, wait for the switch.
 - [FAQ](faq.en.html) Is it science? Who is a wizard? What happens on the thirtieth birthday?
+- [Lexicon](lexicon.en.html) A glossary of the words of the play, a figure of the ring of the ten laws, and a chronology of this site.
+- [Tales](tales.en.html) Short fictions that set the laws in daily scenes. The people in them are no one.
 - [Disclaimers and disclosure](about.en.html) What this site is not, who wrote what, and the licences.
-- [Rules](terms.en.html) The terms of use. The privacy policy, requests and contact, notes on legality, participation rules, and legal handling of the design can be opened from the footer of every page.
+- [Rules](terms.en.html) The terms of use. The privacy policy, requests and contact, notes on legality, participation rules, legal handling of the design, and the draft plan for distribution can be opened from the footer of every page.
 
 ## The first line of the canon
 
@@ -69,4 +72,4 @@ The canon begins like this.
 This site is not a paper either.
 It takes the image of the wizard from that intuition and digs into it as a play.
 
-Last updated: 2026-12-11.
+Last updated: 2026-12-15.

@@ -1,6 +1,6 @@
 # デザインに関する法的な扱い
 
-最終更新：2026-12-08。
+最終更新：2026-12-15。
 
 <!-- toc -->
 
@@ -30,8 +30,8 @@
 | 三つの紋 | `assets/emblem-crest.svg`、`assets/emblem-dial.svg`、`assets/emblem-seal.svg` | 運営者の求めで Claude が描いた。盾の中の、先の折れた帽子と星（クラスの紋。上の欄にも置く）、零から三十までの目盛り（三十の目盛り）、正二十面体の線画（原理の印）。はじめにの頁に並べる | 図として CC BY 4.0 | ファビコンと同じ |
 | 頁の下の印 | `build.js` の MARK | 運営者の求めで Claude が描いた、正二十面体の線画。頁の下の欄の名の前に、頁の中に直に置く | 図として CC BY 4.0 | ファビコンと同じ |
 | はじめにの場面 | `src/hero.svg.part` | 運営者の求めで Claude が描いた、外の目と魔法使いの目の二枚の線画 | 図として CC BY 4.0 | ファビコンと同じ |
-| 図 | `src/figs/fig-balance.svg`、`src/figs/fig-faces.svg`、`src/figs/fig-interface.svg`、`src/figs/fig-return.svg`、`src/figs/fig-stock.svg`、`src/figs/fig-switch.svg`、`src/figs/fig-two-views.svg` | 運営者の求めで Claude が描いた線画。遊び場と原理の頁に置く | 図として CC BY 4.0 | ファビコンと同じ |
-| GitHub で見る図 | `docs/figs/fig-balance.svg`、`docs/figs/fig-interface.svg` | `node build.js` が `src/figs` から作る生成物。色を書き込み、白い地を敷く。サイトではなく、リポジトリの PRINCIPIA.md が読む | 図として CC BY 4.0 | 検査が、元から作ったものと同じことを確かめる |
+| 図 | `src/figs/fig-arts.svg`、`src/figs/fig-balance.svg`、`src/figs/fig-faces.svg`、`src/figs/fig-interface.svg`、`src/figs/fig-laws-ring.svg`、`src/figs/fig-return.svg`、`src/figs/fig-stock.svg`、`src/figs/fig-switch.svg`、`src/figs/fig-two-views.svg` | 運営者の求めで Claude が描いた線画。遊び場と原理と資料の頁に置く | 図として CC BY 4.0 | ファビコンと同じ |
+| GitHub で見る図 | `docs/figs/fig-arts.svg`、`docs/figs/fig-balance.svg`、`docs/figs/fig-interface.svg` | `node build.js` が `src/figs` から作る生成物。色を書き込み、白い地を敷く。サイトではなく、リポジトリの PRINCIPIA.md が読む | 図として CC BY 4.0 | 検査が、元から作ったものと同じことを確かめる |
 | 共有のカード | `assets/card.png` | `tools/card.js` が描いた 1200×630 の PNG。夜の黒の地に、三つの紋と、英字の名と一行を Inter Tight で置く。和文は置かない。頁の頭の og:image が指す。SHA-256 は c01a7394528907a905f3ab5ca216102c5c6da5a5739b32226a0c62d72d52a2dd | 図として CC BY 4.0 | 検査が、PNG の大きさ、SHA-256、四隅の色が上の欄の夜の黒であること、金の色の画素があること、カードの文字が配る書体の収める字だけであることを確かめる |
 | ホーム画面のアイコン | `assets/apple-touch-icon.png` | `tools/card.js` が描いた 180×180 の PNG。夜の黒の地に、クラスの紋と金の二本の線。SHA-256 は b2a65f98104f9e534a83e30c79d8083c2ef402b574b5b006adfbb59a068be95b | 図として CC BY 4.0 | 共有のカードと同じ |
 | カードとアイコンを描くスクリプト | `tools/card.js` | 運営者の求めで Claude が書いた。Playwright の Chromium で、紋と色と書体から二枚の PNG を描く。`node tools/card.js --check` は、描き直して同じバイトかを確かめる | コードとして MIT | 検査が、カードの文字と、読む部品がこのリポジトリのものだけであることを確かめる |
@@ -231,6 +231,16 @@ SVG は、svg、g、path、polygon、circle、ellipse、rect、line、text の�
 
 権利については、2026-12-01 の仕上げと同じです。
 足したのは style.css の指定だけで、画像も書体も足していません。
+
+## 図と案内の拡充（2026-12-15）
+
+2026-12-15 に、図を二つ足し、上の欄の案内に頁を二つ足しました。
+
+- 原理の第六巻に、片転・相転・総反の図（`src/figs/fig-arts.svg`）を置きました。第三巻の図と同じく、向き合う面を正方形で、相を辺の細い線と太い帯で、線の相を実線と点線で描きます。
+- 資料の頁に、十の法則の環（`src/figs/fig-laws-ring.svg`）を置きました。円の上に十の点を等しい間で並べ、原理の同じ定理の中でともに引かれる二つの法則を、直線で結びます。線は原理の文から数えたもので、検査が図の線と原理の文とを突き合わせます。
+- 二つの図は、運営者の求めで Claude が、直線・円・長方形と文字だけで新しく描きました。環は、ほかの作品の魔法陣や紋を写したり、まねたりしたものではありません。
+- 上の欄の案内が九つになったので、狭い画面では、案内を三つの列にそろえます。
+- 文字の色と、地と面の色と、上の欄の色の値は変えていません。共有のカードとホーム画面のアイコンは、描き直していません。
 
 権利については、次のとおりです。
 足したのは style.css の指定だけで、画像も書体も足していません。
