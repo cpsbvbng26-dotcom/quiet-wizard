@@ -34,12 +34,13 @@
 | GitHub で見る図 | `docs/figs/fig-arts.svg`、`docs/figs/fig-balance.svg`、`docs/figs/fig-interface.svg` | `node build.js` が `src/figs` から作る生成物。色を書き込み、白い地を敷く。サイトではなく、リポジトリの PRINCIPIA.md が読む | 図として CC BY 4.0 | 検査が、元から作ったものと同じことを確かめる |
 | 共有のカード | `assets/card.png` | `tools/card.js` が描いた 1200×630 の PNG。夜の黒の地に、三つの紋と、英字の名と一行を Inter Tight で置く。和文は置かない。頁の頭の og:image が指す。SHA-256 は c01a7394528907a905f3ab5ca216102c5c6da5a5739b32226a0c62d72d52a2dd | 図として CC BY 4.0 | 検査が、PNG の大きさ、SHA-256、四隅の色が上の欄の夜の黒であること、金の色の画素があること、カードの文字が配る書体の収める字だけであることを確かめる |
 | ホーム画面のアイコン | `assets/apple-touch-icon.png` | `tools/card.js` が描いた 180×180 の PNG。夜の黒の地に、クラスの紋と金の二本の線。SHA-256 は b2a65f98104f9e534a83e30c79d8083c2ef402b574b5b006adfbb59a068be95b | 図として CC BY 4.0 | 共有のカードと同じ |
+| 本を組むスクリプト | `tools/book.js` | 運営者の求めで Claude が書いた。Playwright の Chromium で、サイトの原典・原理・資料・小話・断りと開示の頁から、本の形の PDF（`book/` と、その写しの `site/book/`）を組む。`node tools/book.js --check` は、組み直して同じバイトかを確かめる | コードとして MIT | 検査が、PDF の字が本の組みの文と同じこと、どの頁にも断りがあること、奥付の欄、つなぎの無いこと、PDF の中の書体がこの頁の挙げるものだけであることを確かめる |
 | カードとアイコンを描くスクリプト | `tools/card.js` | 運営者の求めで Claude が書いた。Playwright の Chromium で、紋と色と書体から二枚の PNG を描く。`node tools/card.js --check` は、描き直して同じバイトかを確かめる | コードとして MIT | 検査が、カードの文字と、読む部品がこのリポジトリのものだけであることを確かめる |
 | 配色・配置・書体の指定 | `assets/style.css` | 運営者の求めで Claude が書いた | コードとして MIT | 検査が、色の比、影の向きと高さの段、動きを減らす設定、印刷、読みに行くファイル、Safari が接頭辞でしか読まない指定に接頭辞の形が添えてあること、擬似要素に置く文字を確かめる |
 | 遊び場の絵を描くスクリプト | `assets/play.js` | 運営者の求めで Claude が書いた。関係の網を、円と線で描く。知らせの文は、頁の言葉（html の lang）で日本語か英語を選ぶ | コードとして MIT | 検査が、外へ送らず、何も残さず、描く要素が円と線だけであることを確かめる |
 
 利用規約は、文と図を CC BY 4.0、コードを MIT としています（[利用規約](terms.html)の「文と図の使い方」）。
-この頁は、SVG で描いた部品と二枚の PNG を「図」に、style.css と play.js と build.js と tools/card.js を「コード」に数えます。
+この頁は、SVG で描いた部品と二枚の PNG を「図」に、style.css と play.js と build.js と tools/card.js と tools/book.js を「コード」に数えます。
 許諾は、どれも変えていません。
 
 ## 書体
@@ -71,6 +72,23 @@ ASCII の 95 字（U+0020〜U+007E）と、記号の 8 字（U+00B7、U+2013、U
 同じ Chromium で描き直すと、同じバイトになることを確かめています。
 Chromium の版が変わると、同じバイトにならないことがあります。
 そのため、検査はブラウザで描き直さず、上の表の SHA-256 と、PNG の大きさと色を確かめます。
+
+### 本の形の PDF の書体
+
+本の形の PDF（`site/book/quiet-wizard.pdf` と `site/book/quiet-wizard.en.pdf`）は、組んだ端末の書体で組みます。
+サイトが配る書体（Inter Tight）は、本では使いません。
+本の書体：FreeSerif、Noto Serif CJK JP。
+Noto Serif CJK JP は、和文と英文の本文の書体です。版は Version 2.002 で、著作権の欄は「© 2017-2023 Adobe」で始まり、許諾の欄は SIL Open Font License 1.1 です。
+FreeSerif は、Noto Serif CJK JP に無い記号（上付きと下付きの数字、𝒪 など）の書体です。版は Version 0412.4273（太字は Version 0412.4271）で、著作権の欄は GNU Freefont contributors、許諾の欄は GNU General Public License の第 3 版か、それより後の版です。
+PDF には、使った字の形だけが入ります。Noto Serif CJK JP は字の形（Type 3 の字形）として、FreeSerif は使った字だけに絞った書体の写しとして入ります。
+これらの書体のファイルそのものは、サイトでは配りません。
+SIL Open Font License 1.1 は、上の条件 5 のとおり、書体で作った文書に、この許諾に留まる求めが及ばないとしています。
+FreeSerif の許諾の欄は、書体を埋め込んだ文書について、次の例外を添えています。
+
+> As a special exception, if you create a document which uses this font, and embed this font or unaltered portions of this font into the document, this font does not by itself cause the resulting document to be covered by the GNU General Public License.
+
+書体の名、版、著作権と許諾の欄は、組んだ端末の書体のファイルの名前表から写しました。
+検査は、PDF の中の書体の名が、上の「本の書体」の行と同じことを確かめます。
 
 ### 名指すだけの書体
 

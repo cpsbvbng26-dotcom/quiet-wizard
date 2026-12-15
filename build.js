@@ -404,7 +404,7 @@ const DESC = {
   play: '8 人の関係の上で、面を返し、負を溜め、切り替わりを待つ遊び場です。何も測らず、何も記録しません。',
   faq: '科学なのか、誰が魔法使いなのか、三十歳の誕生日に何が起きるのか。よくある問いへの答えです。',
   lexicon: '遊びの語の意味を原理の項につないで並べた用語集と、十の法則の環の図と、このサイトが作られてきた跡の年表です。',
-  tales: '原典の法則と原理の項を、暮らしの場面に置いてみた作り話です。登場する人は誰でもありません。',
+  tales: '原典の法則と原理の項を、暮らしの場面に置いてみた作り話です。十の法則のどれにも、小話があります。登場する人は誰でもありません。',
   doujin: 'コミックマーケットでの頒布の案です。いまは何も売っておらず、値段も申し込みの窓口もありません。',
   about: 'このサイトが何でないか、誰が何を書いたか、ライセンスを書いた頁です。',
   terms: 'このサイトの利用規約です。料金を取らず、想定していない使い方を示します。',
@@ -550,7 +550,7 @@ const DESC_EN = {
   play: 'A playground on 8 people and their relationships: flip faces, store negatives, wait for the switch. Nothing is measured or recorded.',
   faq: 'Is it science? Who is a wizard? What happens on the thirtieth birthday? Answers to common questions.',
   lexicon: 'A glossary of the words of the play, each linked to its item in the Principia, a ring of the ten laws, and a chronology of how this site was made.',
-  tales: 'Short fictions that set the laws of the canon and the items of the Principia in daily scenes. The people in them are no one.',
+  tales: 'Short fictions that set the laws of the canon and the items of the Principia in daily scenes. Each of the ten laws has a tale. The people in them are no one.',
   doujin: 'A draft plan for distribution at Comic Market. Nothing is sold now, and there is no price and no way to order.',
   about: 'What this site is not, who wrote what, and the licences.',
   terms: 'The terms of use of this site. It charges no one, and it lists uses it does not expect.',
@@ -790,6 +790,12 @@ function build() {
   fs.writeFileSync(path.join(OUT, '404.en.html'), page('404', 'Page not found', NOT_FOUND_EN, 'en'));
   fs.writeFileSync(path.join(OUT, '404.html'), page('404', '頁が見つかりません', NOT_FOUND));
   for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, 'assets', f));
+  /* 本の形の PDF（2026-12-15）。node tools/book.js が book/ に組んだ PDF を、そのまま site/book/ へ写す。控え（book/book.json）は写さない。 */
+  const bookDir = path.join(ROOT, 'book');
+  if (fs.existsSync(bookDir)) {
+    fs.mkdirSync(path.join(OUT, 'book'), { recursive: true });
+    for (const f of fs.readdirSync(bookDir).filter((f) => /\.pdf$/.test(f)).sort()) fs.copyFileSync(path.join(bookDir, f), path.join(OUT, 'book', f));
+  }
   fs.writeFileSync(path.join(OUT, 'robots.txt'), ROBOTS);
   /* lastmod の控え。変わった頁だけを今日（日本時間）にする。中身が同じなら、控えのファイルに触らない。 */
   const was = fs.existsSync(LASTMOD_FILE) ? fs.readFileSync(LASTMOD_FILE, 'utf8') : '';

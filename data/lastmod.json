@@ -3,11 +3,11 @@
   "pages": {
     "index.html": {
       "date": "2026-12-15",
-      "sha256": "f3a6b8b599cb299cf66f536e2afd5ecbf6aa9bcd9f4a74e1cf86f8dc5b2e8b3e"
+      "sha256": "1048e6e50d0031674e99b0fef86fe64f7d10e21693d50c174600a75ca32e8f36"
     },
     "index.en.html": {
       "date": "2026-12-15",
-      "sha256": "cccba843b4311efb2bcf71cbd08d2dee9a035f2b09e76bdde6582ad07d859dcb"
+      "sha256": "3df68d28937e975d19f1fbe2414c3bdd98005fb15eee8dc8f46fe5428563fd71"
     },
     "canon.html": {
       "date": "2026-12-15",
@@ -59,19 +59,19 @@
     },
     "lexicon.html": {
       "date": "2026-12-15",
-      "sha256": "2c9b6e9649d81745b687db4b00b1c1c9be48c26707c42a37132b3756a307c91d"
+      "sha256": "2d36294a6ed583faa8774b324fb4c559161fcaa6617c1b633826bb631c63e161"
     },
     "lexicon.en.html": {
       "date": "2026-12-15",
-      "sha256": "2cc806f2914b4037ae0d9a1d421221f341670e99cd6550fffb2503e79d7301e2"
+      "sha256": "faf9bf5a9b47dded2c096ff3652cd9cc24a21e8ed87bec914bbd9d3d59dcde8c"
     },
     "tales.html": {
       "date": "2026-12-15",
-      "sha256": "fa656603c7a79d8c20838b4d29976b2d3e81cc80afcb1bb9b404adf848fce3c3"
+      "sha256": "e00dc6bccc65a60f5a14e0f4ab62fe67d2954517ffd446ae3fb155d1497052ca"
     },
     "tales.en.html": {
       "date": "2026-12-15",
-      "sha256": "fa5b6c745c119ea1b65b5da349af8bee06526ca7184e3fa1d05e3a1a2494d135"
+      "sha256": "a330c46f6369d1dbfb864f9a6d95bdeffeeab7094b85520721c815e121628057"
     },
     "about.html": {
       "date": "2026-12-15",
@@ -123,11 +123,11 @@
     },
     "design.html": {
       "date": "2026-12-15",
-      "sha256": "41fa390d3639cd182a9107061f68c707d4dd1785e0dd0b392622660cb991c210"
+      "sha256": "ea01fac042421e9e0d2c54201c08d493c4e94fe84077337af0573bf11dd5eed0"
     },
     "design.en.html": {
       "date": "2026-12-15",
-      "sha256": "64f7313f0a1211a983f8586903fbcd25ecb7d470568d6a2da1435a94a676c3e5"
+      "sha256": "d1c6cc4bc6fb5473a557f00febaee8461dc8c302c1a59d59128db337e2162ba3"
     },
     "doujin.html": {
       "date": "2026-12-15",
