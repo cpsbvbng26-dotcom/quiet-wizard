@@ -59,6 +59,7 @@ The plan for distribution is kept on the [Draft plan for distribution](doujin.en
 - [FAQ](faq.en.html) Is it science? Who is a wizard? What happens on the thirtieth birthday?
 - [Lexicon](lexicon.en.html) A glossary of the words of the play, a figure of the ring of the ten laws, and a chronology of this site.
 - [Tales](tales.en.html) Short fictions that set the laws in daily scenes. The people in them are no one.
+- [Book (PDF)](book/quiet-wizard.en.pdf) The canon, the Principia, the lexicon, the tales and the disclaimers bound as one PDF that records their form as of 2026-12-15 with that date (edition 1). The Japanese edition is [quiet-wizard.pdf](book/quiet-wizard.pdf).
 - [Disclaimers and disclosure](about.en.html) What this site is not, who wrote what, and the licences.
 - [Rules](terms.en.html) The terms of use. The privacy policy, requests and contact, notes on legality, participation rules, legal handling of the design, and the draft plan for distribution can be opened from the footer of every page.
 

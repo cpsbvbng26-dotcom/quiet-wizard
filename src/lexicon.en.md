@@ -124,6 +124,6 @@ Each change remains in the history of the [repository](https://github.com/cpsbvb
 | 2026-12-08 | The look was refined. The limits on scenes for the Field Guide by Visitors have applied from this day. |
 | 2026-12-10 | Rules about the Discord room were written into the account of legality, requests and contact, the participation rules and the privacy policy. |
 | 2026-12-11 | The home page was given its positioning as a magic system that is a work of subculture, with a table comparing it with both sides, and the aim of taking part in Comic Market was written down. |
-| 2026-12-15 | Book VI (the arts) was added to the Principia, and this Lexicon page, the Tales page and the draft plan for distribution were added. |
+| 2026-12-15 | Book VI (the arts) was added to the Principia, and this Lexicon page, the Tales page and the draft plan for distribution were added. The tales were extended to all ten laws, and a book-form PDF binding the site's pages into one volume was added. |
 
 Last updated: 2026-12-15.
