@@ -19,11 +19,11 @@
     },
     "strict.html": {
       "date": "2026-12-15",
-      "sha256": "7ac13fb459e123babd600faa9517c4fbff212076db398694ecf49eb7076fb578"
+      "sha256": "fafbdd4a885b050712fd898e49893c34e7d1d566fe4a99ead3d61baf691219c9"
     },
     "strict.en.html": {
       "date": "2026-12-15",
-      "sha256": "f07e8c589123d160094ac62e469b7a8582673ab2aa886250c9de310eb5d5a098"
+      "sha256": "e4d7bf0c45f0349925a2c8299f72d752019c683ebe23af968ce9e690a79bf6c3"
     },
     "guide.html": {
       "date": "2026-12-15",
@@ -59,19 +59,19 @@
     },
     "lexicon.html": {
       "date": "2026-12-15",
-      "sha256": "2b3bbed2972531a48969d2e345f22819d4471cccf19e984ae16b1fb1f45147a7"
+      "sha256": "2c9b6e9649d81745b687db4b00b1c1c9be48c26707c42a37132b3756a307c91d"
     },
     "lexicon.en.html": {
       "date": "2026-12-15",
-      "sha256": "16a2c83fba2c5557a73611b5b4d978c534a9b41cce8bc3a1ea632e1663d9a089"
+      "sha256": "2cc806f2914b4037ae0d9a1d421221f341670e99cd6550fffb2503e79d7301e2"
     },
     "tales.html": {
       "date": "2026-12-15",
-      "sha256": "d567adc5a8f026a9fadad34434875b808a31eea9968b7976208303d7e67ac734"
+      "sha256": "fa656603c7a79d8c20838b4d29976b2d3e81cc80afcb1bb9b404adf848fce3c3"
     },
     "tales.en.html": {
       "date": "2026-12-15",
-      "sha256": "f86d7f956150c95cafcd01d1269a7ee4e05cbe15008ef56b39d755fe48bf5dc1"
+      "sha256": "fa5b6c745c119ea1b65b5da349af8bee06526ca7184e3fa1d05e3a1a2494d135"
     },
     "about.html": {
       "date": "2026-12-15",
@@ -123,19 +123,19 @@
     },
     "design.html": {
       "date": "2026-12-15",
-      "sha256": "2d87157908bb93bd9859f300d12e16b205257f0f183f76183acda6e11f6e24df"
+      "sha256": "41fa390d3639cd182a9107061f68c707d4dd1785e0dd0b392622660cb991c210"
     },
     "design.en.html": {
       "date": "2026-12-15",
-      "sha256": "1bd237f1f8f5cd4dcf8cfd15dcb8941d0bedaf6d727dd779d6bad7f91de6f512"
+      "sha256": "64f7313f0a1211a983f8586903fbcd25ecb7d470568d6a2da1435a94a676c3e5"
     },
     "doujin.html": {
       "date": "2026-12-15",
-      "sha256": "1c9315269702d6fd55727e45bb06f320e17422f13326226bac7765baa6d9091d"
+      "sha256": "e8ed06f66cc53fac9f9bcaecd51322200a4c44fd09c573850c1b3e6ec2c70921"
     },
     "doujin.en.html": {
       "date": "2026-12-15",
-      "sha256": "0235b9ff097b9f16a4f3a6314c1a709b27bda64ba4f76aea2d5597b4d53e122d"
+      "sha256": "5abc20c3b90389a8f319756663daebb4345930eecab2acae8651fc71c6ef41c1"
     }
   }
 }
