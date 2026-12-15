@@ -1,0 +1,66 @@
+{
+  "_": "本の形の PDF の控え（2026-12-15）。node tools/book.js が書く生成物で、手で直さない。言葉ごとに、版、日（日本時間）、元の文のコミット、中身の指紋、PDF の SHA-256、頁の数、目次の頁、使った書体。",
+  "chromium": "158.0.8127.36",
+  "ja": {
+    "file": "book/quiet-wizard.pdf",
+    "edition": 1,
+    "date": "2026-12-15",
+    "source_commit": "982f7e32734be83130ae9386d77d5533e9e1f65d",
+    "content_sha256": "95f4ec70270da3295048dbe4b0c51ede96f20f89fdbe18f1c0ecdfa393bcfb94",
+    "pdf_sha256": "ed19b35d418a6026452f0d0f339bd461a6bdcc14a3d1f738841f7ac4daac8c5d",
+    "pages": 42,
+    "toc": {
+      "about": 2,
+      "part-1": 4,
+      "part-2": 6,
+      "book-1": 6,
+      "book-2": 10,
+      "book-3": 14,
+      "book-4": 18,
+      "book-5": 19,
+      "book-6": 22,
+      "book-7": 25,
+      "part-3": 28,
+      "part-4": 35,
+      "part-5": 39,
+      "colophon": 42
+    },
+    "fonts": [
+      "FreeSerif",
+      "FreeSerifBold",
+      "NotoSerifCJKjp-Bold",
+      "NotoSerifCJKjp-Regular"
+    ]
+  },
+  "en": {
+    "file": "book/quiet-wizard.en.pdf",
+    "edition": 1,
+    "date": "2026-12-15",
+    "source_commit": "982f7e32734be83130ae9386d77d5533e9e1f65d",
+    "content_sha256": "a37790eea7f22ba8fd14d708565634b4e98e549587c4c50a75af8398307d19ed",
+    "pdf_sha256": "fe2de092f5edb853cb2da19046e27f1614f858d873f339d18addbff4290ffea3",
+    "pages": 49,
+    "toc": {
+      "about": 2,
+      "part-1": 4,
+      "part-2": 7,
+      "book-1": 8,
+      "book-2": 12,
+      "book-3": 17,
+      "book-4": 21,
+      "book-5": 23,
+      "book-6": 26,
+      "book-7": 30,
+      "part-3": 33,
+      "part-4": 41,
+      "part-5": 46,
+      "colophon": 49
+    },
+    "fonts": [
+      "FreeSerif",
+      "FreeSerifBold",
+      "NotoSerifCJKjp-Bold",
+      "NotoSerifCJKjp-Regular"
+    ]
+  }
+}
