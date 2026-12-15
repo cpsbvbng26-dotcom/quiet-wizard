@@ -2764,6 +2764,43 @@ const DOUJIN_SAYS = {
   'site/doujin.html': ['<p class="eyebrow">案　いまは何も売っていません</p>'],
   'site/doujin.en.html': ['<p class="eyebrow">Draft · nothing is sold now</p>'],
 };
+/* 小話の拠り所（2026-12-15 の二度目の点検）。小話ごとに、拠ったものの行が引く項を、日本語と英語で同じ順に並べて固める。
+ * 引いた項は、話の中で起きることに当たる項だけにする。小話を足すか、引く項を変えるときは、項の文と話を読み合わせてから、ここも変える。
+ * 十の法則は、どれも一つ以上の小話に引かれる（頁の題の「十の法則の作り話」と、頁の文と説明の「どれにも」を本当にするため）。 */
+const TALES_CITES = [['law-6'], ['law-2', 'def-6'], ['law-3', 'law-4', 'def-15', 'prop-22'], ['prop-3', 'prop-4', 'law-5', 'law-6'], ['def-13', 'def-21', 'post-3', 'prop-28', 'prop-29'],
+  ['prop-18', 'post-4'], ['law-9'], ['law-1', 'prop-2'], ['law-7', 'def-3'], ['law-8', 'prop-7', 'prop-13'], ['law-10']];
+/* 一万を超える数の漢数字（小話の十の、正二十面体の割り当ての数）。 */
+const kanBig = (n) => { const man = Math.floor(n / 10000), rest = n % 10000, four = (v) => { const d = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']; const k = Math.floor(v / 1000); return (k ? (k > 1 ? d[k] : '') + '千' : '') + (v % 1000 ? kanN(v % 1000) : ''); }; return (man ? four(man) + '万' : '') + four(rest); };
+const EN_KIND = { def: 'Definition', post: 'Postulate', law: 'Law', prop: 'Proposition', cor: 'Corollary' };
+function talesVerdict(x) {
+  const bad = [];
+  const rests = (md, head) => (md || '').split(/\n## /).slice(1).map((t) => { const l = t.split('\n').find((z) => z.startsWith(head)) || ''; return [...l.matchAll(/\[([^\]]+)\]\(strict(?:\.en)?\.html#((?:def|post|law|prop|cor)-\d+)\)/g)].map((m) => [m[1], m[2]]); });
+  const rj = rests(x['src/tales.md'], '拠ったもの：'), re = rests(x['src/tales.en.md'], 'Rests on: ');
+  let ij = [], ie = [];
+  try { ij = B.principiaItems(x['src/strict.md'] || '', 'ja'); ie = B.principiaItems(x['src/strict.en.md'] || '', 'en'); } catch (e) { bad.push('原理の項が読めない'); }
+  if (rj.length !== TALES_CITES.length || re.length !== TALES_CITES.length) bad.push('小話の数が、拠り所を固めた数（' + TALES_CITES.length + '）と違う：' + rj.length + ' / ' + re.length);
+  rj.forEach((c, k) => {
+    const want = (TALES_CITES[k] || []).join(), gotJ = c.map(([, id]) => id).join(), gotE = (re[k] || []).map(([, id]) => id).join();
+    if (gotJ !== want) bad.push('小話の' + kanN(k + 1) + 'の拠り所が、固めたものと違う：' + gotJ);
+    if (gotE !== gotJ) bad.push('小話の' + kanN(k + 1) + 'の拠り所が、日本語と英語で違う：' + gotE);
+    for (const [text, id] of c) { const it = ij.find((z) => z.id === id); if (!it || it.label !== text) bad.push('小話の' + kanN(k + 1) + 'が引く ' + text + '（' + id + '）が、原理の項の名と合わないか、無い'); }
+    for (const [text, id] of re[k] || []) { const it = ie.find((z) => z.id === id), [kind, n] = id.split('-'); if (!it || text !== EN_KIND[kind] + ' ' + n) bad.push('英語の小話の ' + text + '（' + id + '）が、原理の項と合わないか、無い'); }
+  });
+  /* 十の法則のどれにも小話がある。数は、頁の文と同じ。 */
+  const laws = [...new Set(rj.flat().map(([, id]) => id).filter((id) => /^law-/.test(id)).map((id) => Number(id.slice(4))))].sort((p, q) => p - q);
+  if (laws.join() !== '1,2,3,4,5,6,7,8,9,10') bad.push('小話が引く法則が、十の法則のすべてでない：' + laws.join(','));
+  const tj = x['src/tales.md'] || '', te = x['src/tales.en.md'] || '';
+  if (!tj.includes('小話は' + kanN(rj.length) + 'あります。十の法則のどれにも、拠った小話が一つ以上あります。')) bad.push('小話の頁の、小話の数と法則の文が数えたものと違う');
+  if (!te.includes('There are ' + enWord(re.length) + ' tales. Every one of the ten laws has at least one tale that rests on it.')) bad.push('英語の小話の頁の、小話の数と法則の文が数えたものと違う');
+  if (!/<meta name="description" content="[^"]*十の法則のどれにも、小話があります。/.test(x['site/tales.html'] || '') || !/<meta name="description" content="[^"]*Each of the ten laws has a tale\./.test(x['site/tales.en.html'] || '')) bad.push('小話の頁の説明に、十の法則のどれにも小話があると書いていない');
+  /* 小話の十：正二十面体の面の数と、割り当ての数（定理七）と、回して重なるものを同じと見た数（定理十三）は、模型で数えた数。 */
+  const ico = (mr.solids || []).find((z) => z.name === '正二十面体') || {}, all = Number(ico.all), orb = Number(ico.orbits);
+  if (!tj.includes(kanN(ico.faces) + 'の面に届くころには、' + kanBig(all) + '通りになっていました。') || !tj.includes('答えは、' + kanBig(orb) + '通りでした。') || !tj.includes('面が一つなら' + kanN(2) + '通り、二つなら' + kanN(4) + '通り、三つなら' + kanN(8) + '通りです。')) bad.push('小話の十の数が、模型で数えた数と違う');
+  if (!te.includes('By the time the count reached ' + enWord(ico.faces) + ' faces, it stood at ' + all.toLocaleString('en-US') + ' ways.') || !te.includes('The answer was ' + orb.toLocaleString('en-US') + '.')) bad.push('英語の小話の十の数が、模型で数えた数と違う');
+  /* 第十法則の小話は、長く生きるが遊びの語で、身体の寿命ではないと断る。 */
+  if (!tj.includes('ここで言う長く生きるは遊びの語で、身体の寿命のことではありません。') || !te.includes('"Living long" here is a word of the play. It does not speak of the body\'s lifespan.')) bad.push('第十法則の小話に、身体の寿命ではないという断りが無い');
+  return bad;
+}
 const TALES_SAYS = {
   'src/tales.md': ['登場する人は誰でもありません。実在の人や出来事を写したものではなく、観察や調査に基づくものでもありません。', '作り話の中の誰かを、身の回りの人に当てはめることは、この遊びの外です。',
     '作り話は、何の効き目も約束しません。人の関係についての助言でもありません。', 'この頁の小話は、運営者の求めで Claude が書いた作り話です。'],
@@ -2917,6 +2954,25 @@ function honkakuSection() {
     ['英語のはじめにから頒布の案への文を外す', hm('src/index.en.md', 'It is only a draft, with no price and no way to order.', '')],
     ['頒布の案の題の上の見出しから、何も売っていないという語を外す', hm('site/doujin.html', '<p class="eyebrow">案　いまは何も売っていません</p>', '<p class="eyebrow">案</p>')],
   ];
+  const tv = talesVerdict(real);
+  ok('小話は ' + TALES_CITES.length + ' で、どの小話の拠り所も固めた項と同じで、日本語と英語で同じ順に同じ項を引き、引いた名は原理の項の名と同じ。十の法則のどれにも小話があり、頁の文と説明がそう書く。小話の十の数は模型で数えた数', tv.length === 0, tv.join(' / '));
+  const tbreaks = [
+    ['小話を一つ外す', hm('src/tales.md', /\n## 九　[\s\S]*?(?=\n## 十　)/, '\n')],
+    ['第七法則の小話を、日本語と英語の両方から外す', Object.assign({}, real, { 'src/tales.md': real['src/tales.md'].replace(/\n## 九　[\s\S]*?(?=\n## 十　)/, '\n'), 'src/tales.en.md': real['src/tales.en.md'].replace(/\n## Nine\.[\s\S]*?(?=\n## Ten\.)/, '\n') })],
+    ['小話の拠り所を一つ外す', hm('src/tales.md', '、[定理二十二](strict.html#prop-22)', '')],
+    ['英語の小話だけ、拠り所を別の項にする', hm('src/tales.en.md', '[Proposition 2](strict.en.html#prop-2)', '[Proposition 3](strict.en.html#prop-3)')],
+    ['小話で、項の名と飛び先を違える', hm('src/tales.md', '[定義三](strict.html#def-3)', '[定義四](strict.html#def-3)')],
+    ['英語の小話で、項の名と飛び先を違える', hm('src/tales.en.md', '[Law 8](strict.en.html#law-8)', '[Law 9](strict.en.html#law-8)')],
+    ['小話で、無い項を引く', Object.assign({}, real, { 'src/tales.md': real['src/tales.md'].replace('[第十法則](strict.html#law-10)', '[定理九十九](strict.html#prop-99)'), 'src/tales.en.md': real['src/tales.en.md'].replace('[Law 10](strict.en.html#law-10)', '[Proposition 99](strict.en.html#prop-99)') })],
+    ['小話の数の文を違える', hm('src/tales.md', '小話は十一あります。', '小話は十あります。')],
+    ['英語の小話の数の文を違える', hm('src/tales.en.md', 'There are eleven tales.', 'There are ten tales.')],
+    ['頁の説明から、どの法則にも小話があるという文を外す', hm('site/tales.html', '十の法則のどれにも、小話があります。', '')],
+    ['小話の十の割り当ての数を違える', hm('src/tales.md', '百四万八千五百七十六通り', '百四万八千五百七十五通り')],
+    ['英語の小話の十の答えを違える', hm('src/tales.en.md', 'The answer was 17,824.', 'The answer was 17,284.')],
+    ['第十法則の小話から、寿命ではないという断りを外す', hm('src/tales.md', 'ここで言う長く生きるは遊びの語で、身体の寿命のことではありません。', '')],
+  ];
+  const tmiss = tbreaks.filter(([, y]) => talesVerdict(y).length === 0).map(([k]) => k);
+  ok('壊して確かめる：小話の数・拠り所の項・日本語と英語の揃い・項の名と飛び先・無い項・法則の欠け・数の文・頁の説明・小話の十の数・寿命の断りのどれでも落ちる（' + (tbreaks.length - tmiss.length) + ' / ' + tbreaks.length + '）', tmiss.length === 0, tmiss.join(' / '));
   const hmiss = hbreaks.filter(([, y]) => honkakuVerdict(y, days).length === 0).map(([k]) => k);
   ok('壊して確かめる：第六巻の数と断り・遊び場の人の数・環の線と点・原理の法則の引き合い・年表の日と並び・用語集と小話の揃いと断り・載せない決めの語・小話の輪の源・頒布の案の文と値段と様式と連絡先と日程と配置と日・改める頁・条の写し・語句・決まりの頁の文のどれでも落ちる（' + (hbreaks.length - hmiss.length) + ' / ' + hbreaks.length + '）', hmiss.length === 0, hmiss.join(' / '));
 }
