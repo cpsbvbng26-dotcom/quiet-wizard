@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>言い伝えの公理系</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+html { font-family: "Liberation Serif", "Noto Serif CJK JP", serif; font-size: 10.2pt; line-height: 1.78; color: #111; }
+body { margin: 0; }
+h1 { font-size: 15.5pt; line-height: 1.45; margin: 0 0 4mm; text-align: center; font-weight: 700; }
+.subtitle { text-align: center; font-size: 10.5pt; margin: 0 0 6mm; }
+.author { text-align: center; margin: 0 0 1mm; }
+.meta { text-align: center; font-size: 8.6pt; margin: 0 0 7mm; color: #333; }
+h2 { font-size: 11.5pt; margin: 7mm 0 2mm; font-weight: 700; break-after: avoid; }
+h3 { font-size: 10.4pt; margin: 4mm 0 1.5mm; font-weight: 700; break-after: avoid; }
+p { margin: 0 0 2.2mm; text-align: justify; text-indent: 1em; }
+p.ni, .abstract p, li p { text-indent: 0; }
+.abstract { border-top: 0.6pt solid #111; border-bottom: 0.6pt solid #111; padding: 3mm 2mm; margin: 0 0 5mm; font-size: 9.3pt; }
+.abstract h2 { margin: 0 0 1.5mm; font-size: 9.8pt; }
+.abstract .kw { margin-top: 1.5mm; }
+.en { font-family: "Liberation Serif", "Noto Serif CJK JP", serif; font-size: 1.04em; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.5; margin: 2mm 0 4mm; break-inside: auto; }
+th, td { border-top: 0.4pt solid #555; border-bottom: 0.4pt solid #555; padding: 1.2mm 1.4mm; vertical-align: top; text-align: left; }
+th { font-weight: 700; border-top: 0.8pt solid #111; }
+caption { caption-side: top; text-align: left; font-size: 9pt; margin-bottom: 1mm; font-weight: 700; }
+code, .mono { font-family: "Noto Sans Mono CJK JP", "DejaVu Sans Mono", monospace; font-size: 8.2pt; }
+ol, ul { margin: 0 0 2.5mm; padding-left: 6mm; }
+li { margin: 0 0 1mm; }
+.refs li { font-size: 8.8pt; line-height: 1.55; text-indent: -6mm; padding-left: 6mm; list-style: none; }
+.refs { padding-left: 0; }
+.box { border: 0.5pt solid #333; padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9pt; }
+.box p { text-indent: 0; }
+.small { font-size: 8.6pt; }
+h1 .sub { display: block; font-size: 12pt; margin-top: 1.5mm; }
+</style>
+</head>
+<body>
+<h1>言い伝えの公理系<span class="sub">―― 一階述語論理の模型による無矛盾性と独立性、科学哲学から見た反証の範囲</span></h1>
+<p class="subtitle en">An Axiom System Drawn from a Folk Saying: Consistency and Independence by First-Order Models, and the Scope of Refutation in the Philosophy of Science</p>
+<p class="author">ステルス・ウィザード（quiet-wizard）</p>
+<p class="meta">プレプリント（査読を受けていない）　・　版 1、{{DATE}}<br>
+DOI：{{DOI_PAPER}}　・　一次資料：本稿の記録に付けた PDF　・　CC BY 4.0</p>
+
+<div class="box">
+<p><b>はじめに断ること。</b>本稿が扱う言い伝えは、事実ではない。本稿は、その中身が正しいとは主張しない。本稿が扱うのは、言い伝えを公理の体系として読んだときに、論理の上で何が言えるかだけである。人の値は、性の経験の有無に依らない。本稿の体系は、この立場を要請として、事実を述べる式の外に置いている（2.3 節）。</p>
+</div>
+
+<div class="abstract">
+<h2>要旨</h2>
+<p>日本のインターネットには、三十歳まで性経験のない者は魔法使いになる、という言い伝えがある。本稿は、この言い伝えをもとに書かれた九つの定義と十の法則からなる短い文（以下、原典）を、多ソートの一階の述語論理の公理の体系として読む。そして、論理学の標準の問いを三つ立てる。体系は無矛盾か。法則は互いに独立か。観測は法則を反証できるか。第一の問いには、すべての法則を満たす模型を一つ示して答える。第二の問いには、法則ごとに、その法則だけを偽とする模型を示して答える。どの模型も、人・場面・要素は有限で、時は自然数である。第三の問いについては、外から見えるものを成果の集まりに限るなら、どの観測の記録も第一法則を反証しないことを示す。一方、寿命と経験の有無も見えるとすれば、第一法則と第十法則の組は反証されうる。反証は一つの法則にではなく、法則の組に向かう。さらに、人と人との関係を符号の付いたグラフとして読む拡張を置き、そこでの結果が構造均衡の定理と符号の切り替えの既知の結果に一致することを記す。模型と数え上げは、公開の台本が機械で確かめている。</p>
+<p class="kw"><b>キーワード</b>：公理化、模型、独立性、反証可能性、科学哲学、多ソート一階論理、符号付きグラフ、構造均衡</p>
+</div>
+
+<div class="abstract en">
+<h2>Abstract</h2>
+<p>A saying on the Japanese internet holds that a person who reaches thirty without sexual experience becomes a wizard. A short text built on this saying, consisting of nine definitions and ten “laws” (the canon), is read here as an axiom system in many-sorted first-order logic. Three standard questions are asked of it. Is the system consistent? Are the laws mutually independent? Can observation refute them? Consistency is shown by a single model satisfying every law, and independence by ten models, each falsifying exactly one law while satisfying the rest. In every model the persons, situations and elements are finite and time is the natural numbers. On refutation, if what is observable is restricted to the set of visible outcomes, no observational record refutes the first law. If lifespan and experience are also observable, the conjunction of the first and tenth laws is refutable, and refutation then falls on a set of laws rather than on any single one. An extension reads relations between persons as a signed graph, and its results coincide with the structural balance theorem and with known facts about switching. The models and enumerations are checked mechanically by a public script. The saying is not true, and nothing here claims that it is. The worth of a person does not depend on sexual experience; the system places this as a postulate outside its factual formulae.</p>
+<p class="kw"><b>Keywords</b>: axiomatization; models; independence; falsifiability; philosophy of science; many-sorted first-order logic; signed graphs; structural balance</p>
+</div>
+
+<h2>1　はじめに</h2>
+<p>民間の言い伝えは、ふつう論理学の対象にならない。言い伝えの文は短く、語の意味は幅を持ち、どの文が前提でどの文が帰結かも決まっていない。しかし、文を一つの読みに定め、式に移せば、言い伝えも公理の体系として扱える。そうすれば、数学の公理系に向けるのと同じ問い、すなわち無矛盾性と独立性を問うことができる。さらに、経験の言明を装う言い伝えについては、どの観測がそれを反証しうるかを、模型の言葉で正確に問うことができる。</p>
+<p>本稿の対象は、ウェブサイト quiet-wizard が「原典」として掲げる短い文である［quiet-wizard 2026a］。原典は、三十歳まで性経験のない者は魔法使いになる、という言い伝えを第一法則に置き、それに九つの定義と九つの法則を加えている。同じサイトは、原典を古典の数学書の形で組み直した版（以下、原理）を持ち、その第二巻で法則を式に移し、体系についての定理を証している［quiet-wizard 2026b］。本稿は、原理の第二巻から第六巻の論理の部分を、論文の形で整理し、機械による確認の範囲を明らかにするものである。</p>
+<p>本稿は、一階述語論理の模型の方法を、科学哲学の二つの論点に当てる試みである。一つは、反証されうるかどうかで経験科学の線を引く論点であり、もう一つは、言明は単独ではなく束として観測に向き合うという論点である。本稿の貢献は次のとおりである。第一に、原典の十の法則の一つの読みを、多ソートの一階の式として示す（第 2 節）。第二に、無矛盾性と独立性を模型で示す（第 3 節）。第三に、観測の範囲を変えたときに、反証できるものとできないものが入れ替わることを示す（第 4 節）。第四に、法則の独立性が読みに依ることを一例で示す（第 5 節）。第五に、関係の網への拡張が、符号付きグラフの既知の結果に帰着することを記す（第 6 節）。</p>
+
+<h2>2　言語と法則</h2>
+<h3>2.1　記号</h3>
+<p>時は自然数で、齢の年で数える。数を数える # は通常の意味で解する。主な記号を表 1 に挙げる。</p>
+<table>
+<caption>表 1　記号（原理の第二巻による）</caption>
+<tr><th>記号</th><th>意味</th></tr>
+<tr><td>x, y ∈ P</td><td>人。P は有限。x は t ≤ L(x) のあいだ生きている</td></tr>
+<tr><td>c ∈ C</td><td>場面。C は有限で空でない</td></tr>
+<tr><td>e ∈ E(x)、U(e)</td><td>x の要素と、その面の全体。要素は五つの正多面体のいずれかの形を持つ。正四面体では、面と頂点の全体を U(e) とする。要素が違えば U(e) は互いに素</td></tr>
+<tr><td>ι</td><td>逆。U(e) の上の不動点のない対合で、面を中心について点対称の面に、正四面体では面を向かい合う頂点に移す</td></tr>
+<tr><td>φ(e, t, c)、σ(u, t, c)</td><td>時 t・場面 c で e が向ける面と、面 u の相（− か +）</td></tr>
+<tr><td>H(x, t)、N(x, t)</td><td>負を向けた出来事の歴史と、蓄積に残る部分。A(x, t) = #N(x, t)。κ(x) ≥ 1 は閾</td></tr>
+<tr><td>Act(x)</td><td>能動。各能動 a は、時 τ(a) ≤ L(x)、用いる向きの集まり Use(a)（みな x の要素の向きで、その時はみな τ(a) 以前）、成果の集まり R(a) を持つ</td></tr>
+<tr><td>W(x, t)</td><td>魔法使い。τ(a) ≤ t、R(a) ≠ ∅ で、Use(a) に負と正の向きがともにある能動 a があること</td></tr>
+<tr><td>Sw(x, t)</td><td>切り替わり。蓄積に残る過去の負の面の逆が、時 t に正として向けられていること</td></tr>
+<tr><td>V(x, t)</td><td>時 t まで性経験がないこと</td></tr>
+<tr><td>Rel(x)、Obs</td><td>x の関係の中に置かれた成果の全体と、外から見える成果の全体</td></tr>
+<tr><td>B、Wr、Harm、Toil</td><td>脳が働くこと、成果の具体を記すこと、害が返ること、労</td></tr>
+<tr><td>Λ</td><td>長命の境。模型が定める数で、30 より大きい</td></tr>
+</table>
+
+<h3>2.2　法則の式</h3>
+<p>原典の定義六（要素そのものに負と正の別はない）は、次の式 D6 に移される。</p>
+<p class="ni">D6：∀x ∀e ∈ E(x) ∀u ∈ U(e) ∃(t, c) ∃(t′, c′) [σ(u, t, c) = − ∧ σ(u, t′, c′) = +]</p>
+<p>十の法則は表 2 の式に移される。</p>
+<table>
+<caption>表 2　十の法則の式</caption>
+<tr><th>法則</th><th>式</th></tr>
+<tr><td>L1 成立</td><td>∀x [L(x) ≥ 30 ∧ V(x, 30) → ∃t ≤ L(x) W(x, t)]</td></tr>
+<tr><td>L2 多面</td><td>∀x ∀e ∈ E(x) ∃(t, c) ∃(t′, c′) [t, t′ ≤ L(x) ∧ φ(e, t, c) ≠ φ(e, t′, c′)]</td></tr>
+<tr><td>L3 保存</td><td>∀x ∀t ≤ L(x) [N(x, t) = H(x, t)]</td></tr>
+<tr><td>L4 反転</td><td>∀x ∀t₀ ≤ L(x) [t₀ が A(x, t₀) ≥ κ(x) となる最初の時 → ∃t ∈ [t₀, L(x)] Sw(x, t)]</td></tr>
+<tr><td>L5 目安</td><td>∃x ∃t &lt; 30 [t ≤ L(x) ∧ Sw(x, t)]</td></tr>
+<tr><td>L6 還元</td><td>∀x ∀a ∈ Act(x) [R(a) ⊆ Rel(x)] ∧ ∀x [Rel(x) ∩ Obs = ∅]</td></tr>
+<tr><td>L7 共通</td><td>∀x ∀t [W(x, t) → ∀s ∈ [t, L(x)] ∃a ∈ Act(x) (τ(a) = s ∧ R(a) ≠ ∅)]</td></tr>
+<tr><td>L8 泥沼</td><td>∀x ∀t [W(x, t) → ∀s ∈ [t, L(x)] B(x, s)]</td></tr>
+<tr><td>L9 秘匿</td><td>∀y ∀r [Wr(y, r) → Harm(y)]</td></tr>
+<tr><td>L10 長命</td><td>∀x [∃t W(x, t) → L(x) ≥ Λ] ∧ ∀x ∀s &lt; L(x) [Toil(x, s) &lt; Toil(x, s + 1)]</td></tr>
+</table>
+
+<h3>2.3　式の外に置くもの</h3>
+<p>原理は、二つの要請を式の外に置く。要請一は、時は前へのみ進み、過ぎた出来事は取り消されないというものであり、時を自然数で表すことに含まれる。要請二は、人の値は、魔法使いであるか否か、性経験があるか否かに依らない、というものである。要請二は値についての規範であり、事実を述べる式からは導かれないので、式の体系の外に先に置かれている。本稿のどの定理も、要請二を用いず、要請二に反しない。</p>
+
+<h2>3　無矛盾性と独立性</h2>
+<h3>3.1　無矛盾性</h3>
+<p><b>定理 1</b>（原理の定理八）　D6 と L1〜L10 は、同時に満たされる。</p>
+<p>証明の概略。人を一人 x、場面を一つ c とし、L(x) = 100、Λ = 80、κ(x) = 1、V は常に真とする。x の要素は正六面体一つ e で、面 g、f、f* = ι(f) を持つ。e は t &lt; 20 で g、t = 20 で f、t &gt; 20 で f* を向ける。相は、どの面も t = 20 でだけ負とする。能動 a_s（21 ≤ s ≤ 100）は、時 s に、時 20 の負の向きと時 s の正の向きを用いて、成果 r_s を一つ出す。成果はみな Rel(x) に入れ、Obs は空とする。さらに N = H、B は常に真、Wr は空、Toil(x, t) = t とする。このとき蓄積は時 20 に初めて閾に達し、切り替わりと W はともに t ≥ 21 で成り立つ。各式に代入すれば、すべて真となる。この模型を M₀ と呼ぶ。□</p>
+
+<h3>3.2　独立性</h3>
+<p><b>定理 2</b>（原理の定理九）　十の法則は互いに独立である。すなわち、どの L_k も、D6 と他の九つから導かれない。</p>
+<p>証明。k ごとに、L_k だけを偽とし、D6 と他の九つを真とする模型 M_k を、M₀ に手を加えて作る（表 3）。□</p>
+<table>
+<caption>表 3　独立性の模型（M₀ に加える変更）</caption>
+<tr><th>模型</th><th>変更</th><th>偽となる所</th></tr>
+<tr><td>M₁</td><td>人 y を足す。L(y) = 100、V(y, ·) は常に真、κ(y) = 2、正六面体一つで二つの面を時の偶奇で交互に向け、能動を持たない（Rel(y) は空）。N = H、B(y, ·) は常に真、Toil(y, t) = t</td><td>y は三十歳まで経験がないが、魔法使いにならない。y の蓄積は 1 で閾に届かないので、L4 は保たれる</td></tr>
+<tr><td>M₂</td><td>x に、常に同じ面を向ける正六面体 e′ を足す</td><td>e′ の向きが変わらない</td></tr>
+<tr><td>M₃</td><td>t &gt; 50 で N(x, t) = ∅</td><td>蓄積から出来事が消える</td></tr>
+<tr><td>M₄</td><td>x は t &gt; 20 でも f を向け続ける。M₀ の x の写し z を足す</td><td>x は閾に達したが、逆が顕れない。z が L5 を保つ</td></tr>
+<tr><td>M₅</td><td>負の時を 20 から 40 に移す。能動も a_s（41 ≤ s ≤ 100）とし、Use(a_s) を時 40 の負の向きと時 s の正の向きにする</td><td>切り替わりが三十より前に一つもない</td></tr>
+<tr><td>M₆</td><td>Obs = {r₂₁}</td><td>成果が外から見える</td></tr>
+<tr><td>M₇</td><td>Act(x) = {a₂₁}</td><td>時 22 から、成果を生む能動がない</td></tr>
+<tr><td>M₈</td><td>B(x, 50) を偽とする</td><td>時 50 に脳が止まる</td></tr>
+<tr><td>M₉</td><td>Wr = {(x, r₂₁)}、Harm = ∅</td><td>具体を記したのに、害が返らない</td></tr>
+<tr><td>M₁₀</td><td>L(x) = 50、能動を時 50 までに限る</td><td>魔法使いが Λ = 80 に届かない</td></tr>
+</table>
+
+<h2>4　観測と反証</h2>
+<p>外から見える記号の集まりを 𝒪 と書く。二つの模型が 𝒪 について等しいとは、𝒪 の記号の解釈が一致することをいう。</p>
+<p><b>定理 3</b>（原理の定理十）　𝒪 = {Obs} について等しく、ある人が魔法使いであるか否かだけが異なる、二つの模型がある。</p>
+<p>証明の概略。M₀ で V を常に偽にした模型 M₀′ と、そこから能動を除いた模型 M₀⁻ を取る。どちらでも L1 は前件が偽なので真であり、M₀⁻ では W が偽なので L7・L8 も真である。両者で Obs は空である。しかし W(x, 100) は M₀′ で真、M₀⁻ で偽である。M₀′ では、x は経験がありながら魔法使いである。□</p>
+<p>M₀′ は、第一法則が十分条件であって必要条件ではないこと、すなわち経験のある者も魔法使いでありうることの、式の上の証でもある。</p>
+<p><b>定理 4</b>（原理の定理十一）　(i) 𝒪 = {Obs} のとき、D6 と第一法則のほかの九つを満たす模型があれば、その Obs の記録は第一法則を反証しない。すなわち、𝒪 について等しく、第一法則も満たす模型がある。(ii) 𝒪 = {Obs, L, V} のとき、第一法則と第十法則の組を反証しうる記録がある。</p>
+<p>証明の概略。(i) 第一法則のほかの九つと D6 を満たす模型 M で、三十歳まで経験がなく、魔法使いにならない人 x を取る。x の内側（寿命、要素、向き、相、蓄積、能動、関係の中の成果）を M₀ の x と同じ形に取り替え、L(x) を 100 と Λ の大きいほうに、新しい成果の名を Obs の外に取る。x の外から見えるもの、ほかの人、Obs は変えない。これをそうした人のすべてに行えば、𝒪 について M と等しく、第一法則が成り立つ模型が得られる。(ii) V(x, 30) が真で L(x) = 30 の人がいれば、Λ &gt; 30 なので L10 により x は魔法使いでなく、L1 に反する。□</p>
+<p>定理 4 の (ii) で反証されうるのは、第一法則そのものではなく、第一法則と第十法則の組である。どちらを捨てるかは、観測からは決まらない。これは、経験の言明が単独ではなく束として観測に向き合う、という論点の、小さく正確な例になっている［Quine 1951］。</p>
+<p>原理は、この区別をもとに、反証可能性の議論を続けている。学説が「免疫の位」にあるとは、世界の模型で実現されるすべての記録が、その学説のある模型でも実現されることと定める。このとき 𝒪 = {Obs, V} のもとで、原理（D6 と L1〜L10 を、原理の読みで併せた学説）は免疫の位にある（原理の定理二十四）。さらに、知に受け容れるか否かを記録だけで決めるなら、免疫の位にある学説をどれか一つでも受け容れれば、「魔法使いがいる」と「魔法使いはいない」を加えた二つの学説を共に受け容れることになり、知は相容れなくなる（原理の定理二十六）。反証されうるかどうかで経験科学の線を引く立場［Popper 2005］を、原理は、知に受け容れる学説の規範（要請五）として置き、この定理をその理由として示している。原理は、この免疫が、原理の側で第十法則に足した注（「長く生きる」を身体の寿命と読まない注）に依ることも認めている。その注が寿命 L を観測から外し、定理 4 の (ii) の反証の道を断つからである（原理の定理二十五）。原典の第六法則（成果は外から見えない）と第九法則（具体を記さない）も、観測の手掛かりを減らす方向に働く。</p>
+
+<h2>5　独立性は読みに依る</h2>
+<p>定理 2 は、表 2 の読みについての定理である。読みを変えれば、独立性は変わりうる。原理の総注解は、その一例を挙げている。第二法則（要素は時と場合によって向く面を変える）を、表 2 のように「すべての人のすべての要素」について読めば独立である。これを「ある人のある要素」と読めば、第二法則は、第五法則（三十より前に切り替わる者がいる）と、切り替わりの定義と、逆の定義（逆は元の面と異なる）から導かれる。切り替わりは、ある要素が面 f のあとに f の逆を向けることであり、f の逆は f と異なるからである。</p>
+<p>言い伝えを公理化するとき、どの読みを採るかは、論理の外の選択である。本稿の定理は、その選択を明示したうえでの定理である。原理の総注解は、採った読みをすべて列挙している。</p>
+
+<h2>6　形と関係への拡張</h2>
+<h3>6.1　正多面体の形</h3>
+<p>原典は、人を成す要素は正多面体であると定める。原理は、逆の定義（面と点対称の面）がどの多面体で成り立つかを問い、次を示す。</p>
+<p><b>定理 5</b>（原理の定理十二）　正多面体のどの面にも逆の面があることは、その対称の群が中心反転 −I を含むことと同値である。五つの正多面体のうち、これを欠くのは正四面体だけである。</p>
+<p>正四面体では、逆を向かい合う頂点で補っている（原理の定義十）。また、回転で重なるものを同じと見たときの、面ごとの負正の割り当ての数は、バーンサイドの補題により、正四面体 5、正六面体 10、正八面体 23、正十二面体 96、正二十面体 17,824 である（原理の定理十三）。本稿の作成の際に、確認の台本と同じ方法（回転の群を生成元から作り、各回転が面の上に作る巡回の数を数える）を別の言語で独立に書き直し、この五つの数を求め直して、一致を確かめた。</p>
+
+<h3>6.2　関係の網と符号付きグラフ</h3>
+<p>原理の第三巻と第六巻は、人を点、関係を線とする網を置き、線の両端で向き合う二つの面の相の積を、その線の符号とする。正と正、負と負の向き合いは正、正と負は負である。閉路が均衡するとは、その線の符号の積が正であることとする。</p>
+<p><b>定理 6</b>（原理の定理十七）　すべての閉路が均衡することは、人を二つの組に分けて、組の内の線が正、組の間の線が負となることと同値である。組の一方は空でもよい。</p>
+<p>これは、Heider の均衡の考え［Heider 1946］を、Harary と Cartwright と Harary が符号付きグラフの上に定めた構造均衡の定理である［Harary 1953; Cartwright and Harary 1956］。ただし、原理では負と負の向き合いを正の線とするので、互いに負を向け合う二人は同じ組に立つ。この点は、互いに嫌う関係を負とする Heider の読みと異なる。</p>
+<p>第六巻の「総反」は、一人が自分を端とするすべての線の相を一斉に反す手であり、符号付きグラフの切り替え（switching）に当たる［Zaslavsky 1982］。原理は、総反がどの閉路の均衡も変えないこと、均衡する割り当てどうしは総反を重ねて移り合うこと、そして n 人 m 本の連結な網で、均衡する割り当てが 2^{n−1} 通り、総反で移り合う類が 2^{m−n+1} 個であることを示す（原理の定理三十一から三十三）。これらは符号付きグラフの既知の事実と一致する。本稿の作成の際に、確認の台本とは別の計算で、三人の輪（8 通りのうち均衡 4、類 2）、八人の輪（256 通りのうち均衡 128、類 2）、四人の完全な網（64 通りのうち均衡 8、類 8）の数を求め直し、一致を確かめた。台本は閉路を数え上げて均衡を定める。別の計算は、人を二つの組に分ける与え方の全体から均衡する割り当てを数える。</p>
+<p>この拡張は、関係の網を測ったものではなく、人の関係についての助言でもない。網の組は線の符号から定まる形であり、人の属性ではない。</p>
+
+<h2>7　機械による確認</h2>
+<p>サイトのリポジトリの台本 <span class="mono">verification/models.js</span> は、Node.js だけに依り、次を確かめる。表 2 の式の評価と、M₀ がすべてを満たし、M₁〜M₁₀ がそれぞれ一つだけを破ること（定理 1・2）。M₀ と M₀⁻ の Obs が等しく、W が M₀ と M₀′ で真、M₀⁻ で偽であること（定理 3）。定理 4 の (i) の取り替えの一例（Λ = 150）と、(ii) の記録で第十法則か第一法則のどちらかが破れること。定義七と能動の定めの式。五つの正多面体の座標から、中心対称性、オイラーの公式、回転の群の大きさ、面の上の推移性、割り当ての数（定理 5 と 6.1 節の数）。三人から六人までの完全な網での構造均衡の定理（定理 6）。第五巻の免疫の位について、人が一人から三人の場合の 112 の記録。第六巻の三つの網での割り当ての総当たり。</p>
+<p>本稿が読んだのは、リポジトリ quiet-wizard の main の枝のコミット <span class="mono">{{SNAPSHOT}}</span>（{{SNAPSHOT_TIME}} JST）である。この時点で台本を走らせると、最後の行に「通：すべての主張が成り立つ」と出る。定理 4 の一般の証明と群の同型は、台本ではなく手の証明による。</p>
+
+<h2>8　限界</h2>
+<ol>
+<li><p>本稿の定理は、表 2 の一つの読みについてのものである。原典の語は幅を持ち、別の読みでは結論が変わりうる（第 5 節）。</p></li>
+<li><p>原典は、言い伝えそのものではなく、言い伝えをもとにサイトの運営者が書いた文である。言い伝えが一般にどう語られているかは、調べていない。</p></li>
+<li><p>本稿は、法則が経験の上で正しいかを調べていない。何も測っていない。法則は事実の主張として読まれるべきではない。</p></li>
+<li><p>形式の証明は、手の証明と、模型を確かめる台本による。台本は、時を 0 から 100 までに限って式を評価する。証明支援系による形式化はしていない。</p></li>
+</ol>
+
+<h2>9　言語モデルの利用の開示</h2>
+<p>原典の文は、サイトの運営者の書いたものである。原理（組み直した版、式、定理と証明）、確認の台本、本稿の原稿は、運営者の求めで、Anthropic の言語モデル Claude（Claude Code）が書いた。言語モデルは著者ではない。本稿の内容の責任は、名義のステルス・ウィザード（quiet-wizard）の運営者が負う。文献の書誌は OpenAlex と Crossref の登録情報と突き合わせた。</p>
+
+<h2>10　データと史料の所在</h2>
+<ul>
+<li><p>サイト：<span class="mono">https://quiet-wizard.vercel.app/</span>（原典は canon.html、原理は strict.html）</p></li>
+<li><p>原稿と台本：<span class="mono">https://github.com/cpsbvbng26-dotcom/quiet-wizard</span>（{{SNAPSHOT_SHORT}}）</p></li>
+<li><p>一次資料：サイトの本の PDF（日英）。本稿と同じ記録に付けてある。</p></li>
+</ul>
+<p>本稿は CC BY 4.0 で公開する。サイトの文と図は CC BY 4.0、コードは MIT である。利益相反：名義のステルス・ウィザード（quiet-wizard）は、本稿が扱うサイトそのものである。資金の提供はない。</p>
+
+<h2>文献</h2>
+<ul class="refs">
+<li>Cartwright, D., &amp; Harary, F. (1956). Structural balance: A generalization of Heider’s theory. <i>Psychological Review</i>, 63(5), 277–293. https://doi.org/10.1037/h0046049</li>
+<li>Harary, F. (1953). On the notion of balance of a signed graph. <i>Michigan Mathematical Journal</i>, 2(2), 143–146. https://doi.org/10.1307/mmj/1028989917</li>
+<li>Heider, F. (1946). Attitudes and cognitive organization. <i>The Journal of Psychology</i>, 21(1), 107–112. https://doi.org/10.1080/00223980.1946.9917275</li>
+<li>Popper, K. R. (2005). <i>The logic of scientific discovery</i> (英語版の初版 1959、原著 1934). Routledge. https://doi.org/10.4324/9780203994627</li>
+<li>Quine, W. V. (1951). Main trends in recent philosophy: Two dogmas of empiricism. <i>The Philosophical Review</i>, 60(1), 20–43. https://doi.org/10.2307/2181906</li>
+<li>quiet-wizard. (2026a). 原典：三十歳魔法使い都市伝説について. https://quiet-wizard.vercel.app/canon.html</li>
+<li>quiet-wizard. (2026b). 原理：魔法使いの定義と法則. https://quiet-wizard.vercel.app/strict.html</li>
+<li>Zaslavsky, T. (1982). Signed graphs. <i>Discrete Applied Mathematics</i>, 4(1), 47–74. https://doi.org/10.1016/0166-218X(82)90033-6</li>
+</ul>
+
+</body>
+</html>
