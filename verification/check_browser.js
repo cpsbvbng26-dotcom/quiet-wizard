@@ -34,7 +34,9 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playwright が見つかりません（require(\'playwright\')）：' + e.message); process.exit(2); }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.json': 'application/json' };
+  '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.json': 'application/json',
+  /* 本の形の PDF（2026-12-15、site/book/）。はじめにの頁からつなぐ。 */
+  '.pdf': 'application/pdf' };
 
 /* 配信の見出しは site/vercel.json から読む。CSP を頁の meta だけでなく見出しでも渡し、違反を本番と同じに出す。 */
 function headersOf(dir) {
@@ -542,6 +544,9 @@ const BREAKS = [
   ['言葉の切り替えの戻りを外す', 'index.html', 'lang', '言葉の切り替え', sub('index.en.html', /<a class="lang"[^>]*>[^<]*<\/a>/, '')],
   ['飛び先の無いつなぎ', 'play.html', 'links', '頁の中のつなぎと飛び先', sub('play.html', 'href="strict.html#prop-23"', 'href="strict.html#prop-999"')],
   ['存在しない頁へのつなぎ', 'index.en.html', 'links', '頁の中のつなぎと飛び先', sub('index.en.html', 'href="faq.en.html"', 'href="faq-none.en.html"')],
+  /* 本の形の PDF（2026-12-15）。はじめにの頁がつなぐ PDF が無ければ落ちる。 */
+  ['本の PDF を置かない', 'index.html', 'links', '頁の中のつなぎと飛び先', (dir) => fs.rmSync(path.join(dir, 'book', 'quiet-wizard.pdf'))],
+  ['英語の本の PDF を置かない', 'index.en.html', 'links', '頁の中のつなぎと飛び先', (dir) => fs.rmSync(path.join(dir, 'book', 'quiet-wizard.en.pdf'))],
   ['404 の頁の CSS を頁からの所在に戻す', null, 'nested', '入れ子', sub('404.html', 'href="/assets/style.css"', 'href="assets/style.css"')],
   ['404 の頁の紋を頁からの所在に戻す', null, 'nested', '入れ子', sub('404.html', 'src="/assets/emblem-crest.svg"', 'src="assets/emblem-crest.svg"')],
   /* みんなの図鑑（2026-11-23）。作り物の場面で組んだ写しを壊す。 */
