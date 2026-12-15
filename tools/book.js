@@ -117,6 +117,7 @@ tr { break-inside: avoid; }
 .proof-k { font-weight: 700; margin-right: 1.6mm; }
 .qed { font-style: italic; }
 .updated { font-size: 8pt; color: #444; }
+.url { white-space: nowrap; }
 .sheet { break-before: page; }
 .cover { height: 180mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .cover img { width: 34mm; height: auto; margin: 0 auto 10mm; }
@@ -146,7 +147,7 @@ function assemble(lang, meta) {
   const pageOf = (key) => String(meta.toc && meta.toc[key] ? meta.toc[key] : 0);
   const crest = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'emblem-crest.svg')).toString('base64');
   const h = [];
-  h.push('<!DOCTYPE html>\n<html lang="' + lang + '">\n<head>\n<meta charset="utf-8">\n<title>' + esc(L.title + '　' + L.subtitle + '　' + m.editionLabel) + '</title>\n<style>' + CSS + '</style>\n</head>\n<body>');
+  h.push('<!DOCTYPE html>\n<html lang="' + lang + '">\n<head>\n<meta charset="utf-8">\n<title>' + esc(lang === 'en' ? L.title + ': ' + L.subtitle + ', ' + m.editionLabel : L.title + '　' + L.subtitle + '　' + m.editionLabel) + '</title>\n<style>' + CSS + '</style>\n</head>\n<body>');
   /* 表紙。 */
   h.push('<section class="cover"><img src="' + crest + '" alt="">\n<p class="title">' + esc(L.title) + '</p>\n<p class="subtitle">' + esc(L.subtitle) + '</p>\n<p class="kicker">' + esc(L.kicker) + '</p>\n<p class="kicker">' + esc(lang === 'en' ? B.FRAME_EN : B.FRAME) + '</p>\n<p class="kicker">' + esc(B.TRUTH[lang].say) + '</p>\n<p class="edition">' + esc(m.editionLabel + '　' + m.date) + '</p>\n<p class="edition">' + esc(L.editor) + '</p></section>');
   /* この本について。遊びの断り、いちばん上の断り、下の欄の断り、SNS、開示、許諾。 */
@@ -160,7 +161,10 @@ function assemble(lang, meta) {
   h.push('<section class="sheet"><h1>' + esc(L.colophon) + '</h1>\n<p>' + esc(L.record(m)) + '</p>\n<p>' + esc(L.made) + '</p>\n<p>' + esc(B.UI[lang].disclose) + '</p>\n<div class="colophon"><table>'
     + L.rows(m).map(([k, v]) => '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('') + '</table></div></section>');
   h.push('</body>\n</html>\n');
-  return { html: h.join('\n'), entries, parts };
+  /* サイトの所在は、行の途中で割らない。 */
+  const site = esc(B.BASE.replace(/\/$/, ''));
+  const html = h.join('\n').replace(/<body>[\s\S]*$/, (all) => all.split(site).join('<span class="url">' + site + '</span>'));
+  return { html, entries, parts };
 }
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 /* 中身の指紋：版（1）・日・コミット・目次の頁を決まった値にして組んだ HTML の SHA-256。 */
