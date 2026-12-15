@@ -163,8 +163,8 @@ function assemble(lang, meta) {
   return { html: h.join('\n'), entries, parts };
 }
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
-/* 中身の指紋：版・日・コミット・目次の頁を決まった値にして組んだ HTML の SHA-256。 */
-const contentSha = (lang) => sha256(assemble(lang, { edition: 0, date: '0000-00-00', commit: '0'.repeat(40), toc: null }).html);
+/* 中身の指紋：版（1）・日・コミット・目次の頁を決まった値にして組んだ HTML の SHA-256。 */
+const contentSha = (lang) => sha256(assemble(lang, { edition: 1, date: '0000-00-00', commit: '0'.repeat(40), toc: null }).html);
 
 /* 頁の上と下の欄の HTML。Chromium の印刷の上と下の欄に渡す。 */
 function templates(lang) {
