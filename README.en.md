@@ -30,6 +30,7 @@ A class here is a game metaphor, like a job in a role-playing game. It does not 
 
 Every page has a Japanese version (`src/<name>.md`, the original) and an English version (`src/<name>.en.md`, a translation).
 Each page links to the same page in the other language.
+The pages are: Home, Canon, Principia (Books I to VI), Field Guide, Field Guide by Visitors, Playground, FAQ, Lexicon (a glossary, the ring of the ten laws, and a chronology of this site), Tales (fictions written by Claude; the people in them are no one), Disclaimers and disclosure, and the rule pages: terms of use, privacy, requests and contact, notes on legality, participation rules, legal handling of the design, and the draft plan for distribution at Comic Market (nothing is sold now; it has no price and no way to order).
 The English canon page says that it is a translation, and shows the Japanese original beside each line.
 In the English Principia, each item keeps its "Original" line in Japanese.
 On the English rule pages, statutes are quoted in the Japanese original, and the English under them is labelled "Summary, not a translation".
