@@ -235,16 +235,16 @@ Only rules in style.css were added. No image and no typeface was added.
 
 ## Figures and navigation extended (2026-12-15)
 
-On 2026-12-15 two figures were added, and two pages were added to the navigation in the masthead.
+On 2026-12-15 figures were added, and pages were added to the navigation in the masthead.
 
 - Book VI of the Principia has a figure of the one-sided turn, the mutual turn and the total reversal (`src/figs/fig-arts.svg`). As in the figures of Book III, facing faces are drawn as squares, signs as a thin line or a thick band on an edge, and the signs of lines as solid or dotted lines.
 - The Lexicon page has the ring of the ten laws (`src/figs/fig-laws-ring.svg`). Ten points stand at equal spacing on a circle, and a straight line joins two laws that are cited together within one proposition of the Principia. The lines are counted from the text of the Principia, and the check compares the lines of the figure with that text.
-- Both figures were newly drawn by Claude at the operator's request, with straight lines, circles, rectangles and text only. The ring does not copy or imitate the magic circles or emblems of any other work.
-- The navigation in the masthead now has nine entries, so on narrow screens it is set in three columns.
+- The figures of this section were newly drawn by Claude at the operator's request, with straight lines, circles, rectangles and text only. The ring does not copy or imitate the magic circles or emblems of any other work.
+- The navigation in the masthead has more entries, so on narrow screens the number of its columns changes to keep it in order.
 - The values of the text colours, the ground and surface colours, and the masthead colours did not change. The share card and the home-screen icon were not redrawn.
 
 On rights:
-Only rules in style.css were added. No image and no typeface was added.
+What was added is the figures listed above and rules in style.css. No typeface was added.
 Nothing copies or imitates the magic circles, emblems or screens of any other work, game, anime or film.
 No image made by a generative model is used.
 

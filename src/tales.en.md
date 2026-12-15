@@ -57,7 +57,7 @@ In spring, the other left a spare seedling on top of the wall.
 After that, whenever they met, they spoke one sentence about the weather. The interface became a concord, and the line between them slowly grew thicker.
 Neither of them ever said what they had done.
 
-Rests on: [Definition 13](strict.en.html#def-13), [Proposition 28](strict.en.html#prop-28), [Proposition 29](strict.en.html#prop-29). A one-sided turn by one side alone turns a hidden concord into a bias. When both sides turn, it becomes a concord.
+Rests on: [Definition 13](strict.en.html#def-13), [Proposition 28](strict.en.html#prop-28), the note to [Proposition 29](strict.en.html#prop-29). A one-sided turn by one side alone turns a hidden concord into a bias. When both sides turn, it becomes a concord.
 
 ## Six. One line in the ring
 

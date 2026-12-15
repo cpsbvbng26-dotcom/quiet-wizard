@@ -70,13 +70,13 @@ The number of lines does not show the weight of a law. Each one is one of the te
 | Interface 〘界面〙 | The pair of faces two people turn toward each other. | [Definition 11](strict.en.html#def-11) |
 | Concord, bias, clash 〘和・偏・衝〙 | Interfaces of positive and positive, positive and negative, and negative and negative. The sign of a clash is positive, and it is called hidden concord. | [Definition 13](strict.en.html#def-13) |
 | Network of relationships 〘関係の網〙 | A network with people as points and relationships as lines. Each line has a thickness and a sign. No attribute of a person is placed anywhere. | [Definition 14](strict.en.html#def-14) |
-| Balance 〘均衡〙 | The product of the signs of the lines of a cycle being positive. Every cycle is balanced exactly when the people can be divided into two groups. The groups are a shape fixed by the signs of the lines, not a mark of a person. | [Proposition 17](strict.en.html#prop-17) |
+| Balance 〘均衡〙 | The product of the signs of the lines of a cycle being positive. Every cycle is balanced exactly when the people can be divided into two groups so that lines within a group are positive and lines between the groups are negative. The groups are a shape fixed by the signs of the lines, not a mark of a person. | [Proposition 17](strict.en.html#prop-17) |
 
 ### The arts
 
 | Word | Meaning | Source |
 | --- | --- | --- |
-| One-sided turn 〘片転〙 | The side of an interface that showed a negative turning, instead, the opposite of that face as positive. A clash becomes a bias, and a bias a concord. A one-sided turn by one side alone turns a hidden concord into a bias. | [Definition 21](strict.en.html#def-21), [Proposition 28](strict.en.html#prop-28) |
+| One-sided turn 〘片転〙 | The turning, by the side of an interface that showed a negative, of the opposite of that face as positive, instead. A clash becomes a bias, and a bias a concord. A one-sided turn by one side alone turns a hidden concord into a bias. | [Definition 21](strict.en.html#def-21), [Proposition 28](strict.en.html#prop-28) |
 | Mutual turn 〘相転〙 | Both sides of a clash together turning the opposites of their faces as positive. The sign is kept, and a hidden concord becomes an open concord. | [Definition 22](strict.en.html#def-22), [Proposition 29](strict.en.html#prop-29) |
 | Total reversal 〘総反〙 | One person reversing at once the signs of the faces they turn on every line that has them at one end. It moves the balance of no cycle; only the groups swap. | [Definition 23](strict.en.html#def-23), [Proposition 31](strict.en.html#prop-31), [Proposition 32](strict.en.html#prop-32) |
 
@@ -107,7 +107,7 @@ The number of lines does not show the weight of a law. Each one is one of the te
 ## Chronology of this site
 
 These are the traces of how this site was made.
-The dates are the dates of commits in the history of this repository, in Japan time. The check compares the history and confirms that each date has a commit on that day.
+The dates are the dates of commits in the history of this repository, in Japan time. The check compares the history and confirms that each date has a commit on that day. The comparison runs only when the check is run on a copy with the full history; on the shallow copy of CI it is skipped.
 Each change remains in the history of the [repository](https://github.com/cpsbvbng26-dotcom/quiet-wizard).
 
 | Date | What happened |
