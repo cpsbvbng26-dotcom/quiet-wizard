@@ -18,6 +18,8 @@ That wizard cannot be told by looks. There is no staff and no hat, and the spell
 A result melts into people's lives the moment it appears, and can no longer be seen from outside (Law 6). That is why the class is called stealth.
 Magic is turning a negative into the positive on its opposite side and returning it to relationships no one can see ([Book IV](strict.en.html#s9) of the [Principia](strict.en.html)).
 
+A paper that reads this site's canon as an axiom system in first-order logic is deposited in the site's name at an outside record. The record is [DOI 10.5281/zenodo.25267142](https://doi.org/10.5281/zenodo.25267142); it has not been peer reviewed. More is in the section "The paper" of the [disclaimers and disclosure](about.en.html).
+
 ## Where this stands
 
 Stealth Wizard is a magic system as a work of subculture.
