@@ -35,6 +35,12 @@ The head of every page carries a Google Search Console ownership token, but the 
 The pages request nothing from any other server.
 Vercel hosts the site, and handles the requests it receives under its own rules in order to serve the pages.
 
+## The paper
+
+A paper that reads this site's canon as an axiom system in first-order logic, and checks its consistency and independence by models, is deposited in the site's name as a preprint at an outside record.
+Its title is in Japanese; in English it is "An Axiom System Drawn from a Folk Saying: Consistency and Independence by First-Order Models, and the Scope of Refutation in the Philosophy of Science". The record is [DOI 10.5281/zenodo.25267142](https://doi.org/10.5281/zenodo.25267142).
+It has not been peer reviewed. The same record holds this site's book (Japanese and English) as primary sources.
+
 ## Licences
 
 - Text (including the canon): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)
@@ -49,4 +55,4 @@ Only social media is run loosely. The operator's social media posts are outside 
 
 Errors are received as issues in the [repository](https://github.com/cpsbvbng26-dotcom/quiet-wizard). How they are received is set out in [requests and contact](requests.en.html).
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-16.
