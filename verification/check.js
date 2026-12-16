@@ -87,6 +87,10 @@ const NOT_SCIENCE = { 'src/index.md': '科学の法則ではありません。',
 const DISCLOSE = ['遊びの部分は Claude（Anthropic の言語モデル）が書きました。Claude は著者ではありません。', '文は CC BY 4.0、コードは MIT。'];
 /* 研究の系列と、ほかの遊びの国へはつながない。 */
 /* 2026-11-30 に Knowledge Commons（hcommons）を足した。2026-12-03 から、例外は置かない。 */
+/* このサイト自身の記録（2026-12-16、決めごと 4 の 2026-12-15 の文と 23）。研究の系列に数えない。この番号だけを、つなぎの検査の前に外す。
+ * 頁と README では「DOI 番号」の字と doi.org のつなぎを、本では「DOI 番号」の字を外す。ほかの DOI と所在は、今まで通り落ちる。 */
+const OWN_DOI = '10.5281/zenodo.25267142';
+const own = (s) => String(s).split('https://doi.org/' + OWN_DOI).join('').split('DOI ' + OWN_DOI).join('').split('DOI' + OWN_DOI).join('');
 const AWAY = ['cpsbvbng26-dotcom.github.io', 'sophaxis', 'nusquama', 'zenodo.org', 'orcid.org', 'doi.org', 'researchmap', 'osf.io', 'ssrn', 'psyarxiv', 'hcommons'];
 
 /* 配る書体（woff2）の名前表と、収める字。依存を足さずに読む（WOFF2 の表の並びを解き、Brotli を解いて、name と cmap の形式 4 を読む）。
@@ -310,7 +314,7 @@ function verdict(x) {
   if (!wf.includes('npm install -g playwright@1.56.1') || !wf.includes('runs-on: ubuntu-24.04') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js\n') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js --break\n')) bad.push('CI がブラウザでの検査と壊し方を走らせない');
   if (!x['verification/check_browser.js']) bad.push('ブラウザでの検査のファイルが無い');
   if (!x['src/faq.md'].includes('選民思想ではありません。') || !x['src/terms.md'].includes('運営者は、魔法使いの代表ではありません。')) bad.push('問いか利用規約の断り');
-  if (/doi\.org|zenodo|hcommons|学術的な正文/.test((x['site/about.html'] || '') + (x['src/about.md'] || ''))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
+  if (/doi\.org|zenodo|hcommons|学術的な正文/.test(own((x['site/about.html'] || '') + (x['src/about.md'] || '')))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
   /* 原理の数：定義二十三、要請五、法則十、定理三十三（2026-12-15 に第六巻を足した）。原文の行は、原典の文と一字一句同じ。 */
   const st = x['src/strict.md'];
   if ((st.match(/^\*\*定義[一二三四五六七八九十]+　/mg) || []).length !== 23 || (st.match(/^\*\*要請[一二三四五]　/mg) || []).length !== 5 || (st.match(/^\*\*第[一二三四五六七八九十]+法則　/mg) || []).length !== 10 || (st.match(/^\*\*定理[一二三四五六七八九十]+　/mg) || []).length !== 33) bad.push('原理の定義・要請・法則・定理の数');
@@ -394,7 +398,7 @@ function verdict(x) {
     if (/<(script|img|link|iframe|source)\b(?![^>]*rel="(?:canonical|alternate)")[^>]*\s(src|href)="https?:/i.test(h)) bad.push(f + '：外へ読みに行く');
     if (/\sstyle="|<style|\son[a-z]+="/i.test(h)) bad.push(f + '：頁の中の style か事件の属性');
     /* 2026-12-03 から例外は無い。どの頁も、研究の系列の所在を持たない。 */
-    for (const a of AWAY) if (h.toLowerCase().includes(a)) bad.push(f + '：' + a + ' につないでいる');
+    for (const a of AWAY) if (own(h).toLowerCase().includes(a)) bad.push(f + '：' + a + ' につないでいる');
   }
   /* 頁の頭の説明と共有のカード（2026-11-23）。説明は頁ごとに違い、短く、短い断りで終える。カードは canonical の所在を指し、
    * 題と説明は頁の title と description と同じ。404 は所在を持たないので、カードを出さない。どの頁も、帯の色と、ホーム画面のアイコンを持つ。 */
@@ -800,7 +804,7 @@ function englishVerdict(x) {
     if (stray) bad.push(f + '：lang="ja" の外に日本語がある（' + stray.slice(0, 3).join('、') + '）');
   }
   /* 断りと開示の英語：2026-12-03 から、研究の所在を置かない。 */
-  if (/doi\.org|zenodo|hcommons|scholarly text/i.test(x['site/about.en.html'] || '')) bad.push('英語の断りと開示：研究の所在が残る');
+  if (/doi\.org|zenodo|hcommons|scholarly text/i.test(own(x['site/about.en.html'] || ''))) bad.push('英語の断りと開示：研究の所在が残る');
   return bad;
 }
 
@@ -2640,14 +2644,14 @@ function premiseVerdict(x) {
     if (at.some((i) => i < 0) || at[1] <= at[0]) bad.push(f + '：いちばん上の並び（偽だという断り・遊びの言葉だという断り）が違う');
     if ((blk.match(/href="/g) || []).length !== 0) bad.push(f + '：いちばん上の断りにつなぎがある');
     if (e < 0 || h.indexOf('<aside class="frame"') < e) bad.push(f + '：いちばん上の断りが上の帯より後にある');
-    if (RESEARCH_AT.test(h)) bad.push(f + '：研究の所在か前提の文の題がある');
+    if (RESEARCH_AT.test(own(h))) bad.push(f + '：研究の所在か前提の文の題がある');
   }
   for (const f of Object.keys(x).filter((k) => /^site\/.+\.html$/.test(k) && !/^site\/index(\.en)?\.html$/.test(k))) if (x[f].includes('<aside class="truth"')) bad.push(f + '：いちばん上の断りは、はじめにの頁に置くもの');
   for (const [f, lang] of [['README.md', 'ja'], ['README.en.md', 'en']]) {
     const r = x[f] || '', T = TOP[lang];
     if (!r.startsWith(T.title + '\n\n> [!IMPORTANT]\n> ' + T.say + '\n> ' + T.also + '\n')) bad.push(f + '：いちばん上に、魔法の実在の断りが無い');
     if (!r.startsWith(T.title + '\n\n> [!IMPORTANT]\n> ' + T.say + '\n> ' + T.also + '\n\n' + T.play + '\n')) bad.push(f + '：いちばん上の断りのすぐ後が、遊びの断りでない');
-    if (RESEARCH_AT.test(r)) bad.push(f + '：研究の所在か前提の文の題がある');
+    if (RESEARCH_AT.test(own(r))) bad.push(f + '：研究の所在か前提の文の題がある');
   }
   const rule4 = ((x['CLAUDE.md'] || '').split('\n4. ')[1] || '').split('\n5. ')[0];
   if (!rule4.includes('例外は置かない。') || !rule4.includes('2026-12-03 に利用者が求めて外した。') || !rule4.includes('Nusquama へつながない') || RESEARCH_AT.test(rule4)) bad.push('CLAUDE.md の決めごと 4：例外を置かないことと、外した日');
@@ -3061,10 +3065,10 @@ function bookVerdict(x) {
     for (const w of [B.TRUTH[lang].say, B.TRUTH[lang].also, B.UI[lang].foot, B.SNS[lang], L.license, ...L.aboutText(meta)]) if (!about.includes(BK.nows(w))) bad.push(tag + 'の「' + L.about + '」に無い：' + w.slice(0, 20));
     if (!/Claude/.test(about) || !(lang === 'en' ? about.includes('Claudeisnotanauthor.') : about.includes('Claudeは著者ではありません。'))) bad.push(tag + 'に、言語モデルの開示が無い');
     /* つなぎと、研究の系列と、運営者の所在の語。PDF の字にも、ファイルの中の生の字にも無い。 */
-    const all = r.pages.join('').toLowerCase(), raw = buf.toString('latin1').toLowerCase();
+    const all = own(r.pages.join('')).toLowerCase(), raw = buf.toString('latin1').toLowerCase();
     if (r.annots || r.uri) bad.push(tag + 'に、つなぎか、外を開く仕掛けがある');
     for (const a of BOOK_AWAY) if (all.includes(a.toLowerCase()) || raw.includes(a.toLowerCase())) bad.push(tag + 'に、置かない語がある：' + a);
-    if (/\b10\.\d{4,9}\/|\bdoi\b|ドイ|\borcid\b/i.test(BK.nows(r.pages.join('')))) bad.push(tag + 'に、DOI か ORCID の形がある');
+    if (/\b10\.\d{4,9}\/|\bdoi\b|ドイ|\borcid\b/i.test(own(BK.nows(r.pages.join(''))))) bad.push(tag + 'に、DOI か ORCID の形がある');
     if (/\/Author\b|\/Subject\b|\/Keywords\b/.test(buf.toString('latin1'))) bad.push(tag + 'のファイルに、著者・主題・キーワードの欄がある');
     /* 所在は、サイトの所在だけ（http の数と、サイトの所在の数が同じ）。表の欄の字は続けて読まれるので、所在の終わりは字の並びでは切らない。 */
     if (all.split('http').length !== all.split(site).length || all.includes('www.')) bad.push(tag + 'に、サイトのほかの所在がある');
