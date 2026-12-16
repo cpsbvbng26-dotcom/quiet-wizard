@@ -3155,7 +3155,7 @@ function bookSection() {
     ['元の文を変えたのに組み直さない', () => Object.assign({}, real, { '#book-content:ja': 'f'.repeat(64) })],
     ['控えの日を変える', () => J((m) => { m.ja.date = '2026-12-14'; })],
     ['控えのコミットを変える', () => J((m) => { m.en.source_commit = 'b'.repeat(40); })],
-    ['控えの版を上げる', () => J((m) => { m.ja.edition = 2; })],
+    ['控えの版を上げる', () => J((m) => { m.ja.edition = m.ja.edition + 1; })],
     ['控えの頁の数を違える', () => J((m) => { m.en.pages += 1; })],
     ['控えの目次の頁を一つずらす', () => J((m) => { m.ja.toc['part-3'] += 1; })],
     ['控えの書体を違える', () => J((m) => { m.ja.fonts = m.ja.fonts.slice(1); })],
