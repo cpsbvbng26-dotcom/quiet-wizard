@@ -37,7 +37,7 @@ Vercel hosts the site, and handles the requests it receives under its own rules 
 
 ## The paper
 
-A paper that reads this site's canon as an axiom system in first-order logic, and checks its consistency and independence by models, is deposited in the site's name as a preprint at an outside record that gives DOIs.
+A paper that reads this site's canon as an axiom system in first-order logic, and checks its consistency and independence by models, is deposited in the site's name as a preprint at an outside record.
 Its title is in Japanese; in English it is "An Axiom System Drawn from a Folk Saying: Consistency and Independence by First-Order Models, and the Scope of Refutation in the Philosophy of Science". The record is [DOI 10.5281/zenodo.25267142](https://doi.org/10.5281/zenodo.25267142).
 It has not been peer reviewed. The same record holds this site's book (Japanese and English) as primary sources.
 
