@@ -3146,7 +3146,7 @@ function bookSection() {
     ['PDF の字の対応を一つ変え、上の欄の「遊び」を別の字にする', () => withBook('ja', pdfPatch(ja, '<904A>', '<6E38>'))],
     ['PDF の字の一つを、DOI の形の字に替える', () => withBook('ja', pdfPatch(ja, '<9375>', '<00310030002E0035003200380031002F0078>'))],
     ['英語の PDF の空白の字を、ORCID の所在の形に替える', () => withBook('en', pdfPatch(en, '<01> <0020>', '<01> <006F0072006300690064002E006F00720067>'))],
-    ['PDF のファイルの日を一日ずらす', () => withBook('ja', rawPatch(ja, "(D:20261215000000+09'00')", "(D:20261216000000+09'00')"))],
+    ['PDF のファイルの日を一日ずらす', () => { const d = String((M.ja || {}).date || '').replace(/-/g, ''), n = String(Number(d) + 1); return withBook('ja', rawPatch(ja, "(D:" + d + "000000+09'00')", "(D:" + n + "000000+09'00')")); }],
     ['PDF のファイルの情報に著者の欄を足す', () => withBook('ja', rawPatch(ja, '/Creator (Chromium)', '/Author (x) /Creator (Chromium)'))],
     ['英語の PDF に、外の所在を開く仕掛けを足す', () => withBook('en', rawPatch(en, '%%EOF', '9999 0 obj\n<</S /URI /URI (https://orcid.org/0000)>>\nendobj\n%%EOF'))],
     ['PDF を控えに無いものに差し替える', () => Object.assign({}, real, { '#book:ja': en, '#site-book:ja': en })],
