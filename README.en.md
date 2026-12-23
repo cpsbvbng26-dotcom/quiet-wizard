@@ -20,6 +20,46 @@ Site: <https://quiet-wizard.vercel.app/index.en.html> (Japanese: <https://quiet-
 
 </div>
 
+## Machine checking (Lean 4)
+
+Theorems of the principles, mostly from Book II, are written in Lean 4 and checked by machine.
+On every push and pull request, the CI job "[Lean](.github/workflows/lean.yml)" builds them again and checks the counts and the axioms again.
+They are in [`lean/`](lean/).
+
+| Item | Result |
+| --- | --- |
+| Theorems | 75 (43 on the models of Book II, 27 on definitions and numbers of the other books, 5 copying only the form of a statement) |
+| Build | Passes with Lean 4.15.0. No dependencies (no Mathlib) |
+| sorry, admit, own axioms | 0 |
+| Axiom audit | `#print axioms` for all 75; every one stays within propext, Quot.sound and Classical.choice |
+| Scope | Implications inside the principles, models and countermodels, consistency and independence |
+| Not shown | That any law is true, that magic exists, or anything about anyone. Nor is it a peer review |
+
+In the axiom audit, 28 use no axiom, 15 use propext only, 14 use propext and Quot.sound, and 18 use all three.
+The breakdown is by file. The 43 on the models of Book II are in `lean/StealthWizard/Models.lean`, the 27 on definitions and numbers of the other books in `lean/StealthWizard/Core.lean`, and the 5 that copy only the form of a statement in `lean/StealthWizard/Forms.lean`.
+The 75 include one-step proofs that only unfold a definition, and equalities of numbers. Their weight differs from theorem to theorem.
+The laws are the table of formulas in Book II (D6 and L1 to L10), written as a Lean structure. The model M₀ here carries a second person with lifespan 0, who does nothing; the principles' M₀ has one person.
+`verification/check_lean.js` recounts the numbers from lean/ and compares them with the numbers in this section.
+The paper ("An Axiom System Drawn from a Folk Saying", [DOI 10.5281/zenodo.25267142](https://doi.org/10.5281/zenodo.25267142)) does not contain the Lean text. The Lean text is a separate writing of the same principles.
+Claude Code (Anthropic) wrote the Lean text at the operator's request. Claude is not an author.
+
+| Principles | Lean name | What Lean checked |
+| --- | --- | --- |
+| Law 3 | `StealthWizard.accumulation_monotone` | If what is kept equals the count of the history, and the count does not decrease, what is kept does not decrease |
+| Law 6 | `StealthWizard.result_not_observable` | From the reading of Law 6, results are not seen from outside. One step that only unfolds the definition |
+| Theorem 2 | `StealthWizard.virginity_not_necessary` | A model satisfies Laws 1 and 6 and has a wizard who was not a virgin at thirty |
+| Theorem 8 | `StealthWizard.Models.M0_consistent` | The model M₀ satisfies D6 and all ten laws (consistency) |
+| Theorem 9 | `StealthWizard.Models.ten_laws_independent` | For each law, a model in which only that law fails (independence) |
+| Models of theorem 9 | `StealthWizard.Models.M*_independence` | M₁ to M₁₀, one each |
+| Theorem 10 | `StealthWizard.Models.observational_indistinguishability` | In M₀′ and M₀⁻ what is seen from outside is the same, and being a wizard differs |
+| Models of theorem 10 | `StealthWizard.Models.M0prime_consistent`, `StealthWizard.Models.M0minus_consistent` | Both models satisfy D6 and the ten laws |
+| Theorem 13 | `StealthWizard.burnside_*` | Sums and divisions only. The cycle counts of the rotations are taken from the proof as inputs |
+| Theorem 15 | `StealthWizard.euler_*` | Equalities only, with the numbers of vertices, edges and faces as inputs. It does not show that there are only five regular solids |
+| Theorem 19 | `StealthWizard.productive_conversion_is_magic` | Under assumptions of the form of Law 6, a conversion that produces a result is magic |
+| Theorem 20 (first half) | `StealthWizard.magic_implies_wizard_act` | Under the reading that a conversion uses both the negative and the positive, magic is a wizard's act |
+| Theorem 26 | `StealthWizard.immune_theories_realize_same_records` | The core of the lemma only. The rule of admission (postulate 5) itself is not shown |
+| Corollary | `StealthWizard.contradictory_admissions_inconsistent` | The logical core only (P and not P give a contradiction) |
+
 This is the English version of the README. The Japanese [README.md](README.md) is the original; if the two differ, the Japanese one governs.
 
 The site grew from a single text the operator wrote from intuition, "On the Urban Legend of the Wizard at Thirty".
@@ -66,6 +106,9 @@ node verification/check_browser.js --break
 node intake/entry.js --self-test
 node verification/indexnow.js --dry-run
 node verification/wayback.js --dry-run
+(cd lean && lake build)
+node verification/check_lean.js
+node verification/check_lean.js --break
 ```
 
 `site/` is generated, English pages included.
