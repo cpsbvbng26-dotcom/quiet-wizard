@@ -37,6 +37,7 @@ It is not an advanced class, and it is no stronger or better than any other clas
 
 This site says nothing about anyone's sexual experience, the operator's included.
 The operator does not speak for wizards.
+The operator wrote the text of the canon, and does not act as an authority on this system.
 
 ## Does one have to be a virgin to become a wizard?
 
@@ -72,4 +73,4 @@ No.
 This site collects nothing from anyone. There are no input fields and no cookies.
 Scenes for the [Field Guide by Visitors](entries.en.html) are sent in as GitHub issues by those who wish to. That form does not ask about sexual experience either.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-23.

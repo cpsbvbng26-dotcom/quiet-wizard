@@ -313,6 +313,7 @@ function verdict(x) {
   const wf = x['.github/workflows/check.yml'] || '';
   if (!wf.includes('npm install -g playwright@1.56.1') || !wf.includes('runs-on: ubuntu-24.04') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js\n') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js --break\n')) bad.push('CI がブラウザでの検査と壊し方を走らせない');
   if (!x['verification/check_browser.js']) bad.push('ブラウザでの検査のファイルが無い');
+  if (!x['src/faq.md'].includes('運営者は、原典の文を書いた者です。この体系の権威として振る舞いません。')) bad.push('問い：運営者は権威として振る舞わないという断り（2026-12-23）');
   if (!x['src/faq.md'].includes('選民思想ではありません。') || !x['src/terms.md'].includes('運営者は、魔法使いの代表ではありません。')) bad.push('問いか利用規約の断り');
   if (/doi\.org|zenodo|hcommons|学術的な正文/.test(own((x['site/about.html'] || '') + (x['src/about.md'] || '')))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
   /* 原理の数：定義二十三、要請五、法則十、定理三十三（2026-12-15 に第六巻を足した）。原文の行は、原典の文と一字一句同じ。 */
@@ -641,7 +642,7 @@ const EN_SAYS = {
   'src/about.en.md': ["It judges no one's sexual experience.", 'It does not call any particular person a wizard.', 'It is not part of any academic research. It is not linked to research pages, in either direction.', 'Inter Tight (Copyright 2022 The Inter Project Authors, SIL Open Font License 1.1)', "This site says nothing about anyone's sexual experience, the operator's included.",
     'The head of every page carries a Google Search Console ownership token, but the pages send nothing to Google with it', FRAME_EN,
     "**The English pages**: translations of the Japanese pages, written by Claude at the operator's request. If the two differ, the Japanese page governs."],
-  'src/faq.en.md': ['This site collects nothing from anyone.', CLASS_NOTE_EN, 'It is not elitism.', FRAME_EN, 'The operator does not speak for wizards.'],
+  'src/faq.en.md': ['This site collects nothing from anyone.', CLASS_NOTE_EN, 'It is not elitism.', FRAME_EN, 'The operator does not speak for wizards.', 'The operator wrote the text of the canon, and does not act as an authority on this system.'],
   'src/play.en.md': ['The people carry no names, ages, genders, or any other attributes. Only the changes in relationships are shown.'],
   'src/guide.en.md': ['Using this guide to decide that someone nearby is a wizard is outside this play.'],
   'src/about.md': ['- **英語の頁**：日本語の頁を、運営者の求めで Claude が英語に訳したものです。二つが食い違うときは、日本語の頁に従います。'],
@@ -1296,6 +1297,7 @@ const breaks = [
   ['外見に原典の言わない条を引く', mut('build.js', '傘を持った人が立っているだけ</dd>', '傘を持った人が立っているだけ（第七法則）</dd>')],
   ['転職の条件に第一法則を引く', mut('build.js', '切り替わりのとき（定義八）', '三十歳まで童貞のとき（第一法則）')],
   ['問いからクラスの断りを外す', mut('src/faq.md', CLASS_NOTE, '')],
+  ['問いから権威として振る舞わない断りを外す', mut('src/faq.md', '運営者は、原典の文を書いた者です。この体系の権威として振る舞いません。', '')],
   ['はじめにからクラス表を外す', mut('src/index.md', '<!-- class -->', '')],
   ['書体の許諾の文を外す', mut('assets/OFL-InterTight.txt', 'SIL OPEN FONT LICENSE Version 1.1', '')],
   ['断りと開示から書体の許諾を外す', mut('src/about.md', 'Inter Tight（Copyright 2022 The Inter Project Authors、SIL Open Font License 1.1）', 'Inter Tight')],
