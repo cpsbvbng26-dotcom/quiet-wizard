@@ -41,7 +41,9 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/tc"
           "$HOME/.elan/bin/elan" toolchain link leanprover--lean4---v4.15.0 "$RUNNER_TEMP/tc/lean-4.15.0-linux"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - run: lean --version
+      - name: Lean の版
+        working-directory: lean
+        run: lean --version
       - name: 組む
         working-directory: lean
         run: lake build
