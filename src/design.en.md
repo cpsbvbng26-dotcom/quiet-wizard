@@ -1,6 +1,6 @@
 # Legal Handling of the Design
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-24.
 
 <!-- toc -->
 
@@ -202,7 +202,7 @@ With that said, here are the things this site does about its appearance that the
 - The ratio between the colours of the playground's lines and dots and the ground colours of the two views is at least 3. The lowest in the playground's network is the wizard's view's #5d6672 against the ground #12161c, at 3.12.
 - Text inside figures does not refer to shapes by colour names, because the line colours of the figures turn lighter in the dark scheme.
 - On the English pages, the text in the figures and the scene is replaced with English through the FIG_EN table in `build.js`. Each figure is still a single file. The English text also does not refer to shapes by colour names.
-- Height is shown in four levels (ground, surface, raised surface, front). The ground is the page itself; surfaces are the contents boxes and figures; raised surfaces are the home page notice, the playground views and the class sheet; the front is the header. In the dark scheme the shadows are weaker, and height is shown by the difference in surface brightness and a 1px light on the edge. Every shadow and edge light follows one light direction, from the top left. The corner brackets are not covered by inner shadows.
+- Height is shown in four levels (ground, surface, raised surface, front). The ground is the page itself; surfaces are the contents boxes and figures; raised surfaces are the home page notice, the playground views, the class sheet and the two panels of the range of the machine check; the front is the header. In the dark scheme the shadows are weaker, and height is shown by the difference in surface brightness and a 1px light on the edge. Every shadow and edge light follows one light direction, from the top left. The corner brackets are not covered by inner shadows.
 - Parts that can be touched rise slightly when touched. With the reduced-motion setting they do not move, and only the difference in shadow remains.
 - With the reduced-motion setting (prefers-reduced-motion), every animation and every transition in style.css stops. The transition of the home page scene stops, and so do the colour transitions of links and buttons. "Let the days run" in the playground lengthens each day from 800 milliseconds to 1500 milliseconds.
 - Images in the pages carry alternative text. Each img has alt, the figures, scene and playground network have aria-label, and decorative SVGs are hidden from screen readers with aria-hidden. The share card has alternative text through og:image:alt.
