@@ -1,0 +1,57 @@
+name: Lean
+
+# push と PR のたびに回す（2026-12-23）。原理の第二巻ほかを書いた Lean の形式化（lean/）を組み、
+# 定理の数・証明を飛ばす手立てと公理の宣言の無いこと・つなぎと名とパスの無いこと・README の数と名を確かめ、
+# 全定理の #print axioms を出して許す公理の内にあることと README の数を確かめ、続けて壊して落ちることを確かめる。
+# elan 4.5.0 と Lean 4.15.0 は GitHub の Release から、版と SHA-256 を固めて取る。Lake の依存は無い。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: 組む・数える・公理監査・壊して確かめる
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: elan 4.5.0 と Lean 4.15.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst
+          echo "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/tc"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/tc"
+          "$HOME/.elan/bin/elan" toolchain link leanprover--lean4---v4.15.0 "$RUNNER_TEMP/tc/lean-4.15.0-linux"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --version
+      - name: 組む
+        working-directory: lean
+        run: lake build
+      - name: 数・語・取り込み・README
+        run: node verification/check_lean.js
+      - name: 公理監査
+        run: |
+          node verification/check_lean.js --audit-src > "$RUNNER_TEMP/Audit.lean"
+          (cd lean && lake env lean "$RUNNER_TEMP/Audit.lean") > "$RUNNER_TEMP/axioms.txt" 2>&1
+          cat "$RUNNER_TEMP/axioms.txt"
+          node verification/check_lean.js --axioms "$RUNNER_TEMP/axioms.txt"
+      - name: 壊して落ちることを確かめる
+        run: node verification/check_lean.js --break --axioms "$RUNNER_TEMP/axioms.txt"
