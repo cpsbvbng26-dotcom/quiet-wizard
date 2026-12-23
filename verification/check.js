@@ -314,6 +314,28 @@ function verdict(x) {
   if (!wf.includes('npm install -g playwright@1.56.1') || !wf.includes('runs-on: ubuntu-24.04') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js\n') || !wf.includes('NODE_PATH="$(npm root -g)" node verification/check_browser.js --break\n')) bad.push('CI がブラウザでの検査と壊し方を走らせない');
   if (!x['verification/check_browser.js']) bad.push('ブラウザでの検査のファイルが無い');
   if (!x['src/faq.md'].includes('運営者は、原典の文を書いた者です。この体系の権威として振る舞いません。')) bad.push('問い：運営者は権威として振る舞わないという断り（2026-12-23）');
+  /* 機械検証の範囲（2026-12-23、利用者が求めた）。はじめにの頁と README の Lean の節の頭に、確かめたことと確かめていないことを対にして、同じ文で置く。
+   * 並びは lean/ にある定理が示すことだけ。lean/ に無いもの（バーンサイドの補題、正多面体の分類、構造均衡の一般の証明）は、確かめていない側に置く。
+   * 対応表に無い定理の数は、原理の定理の数から、README の対応表が挙げる定理の数を引いて数え直す。 */
+  const SCOPE_JA = "確かめた範囲は、定義と前提からの含意、反例の模型、無矛盾性、数と式の整合までです。\n法則そのものが真であることは示していません。査読でも認可でもありません。\nビルドは通ります。sorry・admit・独自の axiom は 0 件です。push と PR のたびに、CI が組み直して確かめます。\n\n確かめたこと：\n\n- 法則の式：第二巻の式の表（D6 と L1〜L10）を、人・場面・要素・面・能動・成果の六つの種を持つ模型に写したもの\n- 定理二：第一法則と第六法則を満たし、三十歳まで童貞でない魔法使いがいる模型がある\n- 定理八：模型 M₀ が D6 と十の法則をすべて満たす（無矛盾性）\n- 定理九：法則ごとに、その法則だけが偽になる模型がある（M₁〜M₁₀、独立性）\n- 定理十：M₀′ と M₀⁻ で、外から見えるものが同じで、魔法使いかどうかが違う\n- 第三法則と第六法則：溜めた数は減らない。成果は外から見えない\n- 定理十九と定理二十（前半）：仮定のもとで、成果を生む転化は魔法であり、魔法は魔法使いの能動である\n- 定理十三と定理十五：数の足し算と割り算と、五つの立体のオイラーの等式だけ\n\n確かめていないこと：\n\n- 法則を式に写すときの読みの選び方が、原典に合うこと。原典の別の読み方\n- 定理十三のバーンサイドの補題と、回転が面に作る巡回。巡回の数は入力として受け取る\n- 定理十五で、頂点・辺・面の数がその立体から出ること。数は入力として受け取る\n- 定理二十の後半と、定理二十六の容れる決まり（要請五）そのもの\n- 原理の三十三の定理のうち、対応表に無い二十四。定理十七（関係の網の均衡）では、Lean にあるのは符号の掛け算の等式だけ\n- 法則が真であること、魔法が実在すること、誰かについての何か";
+  const SCOPE_EN = "What is checked reaches implications from the definitions and premises, countermodels, consistency, and the agreement of numbers and formulas.\nIt does not show that the laws themselves are true. It is neither a peer review nor an approval.\nThe build passes. There are 0 sorry, admit or own axioms. On every push and pull request, CI builds it again and checks it.\n\nChecked:\n\n- The formulas of the laws: the table of formulas in Book II (D6 and L1 to L10), written as a model with six sorts: people, contexts, elements, faces, acts and results\n- Theorem 2: a model satisfies Laws 1 and 6 and has a wizard who was not a virgin at thirty\n- Theorem 8: the model M₀ satisfies D6 and all ten laws (consistency)\n- Theorem 9: for each law, a model in which only that law fails (M₁ to M₁₀, independence)\n- Theorem 10: in M₀′ and M₀⁻ what is seen from outside is the same, and being a wizard differs\n- Laws 3 and 6: what is kept does not decrease, and results are not seen from outside\n- Theorems 19 and 20 (first half): under the stated assumptions, a conversion that produces a result is magic, and magic is a wizard's act\n- Theorems 13 and 15: sums and divisions of numbers, and Euler's equality for the five solids, only\n\nNot checked:\n\n- That the readings chosen to write the laws as formulas fit the canon; other readings of the canon\n- In theorem 13, Burnside's lemma and the cycles that the rotations make on the faces. The numbers of cycles are taken as inputs\n- In theorem 15, that the numbers of vertices, edges and faces come from the solids. The numbers are taken as inputs\n- The second half of theorem 20, and the rule of admission (postulate 5) itself in theorem 26\n- Of the 33 theorems of the principles, the 24 not in the table of correspondence. For theorem 17 (the balance of a network of relations), Lean holds only equalities of the multiplication of signs\n- That any law is true, that magic exists, or anything about anyone";
+  for (const [f, b] of [['src/index.md', SCOPE_JA], ['README.md', SCOPE_JA], ['src/index.en.md', SCOPE_EN], ['README.en.md', SCOPE_EN]]) if (!String(x[f] || '').includes(b)) bad.push(f + '：機械検証の範囲（確かめたことと確かめていないことの対）が、決めた文と違う');
+  if (!x['src/index.md'].includes('\n## 機械検証の範囲\n\n位置づけの表の「確かめ方」の行の中身です。\n') || !x['src/index.en.md'].includes('\n## The range of the machine check\n\nThis is what the row "Checking" of the table above stands for.\n')) bad.push('はじめに：機械検証の範囲の節と、位置づけの表へのつなぎ');
+  if (!/<h2[^>]*>機械検証の範囲<\/h2>/.test(x['site/index.html'] || '') || !/<h2[^>]*>The range of the machine check<\/h2>/.test(x['site/index.en.html'] || '')) bad.push('はじめにの頁に、機械検証の範囲の節が出ていない');
+  {
+    const N = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    const kan = (n) => (n >= 20 ? N[Math.floor(n / 10)] + '十' : n >= 10 ? '十' : '') + N[n % 10];
+    const all = new Set([...String(x['PRINCIPIA.md']).matchAll(/^\*\*定理([一二三四五六七八九十]+)　/gm)].map((m) => m[1]));
+    const tab = (String(x['README.md']).split('| 原理 | Lean の名 |')[1] || '').split('\n\n')[0];
+    const inTab = new Set([...tab.matchAll(/^\| 定理([一二三四五六七八九十]+)/gm)].map((m) => m[1]).filter((t) => all.has(t)));
+    const rest = all.size - inTab.size;
+    for (const [f, ja] of [['src/index.md', 1], ['README.md', 1], ['src/index.en.md', 0], ['README.en.md', 0]]) if (!String(x[f] || '').includes(ja ? '原理の' + kan(all.size) + 'の定理のうち、対応表に無い' + kan(rest) + '。' : 'Of the ' + all.size + ' theorems of the principles, the ' + rest + ' not in the table')) bad.push(f + '：機械検証の範囲で、対応表に無い定理の数が、原理と対応表から数えた ' + all.size + ' と ' + rest + ' に合わない');
+  }
+  for (const f of ['src/index.md', 'src/index.en.md']) {
+    const sec = (String(x[f]).split(/\n## (?:機械検証の範囲|The range of the machine check)\n/)[1] || '').split('\n## ')[0];
+    if (/lean-all-papers|根本|卓哉|Nemoto|zenodo|doi\.org/i.test(sec)) bad.push(f + '：機械検証の範囲が、ほかの置き場か名につながる');
+    if (/創設者|創始者|権威|founder|authority/i.test(sec)) bad.push(f + '：機械検証の範囲で、運営者を創設者か権威として出す');
+  }
   if (!x['src/faq.md'].includes('選民思想ではありません。') || !x['src/terms.md'].includes('運営者は、魔法使いの代表ではありません。')) bad.push('問いか利用規約の断り');
   if (/doi\.org|zenodo|hcommons|学術的な正文/.test(own((x['site/about.html'] || '') + (x['src/about.md'] || '')))) bad.push('断りと開示に、研究の所在か「学術的な正文」が残る');
   /* 原理の数：定義二十三、要請五、法則十、定理三十三（2026-12-15 に第六巻を足した）。原文の行は、原典の文と一字一句同じ。 */
@@ -1297,6 +1319,15 @@ const breaks = [
   ['外見に原典の言わない条を引く', mut('build.js', '傘を持った人が立っているだけ</dd>', '傘を持った人が立っているだけ（第七法則）</dd>')],
   ['転職の条件に第一法則を引く', mut('build.js', '切り替わりのとき（定義八）', '三十歳まで童貞のとき（第一法則）')],
   ['問いからクラスの断りを外す', mut('src/faq.md', CLASS_NOTE, '')],
+  ['はじめにから、確かめていないことの一つを外す', mut('src/index.md', '- 定理十三のバーンサイドの補題と、回転が面に作る巡回。巡回の数は入力として受け取る\n', '')],
+  ['README から、確かめていないことの一つを外す', mut('README.en.md', '- That any law is true, that magic exists, or anything about anyone', '')],
+  ['確かめたことに、構造均衡の一般の証明を足す', mut('src/index.md', '- 定理十三と定理十五：', '- 定理十七：関係の網の均衡の一般の証明\n- 定理十三と定理十五：')],
+  ['英語の頁で、バーンサイドの補題を確かめたことにする', mut('src/index.en.md', 'Theorems 13 and 15: sums and divisions of numbers', "Theorems 13 and 15: Burnside's lemma itself")],
+  ['対応表に一行足して、対応表に無い定理の数とずらす', mut('README.md', '| 定理十九 |', '| 定理十七 | `StealthWizard.sign_mul_pos` | 符号の等式 |\n| 定理十九 |')],
+  ['機械検証の範囲を、ほかの置き場につなぐ', mut('src/index.md', 'Claude は著者ではありません。\n置き場は', 'Claude は著者ではありません。lean-all-papers にも同じものがあります。\n置き場は')],
+  ['機械検証の範囲で、運営者を創設者と呼ぶ', mut('src/index.en.md', "at the operator's request. Claude", "at the request of the operator, the founder of the system. Claude")],
+  ['はじめにの頁から、機械検証の範囲の節を外す', mut('site/index.html', /<h2[^>]*>機械検証の範囲<\/h2>/, '<h2>範囲</h2>')],
+  ['位置づけの表へのつなぎを外す', mut('src/index.md', '位置づけの表の「確かめ方」の行の中身です。\n', '')],
   ['問いから権威として振る舞わない断りを外す', mut('src/faq.md', '運営者は、原典の文を書いた者です。この体系の権威として振る舞いません。', '')],
   ['はじめにからクラス表を外す', mut('src/index.md', '<!-- class -->', '')],
   ['書体の許諾の文を外す', mut('assets/OFL-InterTight.txt', 'SIL OPEN FONT LICENSE Version 1.1', '')],
