@@ -52,6 +52,12 @@
     同じバイト：Chromium の書く CreationDate と ModDate を、版の日の日本時間の零時に書き換える（長さを変えないので、相互参照の表は動かない）。ほかに時刻や乱数は入らない。同じ Chromium と同じ書体なら、`node tools/book.js --check` が同じバイトを確かめる（2026-12-15、Chromium 158.0.8127.36 で、時刻を変えて二度組んで同じだった）。Chromium の版や書体が変わると同じバイトにならないことがあるので、CI の検査（`verification/check.js` の節 13）は組み直さず、`verification/pdftext.js`（依存の無い PDF の文字の読み手）で PDF を読み、控えの SHA-256、`site/book/` の写し、中身の指紋がいまの元の文と同じこと、PDF の字が本の HTML の字と並びまで同じこと、どの頁の断り、目次の頁、奥付の欄、つなぎと研究の系列の語の無いこと、ファイルの日、書体を確かめ、壊し方で落ちることも見る。履歴のある複製では、奥付のコミットの元の文から組んだ中身の指紋も確かめる。`site/` の作り直しの比べ（節 10）は、写した PDF もバイトで比べる。
     稿と本に、第三者の団体・流派・会社の名と、運営者の経歴（学校・稽古した武術・勤め先）を書かない。引く研究者と文献の書誌は除く。法に触れないことは、書く理由にならない。2026-12-16 に、運営者の別のサイトの稿が稽古した武術の団体の名を経歴として書き、利用者が、本来は省くべきだったと言ったため、ここにも置く。同じ日に、この稿の原稿と PDF にそうした名が無いことを確かめた。
     本を外の場に置くかどうかと、置くことは、運営者が自分のアカウントで行う。Claude は触れられない。置いた先の番号（DOI）は、運営者から受け取ってから、サイトの頁と README に書く（決めごと 4 の 2026-12-15 の文）。本の第一版には書かない。受け取った番号は、版を一つ上げて奥付に書く。そのとき、上の名の決めの DOI の文と、本の検査の DOI の形の検査を、この本と稿の二つの記録の番号だけを許す形に合わせる。
+24. Lean の形式化（2026-12-23、利用者が求めた）。原理の第二巻を中心に、原理の定理を Lean 4 で書いたものを `lean/` に置く。2026-12-17 に Claude が書き、運営者のほかの置き場で組んでいた文を、名前空間を `StealthWizard` に改めて移した。もとの置き場の名も所在も書かない（決めごと 4）。
+    README（日英）の頭に、定理の数・ビルド・sorry と admit と独自の axiom の無いこと・公理監査の結果・範囲・示さないことの表と、原理の定理と Lean の名の対応表を置く。範囲は、原理の内側での含意・模型と反例模型・無矛盾性と独立性までとし、法則が真であること・魔法が実在すること・査読は示さないと書く。盛らない。
+    定理の数は、ファイルごとに分けて書く（第二巻の模型 `Models.lean`、ほかの巻の定義と数 `Core.lean`、原典か原理の文の形だけを写した一歩の証明 `Forms.lean`）。一歩の証明や数の等式も入っていると書き、「主な定理」のように重さを一つにまとめた呼び方をしない。
+    数と名は `verification/check_lean.js` が lean/ から数え直して README と突き合わせ、CI の仕事「Lean」（`.github/workflows/lean.yml`）が、組む・数える・全定理の `#print axioms`・壊して確かめるを push と PR のたびに回す。許す公理は propext・Quot.sound・Classical.choice の三つ。Lean 4.15.0 で、依存は無い。
+    原理の第二巻を変えたら、Lean の式と模型がまだ同じかを確かめ直し、README の対応表も同じ PR で直す。
+
 ```
 node build.js
 node verification/check.js
@@ -63,6 +69,9 @@ node verification/check_browser.js --break   # site/ の写しを壊し、ブラ
 node intake/entry.js --self-test             # みんなの図鑑の受付を、作り物の本文と作り物の API で確かめる
 node verification/indexnow.js --dry-run      # IndexNow に送る頁を出す（送るのは CI のワークフロー「IndexNow」。鍵は build.js の INDEXNOW_KEY で、site/<鍵>.txt に書く）
 node verification/wayback.js --dry-run       # Wayback Machine に頼む頁と、robots.txt が閉じているので頼まない頁を出す（頼むのは CI のワークフロー「Wayback Machine」を手で起こしたときだけ）
+(cd lean && lake build)                      # Lean の形式化を組む（Lean 4.15.0、依存なし）
+node verification/check_lean.js              # Lean の数・語・取り込み・README の数と名（Lean なしで回る）
+node verification/check_lean.js --break      # 壊して落ちることを確かめる（--axioms <出力> を足すと公理監査も）
 ```
 
 ブラウザでの検査（`verification/check_browser.js`、2026-11-23）は、`site/` を手元のサーバーで `site/vercel.json` と同じ見出しで配り、二つの言葉のすべての頁を Chromium で開いて、コンソールと CSP、はみ出し、キーボード、拡大、動き、遊び場、言葉の切り替え、入れ子の 404、頁の中のつなぎを確かめる。CI の `browser` の仕事が、push と PR のたびに確かめと壊し方の両方を走らせる。頁や部品を変えたら、この検査も通す。確かめの数は散文に書かない（走らせたときに出る）。
