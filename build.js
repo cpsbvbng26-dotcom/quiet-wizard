@@ -585,9 +585,18 @@ function updated(html, src, lang) {
 }
 /* src の Markdown を、頁の中身にする。差し込みの部品もここで置く。src は元のファイルの名（変更の記録へのリンクに使う）。lang は 'ja' か 'en'。
  * 英語の頁で、まだ英語の無い頁へのつなぎ（<名>.en.html）は、日本語の頁へ向け、hreflang="ja" を付ける。 */
+/* 機械検証の範囲の対（2026-12-24）。はじめにの頁の「確かめたこと：」と「確かめていないこと：」の二つの並びを、二枚の面に組む。
+ * 文は src のまま（検査が src と README で同じ文を見る）。項の頭の「〜：」は、札の小見出しにする。 */
+function proofPair(html, lang) {
+  const en = lang === 'en';
+  const re = en ? /<p>Checked:<\/p>\n?<ul>([\s\S]*?)<\/ul>\n?<p>Not checked:<\/p>\n?<ul>([\s\S]*?)<\/ul>/ : /<p>確かめたこと：<\/p>\n?<ul>([\s\S]*?)<\/ul>\n?<p>確かめていないこと：<\/p>\n?<ul>([\s\S]*?)<\/ul>/;
+  const items = (ul) => ul.replace(/<li>([\s\S]*?)<\/li>/g, (m, t) => { const k = t.search(en ? /: / : /：/); return k > 0 && k <= (en ? 40 : 16) ? '<li><b>' + t.slice(0, k) + '</b>' + t.slice(k + (en ? 2 : 1)) + '</li>' : m; });
+  const col = (cls, kick, head, ul) => '<section class="proof-col ' + cls + '"><h3>' + (kick ? '<span class="proof-en" lang="en">' + kick + '</span>' : '') + head + '</h3><ul>' + items(ul) + '</ul></section>';
+  return html.replace(re, (m, yes, no) => '<div class="proof">' + col('proof-yes', en ? '' : 'Verified', en ? 'Checked' : '確かめたこと', yes) + col('proof-no', en ? '' : 'Not verified', en ? 'Not checked' : '確かめていないこと', no) + '</div>');
+}
 function render(md, src, lang, opts = {}) {
   const en = lang === 'en';
-  let html = markdown(md, lang);
+  let html = proofPair(markdown(md, lang), lang);
   if (html.includes('<!-- entries -->')) html = html.replace('<!-- entries -->', entriesHtml(opts.entries || loadEntries(fs.readFileSync(ENTRIES_FILE, 'utf8')), lang));
   html = html.replace('<!-- play -->', en ? PLAY_EN : PLAY).replace('<!-- hero -->', en ? HERO_EN : HERO).replace('<!-- class -->', en ? CLASS_EN : CLASS).replace('<!-- emblems -->', en ? EMBLEMS_EN : EMBLEMS);
   html = updated(statutes(html, lang), src, lang);
