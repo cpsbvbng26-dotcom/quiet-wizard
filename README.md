@@ -20,6 +20,46 @@
 
 </div>
 
+## 機械検証（Lean 4）
+
+原理の第二巻を中心に、原理の定理を Lean 4 で書き、機械で確かめています。
+push と PR のたびに、CI の仕事「[Lean](.github/workflows/lean.yml)」が組み直し、数と公理を確かめ直します。
+置き場は [`lean/`](lean/) です。
+
+| 項目 | 結果 |
+| --- | --- |
+| 定理 | 75（第二巻の模型 43、ほかの巻の定義と数 27、文の形だけを写したもの 5） |
+| ビルド | Lean 4.15.0 で通る。依存は無い（Mathlib を使わない） |
+| sorry・admit・独自の axiom | 0 |
+| 公理監査 | 75 のすべてに `#print axioms` を出し、propext・Quot.sound・Classical.choice の内にある |
+| 範囲 | 原理の内側での含意、模型と反例模型、無矛盾性と独立性 |
+| 示さないこと | 法則が真であること、魔法が実在すること、誰かについての何か。査読でもない |
+
+公理監査の内訳は、公理を一つも使わないもの 28、propext だけ 15、propext と Quot.sound 14、三つすべて 18 です。
+内訳はファイルごとです。第二巻の模型の 43 は `lean/StealthWizard/Models.lean` に、ほかの巻の定義と数の 27 は `lean/StealthWizard/Core.lean` に、文の形だけを写したものの 5 は `lean/StealthWizard/Forms.lean` にあります。
+75 には、定義を開くだけの一歩の証明や、数の等式も入っています。重さは定理ごとに違います。
+法則の式は、第二巻の式の表（D6 と L1〜L10）を Lean の構造体に写したものです。模型 M₀ には、何もしない生きる長さ 0 の二人目を置いています。原理の M₀ は一人です。
+数は、`verification/check_lean.js` が lean/ から数え直し、この節の数と突き合わせます。
+稿（「言い伝えの公理系」、[DOI 10.5281/zenodo.25267142](https://doi.org/10.5281/zenodo.25267142)）の本文に、Lean は入っていません。Lean は、稿と同じ原理を、別に書いたものです。
+Lean の文は、運営者の求めで Claude Code（Anthropic）が書きました。Claude は著者ではありません。
+
+| 原理 | Lean の名 | Lean が確かめたこと |
+| --- | --- | --- |
+| 第三法則 | `StealthWizard.accumulation_monotone` | 溜めた数が履歴の数と等しく、履歴の数が減らないなら、溜めた数も減らない |
+| 第六法則 | `StealthWizard.result_not_observable` | 第六法則の読みから、成果が外から見えないこと。定義を開くだけの一歩 |
+| 定理二 | `StealthWizard.virginity_not_necessary` | 第一法則と第六法則を満たし、三十歳まで童貞でない魔法使いがいる模型がある |
+| 定理八 | `StealthWizard.Models.M0_consistent` | 模型 M₀ が D6 と十の法則をすべて満たす（無矛盾性） |
+| 定理九 | `StealthWizard.Models.ten_laws_independent` | 法則ごとに、その法則だけが偽になる模型がある（独立性） |
+| 定理九の模型 | `StealthWizard.Models.M*_independence` | M₁〜M₁₀ の一つずつ |
+| 定理十 | `StealthWizard.Models.observational_indistinguishability` | M₀′ と M₀⁻ で、外から見えるものが同じで、魔法使いかどうかが違う |
+| 定理十 の模型 | `StealthWizard.Models.M0prime_consistent`、`StealthWizard.Models.M0minus_consistent` | 二つの模型が D6 と十の法則を満たす |
+| 定理十三 | `StealthWizard.burnside_*` | 足し算と割り算だけ。回転の巡回の数は、証明から入力として受け取る |
+| 定理十五 | `StealthWizard.euler_*` | 頂点・辺・面の数を入力として、等式だけ。正多面体が五つに限ることは示さない |
+| 定理十九 | `StealthWizard.productive_conversion_is_magic` | 第六法則の形の仮定のもとで、成果を生む転化は魔法である |
+| 定理二十（前半） | `StealthWizard.magic_implies_wizard_act` | 転化が負と正の両方を使うという読みの仮定のもとで、魔法は魔法使いの能動である |
+| 定理二十六 | `StealthWizard.immune_theories_realize_same_records` | 補題の核だけ。容れる決まり（要請五）そのものは示さない |
+| 系 | `StealthWizard.contradictory_admissions_inconsistent` | 論理の核（P と ¬P から矛盾）だけ |
+
 原理（定義・要請・法則・定理と証明の全文）は、[PRINCIPIA.md](PRINCIPIA.md) で読めます。
 
 元になったのは、運営者が直観から書いた一枚の文「三十歳魔法使い都市伝説について」です。
@@ -78,6 +118,9 @@ node verification/check_browser.js --break
 node intake/entry.js --self-test
 node verification/indexnow.js --dry-run
 node verification/wayback.js --dry-run
+(cd lean && lake build)
+node verification/check_lean.js
+node verification/check_lean.js --break
 ```
 
 `site/` は生成物です。
