@@ -150,6 +150,18 @@
 <p class="cls-status"><b>状態</b>泥沼：脳が止まらない（第八法則）</p>
 <p class="cls-note">ここで言うクラスは、ゲームの職業のたとえです。人を分ける区分ではなく、誰かを当てはめるものでもありません。上位職ではなく、ほかのクラスより強くも偉くもありません。</p>
 </section>
+<h2>機械検証の範囲</h2>
+<p>位置づけの表の「確かめ方」の行の中身です。<br>
+原理の定理の一部を Lean 4 で書き、機械で確かめています。<br>
+確かめた範囲は、定義と前提からの含意、反例の模型、無矛盾性、数と式の整合までです。<br>
+法則そのものが真であることは示していません。査読でも認可でもありません。<br>
+ビルドは通ります。sorry・admit・独自の axiom は 0 件です。push と PR のたびに、CI が組み直して確かめます。</p>
+<p>確かめたこと：</p>
+<ul><li>法則の式：第二巻の式の表（D6 と L1〜L10）を、人・場面・要素・面・能動・成果の六つの種を持つ模型に写したもの</li><li>定理二：第一法則と第六法則を満たし、三十歳まで童貞でない魔法使いがいる模型がある</li><li>定理八：模型 M₀ が D6 と十の法則をすべて満たす（無矛盾性）</li><li>定理九：法則ごとに、その法則だけが偽になる模型がある（M₁〜M₁₀、独立性）</li><li>定理十：M₀′ と M₀⁻ で、外から見えるものが同じで、魔法使いかどうかが違う</li><li>第三法則と第六法則：溜めた数は減らない。成果は外から見えない</li><li>定理十九と定理二十（前半）：仮定のもとで、成果を生む転化は魔法であり、魔法は魔法使いの能動である</li><li>定理十三と定理十五：数の足し算と割り算と、五つの立体のオイラーの等式だけ</li></ul>
+<p>確かめていないこと：</p>
+<ul><li>法則を式に写すときの読みの選び方が、原典に合うこと。原典の別の読み方</li><li>定理十三のバーンサイドの補題と、回転が面に作る巡回。巡回の数は入力として受け取る</li><li>定理十五で、頂点・辺・面の数がその立体から出ること。数は入力として受け取る</li><li>定理二十の後半と、定理二十六の容れる決まり（要請五）そのもの</li><li>原理の三十三の定理のうち、対応表に無い二十四。定理十七（関係の網の均衡）では、Lean にあるのは符号の掛け算の等式だけ</li><li>法則が真であること、魔法が実在すること、誰かについての何か</li></ul>
+<p>Lean の文は、運営者の求めで Claude Code（Anthropic）が書きました。Claude は著者ではありません。<br>
+置き場は <a href="https://github.com/cpsbvbng26-dotcom/quiet-wizard/tree/main/lean" rel="noopener">lean/</a> です。原理の定理と Lean の名の対応表は、<a href="https://github.com/cpsbvbng26-dotcom/quiet-wizard/blob/main/README.md" rel="noopener">README</a> にあります。</p>
 <h2>頁</h2>
 <ul><li><a href="canon.html">原典</a> 遊びの元になった一枚の文。定義が九つ、法則が十あります。</li><li><a href="strict.html">原理</a> 原典を骨に、古典の数学書の形で組み直した版。第一巻は定義と法則、第二巻は法則の式、第三巻は関係の力学、第四巻は魔法とは何か、第五巻は魔法の禁、第六巻は術。</li><li><a href="guide.html">図鑑</a> 十の法則が、暮らしの中でどう地味に現れるか。</li><li><a href="entries.html">みんなの図鑑</a> 読む人が GitHub の issue で寄せ、運営者が選んだ、十の法則の地味な現れの場面。</li><li><a href="play.html">遊び場</a> 8 人の関係の上で、面を返し、負を溜め、切り替わりを待つ遊び。</li><li><a href="faq.html">問い</a> 科学なのか、誰が魔法使いなのか、三十歳の誕生日に何が起きるのか。</li><li><a href="lexicon.html">資料</a> 遊びの語の用語集と、十の法則の環の図と、このサイトの年表。</li><li><a href="tales.html">小話</a> 法則を暮らしの場面に置いてみた作り話。登場する人は誰でもありません。</li><li><a href="book/quiet-wizard.pdf">本の形の PDF</a> 原典・原理・資料・小話・断りと開示を一冊にまとめ、2026-12-16 の時点の形を日付とともに記録した PDF（第二版）。</li><li><a href="about.html">断りと開示</a> このサイトが何でないか、誰が何を書いたか、ライセンス。</li><li><a href="terms.html">決まり</a> 利用規約。個人情報の取り扱い、求めと連絡、適法性の説明、参加の規程、デザインに関する法的な扱い、頒布の案は、どの頁の下の欄からも開けます。</li></ul>
 <h2>原典の一行目</h2>
@@ -157,7 +169,7 @@
 <blockquote><p>本稿は論文とは別のものであり、著者の主体的な直観によるものである。</p></blockquote>
 <p>このサイトも、論文ではありません。<br>
 直観から借りた魔法使いの像を、遊びとして掘り下げたものです。</p>
-<p class="updated">最終更新：<time datetime="2026-12-16">2026-12-16</time>（<a href="https://github.com/cpsbvbng26-dotcom/quiet-wizard/commits/main/src/index.md" rel="noopener">変更の記録</a>）。</p>
+<p class="updated">最終更新：<time datetime="2026-12-23">2026-12-23</time>（<a href="https://github.com/cpsbvbng26-dotcom/quiet-wizard/commits/main/src/index.md" rel="noopener">変更の記録</a>）。</p>
 </main>
 <footer>
 <p class="wordmark" lang="en" aria-hidden="true"><svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23"/><polygon points="0,-24 21,12 -21,12"/><path d="M0,-46L0,-24M40,-23L0,-24M-40,-23L0,-24M40,-23L21,12M40,23L21,12M0,46L21,12M0,46L-21,12M-40,23L-21,12M-40,-23L-21,12"/></svg>Stealth Wizard</p>

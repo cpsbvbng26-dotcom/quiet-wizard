@@ -51,6 +51,37 @@ The plan for distribution is kept on the [Draft plan for distribution](doujin.en
 
 <!-- class -->
 
+## The range of the machine check
+
+This is what the row "Checking" of the table above stands for.
+Part of the theorems of the principles is written in Lean 4 and checked by machine.
+What is checked reaches implications from the definitions and premises, countermodels, consistency, and the agreement of numbers and formulas.
+It does not show that the laws themselves are true. It is neither a peer review nor an approval.
+The build passes. There are 0 sorry, admit or own axioms. On every push and pull request, CI builds it again and checks it.
+
+Checked:
+
+- The formulas of the laws: the table of formulas in Book II (D6 and L1 to L10), written as a model with six sorts: people, contexts, elements, faces, acts and results
+- Theorem 2: a model satisfies Laws 1 and 6 and has a wizard who was not a virgin at thirty
+- Theorem 8: the model M₀ satisfies D6 and all ten laws (consistency)
+- Theorem 9: for each law, a model in which only that law fails (M₁ to M₁₀, independence)
+- Theorem 10: in M₀′ and M₀⁻ what is seen from outside is the same, and being a wizard differs
+- Laws 3 and 6: what is kept does not decrease, and results are not seen from outside
+- Theorems 19 and 20 (first half): under the stated assumptions, a conversion that produces a result is magic, and magic is a wizard's act
+- Theorems 13 and 15: sums and divisions of numbers, and Euler's equality for the five solids, only
+
+Not checked:
+
+- That the readings chosen to write the laws as formulas fit the canon; other readings of the canon
+- In theorem 13, Burnside's lemma and the cycles that the rotations make on the faces. The numbers of cycles are taken as inputs
+- In theorem 15, that the numbers of vertices, edges and faces come from the solids. The numbers are taken as inputs
+- The second half of theorem 20, and the rule of admission (postulate 5) itself in theorem 26
+- Of the 33 theorems of the principles, the 24 not in the table of correspondence. For theorem 17 (the balance of a network of relations), Lean holds only equalities of the multiplication of signs
+- That any law is true, that magic exists, or anything about anyone
+
+Claude Code (Anthropic) wrote the Lean text at the operator's request. Claude is not an author.
+It is in [lean/](https://github.com/cpsbvbng26-dotcom/quiet-wizard/tree/main/lean). The [README](https://github.com/cpsbvbng26-dotcom/quiet-wizard/blob/main/README.en.md) gives the table of the theorems of the principles and their Lean names.
+
 ## Pages
 
 - [Canon](canon.en.html) The single text the play grew from, in English with the Japanese original. Nine definitions and ten laws.
@@ -75,4 +106,4 @@ The canon begins like this.
 This site is not a paper either.
 It takes the image of the wizard from that intuition and digs into it as a play.
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-23.

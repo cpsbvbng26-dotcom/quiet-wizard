@@ -26,6 +26,30 @@ Theorems of the principles, mostly from Book II, are written in Lean 4 and check
 On every push and pull request, the CI job "[Lean](.github/workflows/lean.yml)" builds them again and checks the counts and the axioms again.
 They are in [`lean/`](lean/).
 
+What is checked reaches implications from the definitions and premises, countermodels, consistency, and the agreement of numbers and formulas.
+It does not show that the laws themselves are true. It is neither a peer review nor an approval.
+The build passes. There are 0 sorry, admit or own axioms. On every push and pull request, CI builds it again and checks it.
+
+Checked:
+
+- The formulas of the laws: the table of formulas in Book II (D6 and L1 to L10), written as a model with six sorts: people, contexts, elements, faces, acts and results
+- Theorem 2: a model satisfies Laws 1 and 6 and has a wizard who was not a virgin at thirty
+- Theorem 8: the model M₀ satisfies D6 and all ten laws (consistency)
+- Theorem 9: for each law, a model in which only that law fails (M₁ to M₁₀, independence)
+- Theorem 10: in M₀′ and M₀⁻ what is seen from outside is the same, and being a wizard differs
+- Laws 3 and 6: what is kept does not decrease, and results are not seen from outside
+- Theorems 19 and 20 (first half): under the stated assumptions, a conversion that produces a result is magic, and magic is a wizard's act
+- Theorems 13 and 15: sums and divisions of numbers, and Euler's equality for the five solids, only
+
+Not checked:
+
+- That the readings chosen to write the laws as formulas fit the canon; other readings of the canon
+- In theorem 13, Burnside's lemma and the cycles that the rotations make on the faces. The numbers of cycles are taken as inputs
+- In theorem 15, that the numbers of vertices, edges and faces come from the solids. The numbers are taken as inputs
+- The second half of theorem 20, and the rule of admission (postulate 5) itself in theorem 26
+- Of the 33 theorems of the principles, the 24 not in the table of correspondence. For theorem 17 (the balance of a network of relations), Lean holds only equalities of the multiplication of signs
+- That any law is true, that magic exists, or anything about anyone
+
 | Item | Result |
 | --- | --- |
 | Theorems | 75 (43 on the models of Book II, 27 on definitions and numbers of the other books, 5 copying only the form of a statement) |
