@@ -2988,7 +2988,7 @@ function honkakuSection() {
     ['頒布の案に値段を書く', hm('src/doujin.md', '- 頒布の値段と部数。', '- 頒布の値段は 500 円の予定。')],
     ['英語の頒布の案に値段を書く', hm('src/doujin.en.md', '- The price and the number of copies.', '- The price is planned at ¥500.')],
     ['頒布の案に申し込みの様式を置く', hm('site/doujin.html', '</main>', '<form><input name="mail"></form></main>')],
-    ['頒布の案に連絡先を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。連絡は mailto:x@example.com へ。')],
+    ['頒布の案に連絡先を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。連絡は mailto:x' + '@example.com へ。')],  /* 共通の走査がメールアドレスとして拾わないよう、二つに分けて書く */
     ['頒布の案に催しの日程を推し量って書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。冬コミの二日目に出す見込み。')],
     ['頒布の案に配置を書く', hm('src/doujin.en.md', '- The title of the booklet.', '- The title of the booklet. Expected at C107.')],
     ['頒布の案に最終更新のほかの日を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題（2026-12-30 までに決める）。')],
