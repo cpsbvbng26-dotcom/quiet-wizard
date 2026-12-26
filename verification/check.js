@@ -47,8 +47,9 @@ const PREFACE = '本稿は論文とは別のものであり、著者の主体的
 const PLAYFUL = '> これは遊びです。';
 /* 遊びと断る冒頭を持たない頁（原典と、決まりの頁）。 */
 /* 参加の規程（2026-12-04）も、ほかの決まりの頁と同じく、冒頭の遊びの句を持たず、上の帯と下の欄が断る。 */
-/* 頒布の案（2026-12-15）も、決まりの頁と同じく、冒頭の遊びの句を持たず、上の帯と下の欄が断る。 */
-const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design', 'doujin'];
+/* 頒布の案（2026-12-15）は、2026-12-26 にコミックマーケットへの参加をやめて外した（利用者が決めた）。 */
+const PLAIN = ['canon', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
+const DOUJIN_FILES = ['src/doujin.md', 'src/doujin.en.md', 'site/doujin.html', 'site/doujin.en.html'];
 /* 条文の写しの SHA-256。写しを手で書き換えれば落ちる。
  * 2026-11-22 に改めた。デザインに関する法的な扱いが引く十の条を、運営者の別のリポジトリのコミット 85dd680 の写しから足したため。
  * もとからあった十の条は、その写しでも一字一句同じ。
@@ -158,6 +159,8 @@ function files() {
   walk('');
   x['#raster'] = raster.join('\n');
   x['#pages'] = JSON.stringify(B.PAGES);
+  /* 外した頒布の案の頁（2026-12-26）。残っていないことを確かめるため、あるかどうかだけを持つ。 */
+  for (const f of DOUJIN_FILES) x['#exists:' + f] = fs.existsSync(path.join(ROOT, f)) ? '1' : '';
   /* 配信の決まりと、検索の仕組みに渡すファイル（2026-11-23 から、元から作ったものと同じことを確かめる）。 */
   for (const f of ['site/vercel.json', 'site/robots.txt', 'site/sitemap.xml']) x[f] = R(f);
   /* ブラウザでの検査と、それを走らせる CI（2026-11-23）。 */
@@ -1394,8 +1397,7 @@ const breaks = [
   ['図の番号を頁をまたいで続ける', mut('src/strict.md', '![図1 和・偏・衝', '![図6 和・偏・衝')],
   ['原理へのリンクの飛び先を違える', mut('site/faq.html', 'strict.html#prop-3', 'strict.html#prop-4')],
   ['原理の巻へのリンクの飛び先を違える', mut('site/index.html', 'strict.html#s9', 'strict.html#s8')],
-  ['はじめにの決まりの行からデザインの頁を外す', mut('src/index.md', '、デザインに関する法的な扱い、頒布の案は', '、頒布の案は')],
-  ['はじめにの決まりの行から頒布の案を外す', mut('src/index.md', '、頒布の案は、どの頁の下の欄からも開けます。', 'は、どの頁の下の欄からも開けます。')],
+  ['はじめにの決まりの行からデザインの頁を外す', mut('src/index.md', '、デザインに関する法的な扱いは', 'は')],
   ['はじめにの原理の行から巻を一つ外す', mut('src/index.md', '第三巻は関係の力学、', '')],
   ['頁の中の目次の見出しを違える', mut('site/design.html', '<a href="#s2">', '<a href="#s9">')],
   ['長い頁から目次を外す', mut('site/legality.html', /<nav class="toc"[\s\S]*?<\/nav>/, '')],
@@ -2776,8 +2778,9 @@ function premiseSection() {
   ok('壊して確かめる：はじめにの本文で Knowledge Commons につなぐと、節 1 の外へのつなぎの検査が落ちる', away.some((b) => b.includes('hcommons')), away.join(' / '));
 }
 
-/* 12. 第六巻・資料・小話・頒布の案（2026-12-15）。散文の数は模型と計算から、図の線は原理の文から、年表の日は履歴から、
- * 頒布の案は「いまは何も売っていない」の文と、値段・様式・催しの決まっていない事柄を書かないことと、改める頁の過不足を見る。 */
+/* 12. 第六巻・資料・小話（2026-12-15）と、頒布の案を外したこと（2026-12-26）。散文の数は模型と計算から、図の線は原理の文から、年表の日は履歴から、
+ * 頒布の案の頁は、2026-12-26 にコミックマーケットへの参加をやめて外した（利用者が決めた）。何も売らないと書いた文が残り、
+ * 頒布の案の頁も、催しへの参加の文も、どの頁にも無いことを見る。資料の年表の行は、その日の事実なので除く。 */
 const LAWS_RING = { cx: 240, cy: 200, r: 112 };
 const ringPt = (k) => { const a = (-90 + 36 * (k - 1)) * Math.PI / 180, r1 = (v) => String(Math.round(v * 10) / 10); return r1(LAWS_RING.cx + LAWS_RING.r * Math.cos(a)) + ',' + r1(LAWS_RING.cy + LAWS_RING.r * Math.sin(a)); };
 /* 同じ定理の中（題・証明・注）でともに引かれる法則の組を、原理の文から数える。定理の頭から、次の項の頭・見出し・結語の前まで。 */
@@ -2797,21 +2800,13 @@ function lawPairs(md, lang) {
   return [...pairs].sort();
 }
 const kanN = (n) => { const d = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']; let r = ''; const h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), o = n % 10; if (h) r += (h > 1 ? d[h] : '') + '百'; if (t) r += (t > 1 ? d[t] : '') + '十'; return r + d[o]; };
-const DOUJIN_SAYS = {
-  'src/doujin.md': ['いまは何も売っていません。頒布は始まっていません。', 'この頁には、値段も、申し込みや予約の窓口もありません。頁は何も受け取らず、誰の個人の情報も集めません。',
-    '改めるまでは、二つの頁の「何も売らず」が正です。', 'コミックマーケットの名は、催しを指すためだけに使います。この頁は、催しの主催者とは関わりがありません。', '弁護士の確認は受けていません。',
-    '写しに無い法令と条の文は、取り寄せておらず、確かめていません。', '[みんなの図鑑](entries.html)の場面は、紙に載せません。'],
-  'src/doujin.en.md': ['Nothing is sold now. Distribution has not started.', "This page has no price and no place to apply or to reserve. The page takes nothing in and collects no one's personal information.",
-    'Until then, "sells nothing" on those two pages holds.', 'The name Comic Market is used only to refer to the event. This page has no connection with the organisers of the event.', 'It has not been checked by a lawyer.',
-    'The texts of laws and articles not in the copy have not been retrieved and have not been checked.', 'The scenes of the [Field Guide by Visitors](entries.en.html) are not printed.'],
-  'src/index.md': ['いまは何も売っていません。', '頒布の案は、[頒布の案](doujin.html)の頁に置いています。値段も申し込みの窓口もない、案だけの頁です。'],
-  'src/index.en.md': ['Nothing is sold now.', 'The plan for distribution is kept on the [Draft plan for distribution](doujin.en.html) page. It is only a draft, with no price and no way to order.'],
-  'src/terms.md': ['何も売らず、寄付を受けず、広告を出しません。', 'コミックマーケットでの頒布は、まだ案の段階です。案は[頒布の案](doujin.html)にあります。頒布を始める前に、この頁の「何も売らず」を改めます。'],
-  'src/terms.en.md': ['It sells nothing, accepts no donations, and shows no advertising.', 'Distribution at Comic Market is still only a draft. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, "sells nothing" on this page will be revised.'],
-  'src/legality.md': ['何も集めず、何も売らず、広告も寄付もありません。', '- コミックマーケットでの頒布は、まだ始めていません。案は[頒布の案](doujin.html)にあります。頒布を始める前に、この頁の前提を改めます。'],
-  'src/legality.en.md': ['It collects nothing, sells nothing, and has no advertising or donations.', '- Distribution at Comic Market has not started. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, the premises of this page will be revised.'],
-  'site/doujin.html': ['<p class="eyebrow">案　いまは何も売っていません</p>'],
-  'site/doujin.en.html': ['<p class="eyebrow">Draft · nothing is sold now</p>'],
+const NOSALE_SAYS = {
+  'src/index.md': ['いまは何も売っていません。'],
+  'src/index.en.md': ['Nothing is sold now.'],
+  'src/terms.md': ['何も売らず、寄付を受けず、広告を出しません。'],
+  'src/terms.en.md': ['It sells nothing, accepts no donations, and shows no advertising.'],
+  'src/legality.md': ['何も集めず、何も売らず、広告も寄付もありません。'],
+  'src/legality.en.md': ['It collects nothing, sells nothing, and has no advertising or donations.'],
 };
 /* 小話の拠り所（2026-12-15 の二度目の点検）。小話ごとに、拠ったものの行が引く項を、日本語と英語で同じ順に並べて固める。
  * 引いた項は、話の中で起きることに当たる項だけにする。小話を足すか、引く項を変えるときは、項の文と話を読み合わせてから、ここも変える。
@@ -2919,45 +2914,19 @@ function honkakuVerdict(x, days) {
   const src6 = [...new Set([...nb(ya), ...nb(zb)].filter((w) => w !== ya && w !== zb))].sort((p, q) => p - q).map((w) => w + 1);
   if (src6.length !== 2 || !(x['src/tales.md'] || '').includes('ある通りの' + kanN(ring6) + '軒は') || !(x['src/tales.md'] || '').includes(kanN(ya + 1) + '軒めと' + kanN(zb + 1) + '軒めのあいだ') || !(x['src/tales.md'] || '').includes(kanN(src6[0]) + '軒めの人かもしれないし、' + kanN(src6[1]) + '軒めの人かもしれない')) bad.push('小話の六：輪の家の数と、太った線の源の二軒が計算と違う');
   if (!(x['src/tales.en.md'] || '').includes('On a certain street, ' + enWord(ring6) + ' houses') || !(x['src/tales.en.md'] || '').includes('between the ' + EN_ORD[ya + 1] + ' house and the ' + EN_ORD[zb + 1]) || !(x['src/tales.en.md'] || '').includes('the person in the ' + EN_ORD[src6[0]] + ' house, or the person in the ' + EN_ORD[src6[1]] + ' house')) bad.push('英語の小話の六：輪の家の数と源の二軒が計算と違う');
-  /* 頒布の案：決めた文、値段・様式・連絡先・外へのリンク・催しの決まっていない事柄を書かない、日は最終更新だけ。 */
-  for (const [f, says] of Object.entries(DOUJIN_SAYS)) for (const w of says) if (!(x[f] || '').includes(w)) bad.push(f + '：' + w.slice(0, 30));
-  for (const f of ['src/doujin.md', 'src/doujin.en.md']) {
-    const t = x[f] || '';
-    if (/\d[\d,]*\s*円|[¥￥＄]|\$\s?\d|\byen\b|\bJPY\b|https?:\/\/|mailto:|@[a-z0-9]/i.test(t)) bad.push(f + '：値段・リンク・連絡先のどれかがある');
-    if (/\bC\d{2,3}\b|冬コミ|夏コミ|サークル(?:番号|カット|参加)|当選|落選|[東西南]\d{1,2}ホール|[東西南]ホール|\d+\s*日目|\d+\s*月\s*\d+\s*日|\bDay\s*\d/.test(t)) bad.push(f + '：催しの日程・配置・結果のような、決まっていない事柄がある');
-    const ds = t.match(/\d{4}-\d{2}-\d{2}/g) || [], up = (/^(?:最終更新：|Last updated: )(\d{4}-\d{2}-\d{2})/m.exec(t) || [])[1];
-    if (!up || ds.some((d) => d !== up)) bad.push(f + '：最終更新のほかの日がある');
+  /* 頒布の案を外したこと（2026-12-26）：何も売らないと書いた文は残る。頒布の案の頁は無い。年表のほかのどの頁にも、催しと頒布の案への文やリンクが無い。 */
+  for (const [f, says] of Object.entries(NOSALE_SAYS)) for (const w of says) if (!(x[f] || '').includes(w)) bad.push(f + '：' + w.slice(0, 30));
+  for (const f of DOUJIN_FILES) if (x['#exists:' + f]) bad.push(f + '：頒布の案の頁が残っている');
+  for (const f of Object.keys(x).filter((k) => /^(src\/[a-z]+(\.en)?\.md|site\/[a-z]+(\.en)?\.html|site\/sitemap\.xml|README(\.en)?\.md)$/.test(k) && !/lexicon/.test(k))) {
+    if (/コミックマーケット|コミケ|Comic Market|Comiket|doujin(\.en)?\.html|頒布の案|Draft plan for distribution|Distribution draft/i.test(x[f] || '')) bad.push(f + '：コミックマーケットか頒布の案への文がある');
   }
-  for (const f of ['site/doujin.html', 'site/doujin.en.html']) { const h = x[f] || ''; const main = h.slice(h.indexOf('<main'), h.indexOf('</main>')); if (!main || /<(form|input|textarea|select|button|script|iframe)\b/i.test(main)) bad.push(f + '：様式か、スクリプトがある'); }
-  /* 改める頁：何も売らないことを前提に書いた頁（日本語の頁の「何も売」）を、どれも挙げる。英語の頁は同じ頁を挙げる。 */
-  const listed = (md, head, re) => { const s = ((md || '').split(head)[1] || '').split('\n## ')[0]; return [...s.matchAll(re)].map((m) => m[1]).sort(); };
-  const lj = listed(x['src/doujin.md'], '## 頒布を始める前に改める頁', /\]\(([a-z]+)\.html\)/g), le = listed(x['src/doujin.en.md'], '## Pages to revise before distribution starts', /\]\(([a-z]+)\.en\.html\)/g);
-  const premise = B.PAGES.map(([s]) => s).filter((s) => s !== 'doujin' && /何も売/.test(x['src/' + s + '.md'] || ''));
-  const miss = premise.filter((s) => !lj.includes(s));
-  if (!premise.length || miss.length) bad.push('頒布の案が、何も売らない前提の頁を挙げていない：' + miss.join(','));
-  if (lj.join() !== le.join()) bad.push('頒布の案の改める頁が、日本語と英語で違う');
-  /* 頒布の案の表：写しにある条は写しにあり、写しに無いと書いた条は写しに無い。「」で引く語句は、その条の写しの文の一部。 */
-  let S = {};
-  try { S = JSON.parse(x['verification/statutes-texts.json']).texts || {}; } catch (e) { bad.push('条文の写しが読めない'); }
-  const rows = (x['src/doujin.md'] || '').split('\n').filter((l) => /^\| /.test(l) && !/^\| (事柄|---) /.test(l)).map((l) => l.split(' | '));
-  if (rows.length < 5) bad.push('頒布の案の表が読めない');
-  for (const r of rows) {
-    const law = r[1] || '', notes = r[2] || '';
-    if (/^写しに無いもの：/.test(law)) { for (const k of Object.keys(S)) if (law.includes(k)) bad.push('頒布の案：写しにある条を、写しに無いと書いた：' + k); continue; }
-    const m = /^(\S+法) (第\S+)$/.exec(law);
-    if (!m) continue;
-    const key = m[1] + ' ' + m[2];
-    if (!S[key]) bad.push('頒布の案：写しに無い条を、写しにあるように書いた：' + key);
-    for (const q of notes.matchAll(/「([^」]+)」/g)) if (!String(S[key] || '').includes(q[1])) bad.push('頒布の案：「' + q[1].slice(0, 12) + '」が ' + key + ' の写しの文に無い');
-  }
-  if (!rows.some((r) => (r[1] || '') === '著作権法 第2条第1項第1号' && (r[2] || '').includes('「思想又は感情を創作的に表現したもの」'))) bad.push('頒布の案：著作権の行の語句');
   return bad;
 }
 function honkakuSection() {
-  console.log('\n12. 第六巻・資料・小話・頒布の案（2026-12-15）');
+  console.log('\n12. 第六巻・資料・小話（2026-12-15）と、頒布の案を外したこと（2026-12-26）');
   const days = commitDays();
   const hv = honkakuVerdict(real, days);
-  ok('第六巻の数は模型で数えた数と同じで、八人の輪は遊び場と同じ。十の法則の環の線は原理の文から数えた組と同じ。年表の日は履歴のコミットの日' + (days ? '' : '（浅い複製なので、履歴との突き合わせは省いた）') + '。用語集と小話は日本語と英語で揃い、小話は作り話と断り、載せない決めの語を持たない。頒布の案は、いまは何も売っていないと書き、値段も様式も催しの決まっていない事柄も持たず、何も売らない前提の頁をすべて挙げる', hv.length === 0, hv.join(' / '));
+  ok('第六巻の数は模型で数えた数と同じで、八人の輪は遊び場と同じ。十の法則の環の線は原理の文から数えた組と同じ。年表の日は履歴のコミットの日' + (days ? '' : '（浅い複製なので、履歴との突き合わせは省いた）') + '。用語集と小話は日本語と英語で揃い、小話は作り話と断り、載せない決めの語を持たない。何も売らないと書いた文は残り、頒布の案の頁は無く、年表のほかのどの頁にもコミックマーケットと頒布の案への文が無い', hv.length === 0, hv.join(' / '));
   const hm = (f, a, b) => Object.assign({}, real, { [f]: String(real[f]).replace(a, b) });
   const ring = real['src/figs/fig-laws-ring.svg'];
   const hbreaks = [
@@ -2984,24 +2953,14 @@ function honkakuSection() {
     ['小話から拠った項を外す', hm('src/tales.md', '拠ったもの：[第九法則](strict.html#law-9)。', '拠ったもの：第九法則。')],
     ['小話の六の源を違える', hm('src/tales.md', '二軒めの人かもしれないし、五軒めの人かもしれない', '二軒めの人かもしれないし、六軒めの人かもしれない')],
     ['英語の小話を一つ外す', hm('src/tales.en.md', /\n## Seven\.[\s\S]*?(?=\nLast updated)/, '\n')],
-    ['頒布の案から何も売っていないという文を外す', hm('src/doujin.md', 'いまは何も売っていません。頒布は始まっていません。', '頒布は始まっていません。')],
-    ['頒布の案に値段を書く', hm('src/doujin.md', '- 頒布の値段と部数。', '- 頒布の値段は 500 円の予定。')],
-    ['英語の頒布の案に値段を書く', hm('src/doujin.en.md', '- The price and the number of copies.', '- The price is planned at ¥500.')],
-    ['頒布の案に申し込みの様式を置く', hm('site/doujin.html', '</main>', '<form><input name="mail"></form></main>')],
-    ['頒布の案に連絡先を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。連絡は mailto:x' + '@example.com へ。')],  /* 共通の走査がメールアドレスとして拾わないよう、二つに分けて書く */
-    ['頒布の案に催しの日程を推し量って書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題。冬コミの二日目に出す見込み。')],
-    ['頒布の案に配置を書く', hm('src/doujin.en.md', '- The title of the booklet.', '- The title of the booklet. Expected at C107.')],
-    ['頒布の案に最終更新のほかの日を書く', hm('src/doujin.md', '- 冊子の題。', '- 冊子の題（2026-12-30 までに決める）。')],
-    ['改める頁から利用規約を外す', hm('src/doujin.md', '- [利用規約](terms.html)\n', '')],
-    ['英語の改める頁からデザインの頁を外す', hm('src/doujin.en.md', '- [Legal handling of the design](design.en.html)\n', '')],
-    ['何も売らない前提の頁を、案に挙げずに増やす', hm('src/faq.md', '# ', '何も売りません。\n\n# ')],
-    ['景品表示法の条を写しに無い番号にする', hm('src/doujin.md', '| 表示 | 景品表示法 第5条 |', '| 表示 | 景品表示法 第4条 |')],
-    ['写しにある条を写しに無いと書く', hm('src/doujin.md', '| 名の商標 | 商標法 第25条 |', '| 名の商標 | 写しに無いもの：商標法 第25条 |')],
-    ['著作権の行の語句を一字変える', hm('src/doujin.md', '「思想又は感情を創作的に表現したもの」に当たるか', '「思想又は感情を創作的に表現したものの」に当たるか')],
-    ['利用規約から頒布の案への文を外す', hm('src/terms.md', 'コミックマーケットでの頒布は、まだ案の段階です。', '')],
     ['適法性の説明から何も売らない前提を外す', hm('src/legality.md', '何も集めず、何も売らず、広告も寄付もありません。', '何も集めず、広告も寄付もありません。')],
-    ['英語のはじめにから頒布の案への文を外す', hm('src/index.en.md', 'It is only a draft, with no price and no way to order.', '')],
-    ['頒布の案の題の上の見出しから、何も売っていないという語を外す', hm('site/doujin.html', '<p class="eyebrow">案　いまは何も売っていません</p>', '<p class="eyebrow">案</p>')],
+    ['頒布の案の頁を戻す', Object.assign({}, real, { '#exists:src/doujin.md': '1' })],
+    ['英語の頒布の案の頁を、生成物だけ戻す', Object.assign({}, real, { '#exists:site/doujin.en.html': '1' })],
+    ['はじめにに、コミックマーケットへの参加の文を戻す', hm('src/index.md', 'いまは何も売っていません。', 'コミックマーケットへの参加を目指しています。\nいまは何も売っていません。')],
+    ['英語の利用規約に、頒布の案へのリンクを戻す', hm('src/terms.en.md', 'It sells nothing, accepts no donations, and shows no advertising.', 'It sells nothing, accepts no donations, and shows no advertising.\nThe draft is on the [Draft plan for distribution](doujin.en.html) page.')],
+    ['sitemap に頒布の案の頁を戻す', hm('site/sitemap.xml', '</urlset>', '<url><loc>https://quiet-wizard.vercel.app/doujin.html</loc></url></urlset>')],
+    ['利用規約から何も売らないという文を外す', hm('src/terms.md', '何も売らず、寄付を受けず、広告を出しません。', '寄付を受けず、広告を出しません。')],
+    ['英語のはじめにから何も売っていないという文を外す', hm('src/index.en.md', 'Nothing is sold now.', '')],
   ];
   const tv = talesVerdict(real);
   ok('小話は ' + TALES_CITES.length + ' で、どの小話の拠り所も固めた項と同じで、日本語と英語で同じ順に同じ項を引き、引いた名は原理の項の名と同じ。十の法則のどれにも小話があり、頁の文と説明がそう書く。小話の十の数は模型で数えた数', tv.length === 0, tv.join(' / '));
@@ -3023,7 +2982,7 @@ function honkakuSection() {
   const tmiss = tbreaks.filter(([, y]) => talesVerdict(y).length === 0).map(([k]) => k);
   ok('壊して確かめる：小話の数・拠り所の項・日本語と英語の揃い・項の名と飛び先・無い項・法則の欠け・数の文・頁の説明・小話の十の数・寿命の断りのどれでも落ちる（' + (tbreaks.length - tmiss.length) + ' / ' + tbreaks.length + '）', tmiss.length === 0, tmiss.join(' / '));
   const hmiss = hbreaks.filter(([, y]) => honkakuVerdict(y, days).length === 0).map(([k]) => k);
-  ok('壊して確かめる：第六巻の数と断り・遊び場の人の数・環の線と点・原理の法則の引き合い・年表の日と並び・用語集と小話の揃いと断り・載せない決めの語・小話の輪の源・頒布の案の文と値段と様式と連絡先と日程と配置と日・改める頁・条の写し・語句・決まりの頁の文のどれでも落ちる（' + (hbreaks.length - hmiss.length) + ' / ' + hbreaks.length + '）', hmiss.length === 0, hmiss.join(' / '));
+  ok('壊して確かめる：第六巻の数と断り・遊び場の人の数・環の線と点・原理の法則の引き合い・年表の日と並び・用語集と小話の揃いと断り・載せない決めの語・小話の輪の源・頒布の案の頁の戻り・参加の文と頒布の案へのリンク・何も売らない文のどれでも落ちる（' + (hbreaks.length - hmiss.length) + ' / ' + hbreaks.length + '）', hmiss.length === 0, hmiss.join(' / '));
 }
 
 /* 13. 本の形の PDF（2026-12-15）。サイトの原典・原理・資料・小話・断りと開示を、表紙・この本について・目次・奥付と一冊に組んだもの。
