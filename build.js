@@ -27,12 +27,11 @@ const PAGES = [['index', 'index', 'はじめに', true], ['canon', 'canon', '原
   ['lexicon', 'lexicon', '資料', true], ['tales', 'tales', '小話', true],
   ['about', 'about', '断りと開示', false], ['terms', 'terms', '利用規約', false], ['privacy', 'privacy', '個人情報', false], ['requests', 'requests', '求めと連絡', false], ['legality', 'legality', '適法性の説明', false],
   ['sanka', 'sanka', '参加の規程', false],
-  ['design', 'design', 'デザインに関する法的な扱い', false],
-  /* 頒布の案（2026-12-15）。コミックマーケットでの頒布の案で、決まりの頁と並べる。いまは何も売らない。値段も申し込みの窓口も置かない。 */
-  ['doujin', 'doujin', '頒布の案', false]];
+  ['design', 'design', 'デザインに関する法的な扱い', false]];
+/* 頒布の案の頁（2026-12-15）は、2026-12-26 にコミックマーケットへの参加をやめたので外した（利用者が決めた）。 */
 /* 英語の頁（2026-11-23）。日本語の頁ごとに一つ、src/<名>.en.md から site/<名>.en.html を作る。英語の頁は訳で、日本語の頁がもと。
  * ここに挙げた頁だけに英語の頁がある。まだ英語の無い頁へのつなぎは、日本語の頁へ向け、hreflang="ja" を付ける。 */
-const EN_PAGES = ['index', 'canon', 'strict', 'guide', 'entries', 'play', 'faq', 'lexicon', 'tales', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design', 'doujin'];
+const EN_PAGES = ['index', 'canon', 'strict', 'guide', 'entries', 'play', 'faq', 'lexicon', 'tales', 'about', 'terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
 const LANGS = ['ja', 'en'];
 const hasEn = (out) => out === '404' || EN_PAGES.includes(out);
 /* 頁のファイルの名と、所在。英語の頁は <名>.en.html。日本語のはじめには根（/）を所在とする。 */
@@ -386,12 +385,12 @@ const EMBLEMS = `<figure class="emblems"><div class="emb">
 </div><figcaption>原理の印、クラスの紋、三十の目盛り。目盛りの針は、三十の手前を指しています。三十歳は目安にすぎません（第五法則）。紋の帽子はクラスの印で、魔法使いの見た目ではありません。見た目には、杖も帽子もありません。</figcaption></figure>`;
 /* 頁の題の下に置く英語の添え名（飾り。読み上げからは外す）と、上の案内の英語。 */
 const EN = { index: 'Magus Occultus', canon: 'The Canon', strict: 'Principia Magi Occulti', guide: 'Field Guide', entries: 'Field Guide by Visitors', play: 'Playground', faq: 'FAQ',
-  lexicon: 'Lexicon & Chronology', tales: 'Tales', doujin: 'Distribution Draft',
+  lexicon: 'Lexicon & Chronology', tales: 'Tales',
   about: 'Disclaimers & Disclosure', terms: 'Terms of Use', privacy: 'Privacy', requests: 'Requests & Contact', legality: 'On Legality', sanka: 'Participation Rules', design: 'Legal Handling of the Design', 404: 'Not Found' };
 /* 上の案内の英語。読み上げにも残す（見えている名と、読まれる名を揃える）。 */
 const NAV_EN = { index: 'Home', canon: 'Canon', strict: 'Principia', guide: 'Field Guide', entries: 'By Visitors', play: 'Playground', faq: 'FAQ', lexicon: 'Lexicon', tales: 'Tales' };
 /* 頁の題の上に置く小さな見出し。 */
-const EYEBROW = { index: '三十歳魔法使い都市伝説から生まれた、遊びのクラス', canon: '原典　定義九・法則十', strict: '原理　定義・要請・法則・定理', guide: '図鑑　十の法則の地味な現れ', entries: 'みんなの図鑑　読む人が寄せた場面', play: '遊び場　関係の上で働く法則', faq: '問いと答え', lexicon: '資料　用語集と年表', tales: '小話　十の法則の作り話', doujin: '案　いまは何も売っていません',
+const EYEBROW = { index: '三十歳魔法使い都市伝説から生まれた、遊びのクラス', canon: '原典　定義九・法則十', strict: '原理　定義・要請・法則・定理', guide: '図鑑　十の法則の地味な現れ', entries: 'みんなの図鑑　読む人が寄せた場面', play: '遊び場　関係の上で働く法則', faq: '問いと答え', lexicon: '資料　用語集と年表', tales: '小話　十の法則の作り話',
   about: '断りと開示', terms: '決まり', privacy: '決まり', requests: '決まり', legality: '決まり', sanka: '決まり', design: '決まり', 404: '迷子' };
 /* 頁ごとの短い説明（meta の description と og:description）。どれも短い断りで終える（2026-11-23）。断りの全文は、頁の上の帯と下の欄にある。 */
 const DESC_TAIL = '遊びであり、科学ではありません。';
@@ -405,7 +404,6 @@ const DESC = {
   faq: '科学なのか、誰が魔法使いなのか、三十歳の誕生日に何が起きるのか。よくある問いへの答えです。',
   lexicon: '遊びの語の意味を原理の項につないで並べた用語集と、十の法則の環の図と、このサイトが作られてきた跡の年表です。',
   tales: '原典の法則と原理の項を、暮らしの場面に置いてみた作り話です。十の法則のどれにも、小話があります。登場する人は誰でもありません。',
-  doujin: 'コミックマーケットでの頒布の案です。いまは何も売っておらず、値段も申し込みの窓口もありません。',
   about: 'このサイトが何でないか、誰が何を書いたか、ライセンスを書いた頁です。',
   terms: 'このサイトの利用規約です。料金を取らず、想定していない使い方を示します。',
   privacy: 'このサイトは何も集めません。配信の事業者、検索の側の集計、issue での求めの扱いを書いた頁です。',
@@ -533,11 +531,11 @@ const PLAY_EN = `<div class="play" id="play">
 </div>
 <script src="assets/play.js" defer></script>`;
 /* 英語の頁の、案内の名・題の上の小さな見出し・題の下の添え名・頁ごとの説明。添え名は、日本語の頁の名（はじめにと原理はラテン語）。 */
-const SHORT_EN = { index: 'Home', canon: 'Canon', strict: 'Principia', guide: 'Field Guide', entries: 'By Visitors', play: 'Playground', faq: 'FAQ', lexicon: 'Lexicon', tales: 'Tales', doujin: 'Distribution draft',
+const SHORT_EN = { index: 'Home', canon: 'Canon', strict: 'Principia', guide: 'Field Guide', entries: 'By Visitors', play: 'Playground', faq: 'FAQ', lexicon: 'Lexicon', tales: 'Tales',
   about: 'Disclaimers and disclosure', terms: 'Terms of use', privacy: 'Privacy', requests: 'Requests and contact', legality: 'Notes on legality', sanka: 'Participation rules', design: 'Legal handling of the design' };
 const EYEBROW_EN = { index: 'A play class from an urban legend', canon: 'Canon · nine definitions, ten laws', strict: 'Principia · definitions, postulates, laws, propositions',
   guide: 'Field guide · how the ten laws quietly show', entries: 'Field guide by visitors · scenes sent in by readers', play: 'Playground · laws at work on relationships', faq: 'Questions and answers',
-  lexicon: 'Library · lexicon and chronology', tales: 'Tales · fictions of the ten laws', doujin: 'Draft · nothing is sold now',
+  lexicon: 'Library · lexicon and chronology', tales: 'Tales · fictions of the ten laws',
   about: 'Disclaimers and disclosure', terms: 'Rules', privacy: 'Rules', requests: 'Rules', legality: 'Rules', sanka: 'Rules', design: 'Rules', 404: 'Lost' };
 const SUB_EN = { index: ['la', 'Magus Occultus'], strict: ['la', 'Principia Magi Occulti'], 404: ['ja', '頁が見つかりません'] };
 const DESC_TAIL_EN = 'It is a play, not science.';
@@ -551,7 +549,6 @@ const DESC_EN = {
   faq: 'Is it science? Who is a wizard? What happens on the thirtieth birthday? Answers to common questions.',
   lexicon: 'A glossary of the words of the play, each linked to its item in the Principia, a ring of the ten laws, and a chronology of how this site was made.',
   tales: 'Short fictions that set the laws of the canon and the items of the Principia in daily scenes. Each of the ten laws has a tale. The people in them are no one.',
-  doujin: 'A draft plan for distribution at Comic Market. Nothing is sold now, and there is no price and no way to order.',
   about: 'What this site is not, who wrote what, and the licences.',
   terms: 'The terms of use of this site. It charges no one, and it lists uses it does not expect.',
   privacy: 'This site collects nothing. Notes on the hosting provider, search-side statistics, and how requests in issues are handled.',
@@ -564,7 +561,7 @@ const DESC_EN = {
 /* 404 の頁の英語。所在は根から書く。 */
 const NOT_FOUND_EN = '<h1>Page not found</h1>\n<p>There is no page at this address. By Law 6 it may just be invisible, but most likely it really is not here.</p>\n<p>Return to the <a href="/index.en.html">home page</a>.</p>';
 /* 英語の決まりの頁に一度だけ置く断り。二つの言葉の頁が食い違えば、日本語の頁に従う。 */
-const RULE_PAGES = ['terms', 'privacy', 'requests', 'legality', 'sanka', 'design', 'doujin'];
+const RULE_PAGES = ['terms', 'privacy', 'requests', 'legality', 'sanka', 'design'];
 const GOVERNS_EN = 'This page is an English version of a Japanese page. If the two differ, the Japanese page governs.';
 /* 頁の枠の英語。上の帯、上の欄、下の欄の決まった語。 */
 const UI = {
