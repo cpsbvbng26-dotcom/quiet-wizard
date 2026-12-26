@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-26.
 
 ## About these terms
 
@@ -26,7 +26,6 @@ The operator does not speak for wizards.
 
 This site charges no one anything.
 It sells nothing, accepts no donations, and shows no advertising.
-Distribution at Comic Market is still only a draft. The draft is on the [Draft plan for distribution](doujin.en.html) page. Before any distribution starts, "sells nothing" on this page will be revised.
 It issues nothing like a wizard certification, title, or certificate.
 Anyone who claims to issue such things for a fee has nothing to do with this site.
 
