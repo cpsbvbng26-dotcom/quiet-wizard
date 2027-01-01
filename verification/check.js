@@ -2338,7 +2338,7 @@ async function waybackSection() {
     ['権限の決めを外す', F('\npermissions:\n  contents: read\n', '')],
     ['仕事ごとに権限を足す', F('    runs-on: ubuntu-latest\n', '    runs-on: ubuntu-latest\n    permissions:\n      issues: write\n')],
     ['action を版の札で読む', F('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', 'actions/checkout@v7')],
-    ['setup-node を別の SHA で読む', F('actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', 'actions/setup-node@0123456789abcdef0123456789abcdef01234567')],
+    ['setup-node を別の SHA で読む', F('actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce', 'actions/setup-node@0123456789abcdef0123456789abcdef01234567')],
     ['checkout の資格を残す', F('        with:\n          persist-credentials: false\n', '')],
     ['--dry-run で走らせる', F('      - run: node verification/wayback.js\n', '      - run: node verification/wayback.js --dry-run\n')],
     ['スクリプトが根の sitemap.xml を読む', W("path.join(SITE, 'sitemap.xml')", "path.join(ROOT, 'sitemap.xml')")],
